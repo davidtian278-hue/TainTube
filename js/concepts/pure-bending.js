@@ -69,12 +69,23 @@
     c.stroke();
   }
 
-  function drawMomentArc(c, cx, cy, r, isClockwise) {
+  function drawMomentArc(c, cx, cy, r, side, isClockwise) {
     c.save();
     c.strokeStyle = "#181818";
-    c.lineWidth = 1.4;
-    const start = isClockwise ? -Math.PI * 0.65 : Math.PI * 0.65;
-    const end = isClockwise ? Math.PI * 0.65 : -Math.PI * 0.65;
+    c.lineWidth = 1.5;
+
+    // Mirror the 126-degree arc cleanly across the left (around pi) and right (around 0) ends
+    const span = Math.PI * 0.35;
+    let start;
+    let end;
+    if (side === "left") {
+      start = isClockwise ? Math.PI - span : Math.PI + span;
+      end = isClockwise ? Math.PI + span : Math.PI - span;
+    } else {
+      start = isClockwise ? -span : span;
+      end = isClockwise ? span : -span;
+    }
+
     c.beginPath();
     c.arc(cx, cy, r, start, end, !isClockwise);
     c.stroke();
@@ -147,9 +158,10 @@
         const topDistPx = beamH - yBarPx;
         const botDistPx = yBarPx;
 
-        // Visual curvature proportional to M / I (amplified and clamped for legibility)
-        const baseKappa = (moment * 1e6) / sec.I;
-        const visualBend = Math.max(-0.0032, Math.min(0.0032, baseKappa * 120));
+        // Visual curvature proportional to moment M, tempered by section stiffness (I_ref / I)
+        const refI = (100 * Math.pow(200, 3)) / 12;
+        const stiffnessFactor = Math.max(0.6, Math.min(1.35, Math.pow(refI / sec.I, 0.35)));
+        const visualBend = (moment / 40) * 0.0042 * stiffnessFactor;
 
         c.fillStyle = "#666666";
         c.font = "11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
@@ -224,13 +236,13 @@
         c.stroke();
         c.restore();
 
-        // Moment arrows at left and right ends
+        // Moment arrows at left and right ends (mirrored)
         if (Math.abs(moment) > 0) {
           const leftEnd = neutralPts[0];
           const rightEnd = neutralPts[neutralPts.length - 1];
-          const mSign = moment > 0;
-          drawMomentArc(c, leftEnd.x - 18, leftEnd.y, 13, mSign);
-          drawMomentArc(c, rightEnd.x + 18, rightEnd.y, 13, !mSign);
+          const positiveM = moment > 0;
+          drawMomentArc(c, leftEnd.x - 14, leftEnd.y, 14, "left", positiveM);
+          drawMomentArc(c, rightEnd.x + 14, rightEnd.y, 14, "right", !positiveM);
         }
 
         // Top & bottom fiber state annotations
