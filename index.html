@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name</title>
+  <meta name="description" content="Personal website, projects, and engineering & mathematics concepts.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/projects-data.js"></script>
+  <script defer src="js/concepts/framework.js"></script>
+  <script defer src="js/concepts/registry.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#about" class="site-brand" data-route="about">Your Name</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link is-active" data-route="about">About Me</a>
+        <a href="#projects" class="nav-link" data-route="projects">Projects</a>
+        <a href="#concepts" class="nav-link" data-route="concepts">Concepts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- About Me View -->
+    <section id="view-about" class="view is-active" aria-labelledby="about-heading">
+      <h1 id="about-heading" class="page-title">About Me</h1>
+      <div class="prose">
+        <p>
+          Write a short introduction about yourself here — your background, what you are studying or working on, and what interests you most.
+        </p>
+        <p>
+          You can edit this text directly in <code>index.html</code>, add your projects in <code>js/projects-data.js</code>, and build interactive engineering and math visualizations inside <code>js/concepts/</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects View -->
+    <section id="view-projects" class="view" aria-labelledby="projects-heading" hidden>
+      <h1 id="projects-heading" class="page-title">Projects</h1>
+      <p class="page-intro">Selected work, experiments, and tools.</p>
+      <ul id="projects-list" class="entry-list" aria-live="polite"></ul>
+    </section>
+
+    <!-- Concepts View -->
+    <section id="view-concepts" class="view" aria-labelledby="concepts-heading" hidden>
+      <div id="concepts-index">
+        <h1 id="concepts-heading" class="page-title">Concepts</h1>
+        <p class="page-intro">
+          A space for notes, formulas, and interactive engineering &amp; mathematics visualizations.
+        </p>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter concepts by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="engineering" role="tab" aria-selected="false">Engineering</button>
+          <button type="button" class="filter-btn" data-filter="mathematics" role="tab" aria-selected="false">Mathematics</button>
+        </div>
+
+        <ul id="concepts-list" class="entry-list" aria-live="polite"></ul>
+      </div>
+
+      <!-- Concept Workspace / Visualization Stage -->
+      <div id="concept-detail" class="concept-detail" hidden>
+        <button type="button" id="concept-back" class="back-link">&larr; All Concepts</button>
+        <div class="concept-meta">
+          <span id="concept-category" class="meta-label"></span>
+          <span id="concept-status" class="meta-status"></span>
+        </div>
+        <h1 id="concept-title" class="page-title"></h1>
+        <p id="concept-summary" class="page-intro"></p>
+
+        <div id="concept-formula" class="formula-box" hidden></div>
+
+        <div id="concept-stage" class="concept-stage" aria-label="Interactive visualization stage"></div>
+
+        <div id="concept-controls-wrap" class="concept-controls-wrap" hidden>
+          <div id="concept-controls" class="concept-controls"></div>
+          <button type="button" id="concept-reset" class="text-btn">Reset parameters</button>
+        </div>
+
+        <div id="concept-notes" class="prose concept-notes" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <a href="mailto:you@example.com">Email</a>
+    </div>
+  </footer>
+</body>
+</html>
