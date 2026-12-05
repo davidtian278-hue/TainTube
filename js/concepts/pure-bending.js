@@ -245,20 +245,72 @@
           drawMomentArc(c, rightEnd.x + 14, rightEnd.y, 14, "right", !positiveM);
         }
 
-        // Top & bottom fiber state annotations
-        c.fillStyle = "#181818";
+        const COMP_COLOR = "#c92a2a";
+        const TENS_COLOR = "#1d4ed8";
+
+        // Top & bottom fiber state annotations + red/blue compression/tension arrows
         c.font = "11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
         c.textAlign = "center";
         const topMid = topPts[Math.floor(steps / 2)];
         const botMid = botPts[Math.floor(steps / 2)];
 
-        const topLabel =
-          moment === 0 ? "Unstressed (M = 0)" : moment > 0 ? "Compression (−)" : "Tension (+)";
-        const botLabel =
-          moment === 0 ? "Unstressed (M = 0)" : moment > 0 ? "Tension (+)" : "Compression (−)";
+        function drawFiberCue(midX, y, state) {
+          const label =
+            state === 0 ? "Unstressed (M = 0)" : state < 0 ? "Compression (−)" : "Tension (+)";
+          const color = state === 0 ? "#666666" : state < 0 ? COMP_COLOR : TENS_COLOR;
+          c.fillStyle = color;
+          c.fillText(label, midX, y);
 
-        c.fillText(topLabel, topMid.x, topMid.y - 10);
-        c.fillText(botLabel, botMid.x, botMid.y + 18);
+          if (state !== 0) {
+            const halfText = c.measureText(label).width / 2;
+            const gap = 8;
+            const len = 14;
+            c.save();
+            c.strokeStyle = color;
+            c.lineWidth = 1.4;
+            const ay = y - 3.5;
+
+            if (state < 0) {
+              // Inward red arrows (-> label <-)
+              const lxStart = midX - halfText - gap - len;
+              const lxEnd = midX - halfText - gap;
+              c.beginPath();
+              c.moveTo(lxStart, ay);
+              c.lineTo(lxEnd, ay);
+              c.stroke();
+              drawArrowHead(c, lxEnd, ay, 0, 4.5);
+
+              const rxStart = midX + halfText + gap + len;
+              const rxEnd = midX + halfText + gap;
+              c.beginPath();
+              c.moveTo(rxStart, ay);
+              c.lineTo(rxEnd, ay);
+              c.stroke();
+              drawArrowHead(c, rxEnd, ay, Math.PI, 4.5);
+            } else {
+              // Outward blue arrows (<- label ->)
+              const lxStart = midX - halfText - gap;
+              const lxEnd = midX - halfText - gap - len;
+              c.beginPath();
+              c.moveTo(lxStart, ay);
+              c.lineTo(lxEnd, ay);
+              c.stroke();
+              drawArrowHead(c, lxEnd, ay, Math.PI, 4.5);
+
+              const rxStart = midX + halfText + gap;
+              const rxEnd = midX + halfText + gap + len;
+              c.beginPath();
+              c.moveTo(rxStart, ay);
+              c.lineTo(rxEnd, ay);
+              c.stroke();
+              drawArrowHead(c, rxEnd, ay, 0, 4.5);
+            }
+            c.restore();
+          }
+        }
+
+        drawFiberCue(topMid.x, topMid.y - 12, moment === 0 ? 0 : moment > 0 ? -1 : 1);
+        drawFiberCue(botMid.x, botMid.y + 18, moment === 0 ? 0 : moment > 0 ? 1 : -1);
 
         if (!compact) {
           c.fillStyle = "#181818";
@@ -334,28 +386,44 @@
           c.lineTo(axisX, secBottomY + 8);
           c.stroke();
 
-          const maxAbsStress = Math.max(1, Math.abs(sigmaTop), Math.abs(sigmaBot));
-          const maxBar = Math.min(44, rightWidth * 0.19);
-          const xTop = axisX + (sigmaTop / maxAbsStress) * maxBar * (moment === 0 ? 0 : 1);
-          const xBot = axisX + (sigmaBot / maxAbsStress) * maxBar * (moment === 0 ? 0 : 1);
+          // Dynamic stress scale against a 70 MPa reference (caps cleanly if extreme)
+          const maxBar = Math.min(48, rightWidth * 0.21);
+          const refStress = 70;
+          const peakAbs = Math.max(Math.abs(sigmaTop), Math.abs(sigmaBot));
+          const pxPerMPa = peakAbs > refStress ? maxBar / peakAbs : maxBar / refStress;
 
-          c.strokeStyle = "#181818";
-          c.lineWidth = 1.6;
-          c.beginPath();
-          c.moveTo(axisX, secTopY);
-          c.lineTo(xTop, secTopY);
-          c.lineTo(xBot, secBottomY);
-          c.lineTo(axisX, secBottomY);
-          c.stroke();
+          const xTop = axisX + sigmaTop * pxPerMPa;
+          const xBot = axisX + sigmaBot * pxPerMPa;
 
-          // Stress arrows along height
-          const arrowRows = 6;
-          c.lineWidth = 1;
+          // Draw top-to-NA and NA-to-bottom stress envelope colored by compression (red) / tension (blue)
+          if (Math.abs(moment) > 0) {
+            c.lineWidth = 1.6;
+
+            c.strokeStyle = sigmaTop < 0 ? COMP_COLOR : TENS_COLOR;
+            c.beginPath();
+            c.moveTo(axisX, secTopY);
+            c.lineTo(xTop, secTopY);
+            c.lineTo(axisX, naY);
+            c.stroke();
+
+            c.strokeStyle = sigmaBot < 0 ? COMP_COLOR : TENS_COLOR;
+            c.beginPath();
+            c.moveTo(axisX, naY);
+            c.lineTo(xBot, secBottomY);
+            c.lineTo(axisX, secBottomY);
+            c.stroke();
+          }
+
+          // Dynamic stress arrows along height (red = compression, blue = tension)
+          const arrowRows = 8;
+          c.lineWidth = 1.25;
           for (let i = 0; i <= arrowRows; i++) {
             const frac = i / arrowRows;
             const yy = secTopY + frac * beamH;
-            const xx = xTop + frac * (xBot - xTop);
-            if (Math.abs(xx - axisX) > 4) {
+            const localSigma = sigmaTop + frac * (sigmaBot - sigmaTop);
+            const xx = axisX + localSigma * pxPerMPa;
+            if (Math.abs(xx - axisX) > 3.5) {
+              c.strokeStyle = localSigma < 0 ? COMP_COLOR : TENS_COLOR;
               c.beginPath();
               c.moveTo(axisX, yy);
               c.lineTo(xx, yy);
@@ -365,10 +433,11 @@
             }
           }
 
-          c.fillStyle = "#181818";
           c.font = "11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
           c.textAlign = "center";
+          c.fillStyle = Math.abs(sigmaTop) < 0.05 ? "#666666" : sigmaTop < 0 ? COMP_COLOR : TENS_COLOR;
           c.fillText(`${sigmaTop >= 0 ? "+" : ""}${sigmaTop.toFixed(1)} MPa`, axisX, secTopY - 14);
+          c.fillStyle = Math.abs(sigmaBot) < 0.05 ? "#666666" : sigmaBot < 0 ? COMP_COLOR : TENS_COLOR;
           c.fillText(`${sigmaBot >= 0 ? "+" : ""}${sigmaBot.toFixed(1)} MPa`, axisX, secBottomY + 22);
         } else {
           c.fillStyle = "#181818";
