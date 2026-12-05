@@ -3,58 +3,95 @@
  *
  * Demonstrates:
  *  - Beam curvature under pure bending moment M (concave up for M > 0, concave down for M < 0)
- *  - Plane sections remaining plane, stretching on the tension side and shortening on the compression side
- *  - Neutral axis (NA) location at the centroid y_bar (mid-height for rectangle, shifted for T-section)
- *  - Linear flexural stress profile: sigma(y) = -M * y / I
+ *  - Cross-section options: Rectangle, T-Section, and I-Beam
+ *  - Neutral axis (NA) location at the centroid y_bar
+ *  - Linear flexural stress profile: sigma(y) = -M * y / I (red = compression, blue = tension)
+ *  - Live KaTeX readout of y_bar, I_NA, cross-sectional area A, and peak stresses
  */
 (function () {
-  function computeSection(b, h, isTSection) {
-    if (!isTSection) {
-      const area = b * h;
-      const yBar = h / 2;
-      const I = (b * Math.pow(h, 3)) / 12;
+  function computeSection(b, h, shape) {
+    if (shape === "t") {
+      const bWeb = 0.38 * b;
+      const hWeb = 0.78 * h;
+      const bFlange = 1.25 * b;
+      const hFlange = 0.22 * h;
+
+      const aWeb = bWeb * hWeb;
+      const yWeb = hWeb / 2;
+
+      const aFlange = bFlange * hFlange;
+      const yFlange = hWeb + hFlange / 2;
+
+      const area = aWeb + aFlange;
+      const yBar = (aWeb * yWeb + aFlange * yFlange) / area;
+
+      const iWeb = (bWeb * Math.pow(hWeb, 3)) / 12 + aWeb * Math.pow(yWeb - yBar, 2);
+      const iFlange = (bFlange * Math.pow(hFlange, 3)) / 12 + aFlange * Math.pow(yFlange - yBar, 2);
+      const I = iWeb + iFlange;
+
       return {
-        isTSection: false,
+        shape: "t",
         b,
         h,
+        bWeb,
+        hWeb,
+        bFlange,
+        hFlange,
         area,
         yBar,
         I,
+        flangeShare: iFlange / I,
         yTop: h - yBar,
         yBot: -yBar
       };
     }
 
-    // T-section dimensions proportional to b and h
-    const bWeb = 0.42 * b;
-    const hWeb = 0.76 * h;
-    const bFlange = 1.55 * b;
-    const hFlange = 0.24 * h;
+    if (shape === "i") {
+      const bFlange = b;
+      const hFlange = 0.16 * h;
+      const bWeb = 0.22 * b;
+      const hWeb = h - 2 * hFlange;
 
-    const aWeb = bWeb * hWeb;
-    const yWeb = hWeb / 2;
+      const aFlange = bFlange * hFlange;
+      const aWeb = bWeb * hWeb;
+      const area = 2 * aFlange + aWeb;
+      const yBar = h / 2;
 
-    const aFlange = bFlange * hFlange;
-    const yFlange = hWeb + hFlange / 2;
+      const dFlange = h / 2 - hFlange / 2;
+      const iOneFlange = (bFlange * Math.pow(hFlange, 3)) / 12 + aFlange * Math.pow(dFlange, 2);
+      const iFlanges = 2 * iOneFlange;
+      const iWeb = (bWeb * Math.pow(hWeb, 3)) / 12;
+      const I = iFlanges + iWeb;
 
-    const area = aWeb + aFlange;
-    const yBar = (aWeb * yWeb + aFlange * yFlange) / area;
+      return {
+        shape: "i",
+        b,
+        h,
+        bFlange,
+        hFlange,
+        bWeb,
+        hWeb,
+        area,
+        yBar,
+        I,
+        flangeShare: iFlanges / I,
+        yTop: h - yBar,
+        yBot: -yBar
+      };
+    }
 
-    const iWeb = (bWeb * Math.pow(hWeb, 3)) / 12 + aWeb * Math.pow(yWeb - yBar, 2);
-    const iFlange = (bFlange * Math.pow(hFlange, 3)) / 12 + aFlange * Math.pow(yFlange - yBar, 2);
-    const I = iWeb + iFlange;
-
+    // Default: solid rectangle
+    const area = b * h;
+    const yBar = h / 2;
+    const I = (b * Math.pow(h, 3)) / 12;
     return {
-      isTSection: true,
+      shape: "rect",
       b,
       h,
-      bWeb,
-      hWeb,
-      bFlange,
-      hFlange,
       area,
       yBar,
       I,
+      flangeShare: null,
       yTop: h - yBar,
       yBot: -yBar
     };
@@ -74,7 +111,6 @@
     c.strokeStyle = "#181818";
     c.lineWidth = 1.5;
 
-    // Mirror the 126-degree arc cleanly across the left (around pi) and right (around 0) ends
     const span = Math.PI * 0.35;
     let start;
     let end;
@@ -99,6 +135,8 @@
 
   window.ConceptFramework.register({
     id: "pure-bending-neutral-axis",
+    subject: "Statics",
+    topic: "Stress & Bending",
     title: "Pure Bending & Neutral Axis",
     category: "engineering",
     status: "interactive",
@@ -107,26 +145,37 @@
     formula: "\\sigma(y) = -\\frac{M y}{I} \\qquad (\\sigma = 0 \\text{ at the Neutral Axis, } y = 0)",
     formulaText: "σ(y) = −M·y / I    (σ = 0 at the Neutral Axis, y = 0)",
     controls: [
+      {
+        id: "section",
+        label: "Cross section",
+        type: "select",
+        value: "rect",
+        options: [
+          { value: "rect", label: "Rectangle" },
+          { value: "t", label: "T-Section" },
+          { value: "i", label: "I-Beam" }
+        ]
+      },
       { id: "moment", label: "Bending moment (M)", type: "range", min: -40, max: 40, step: 1, value: 20, unit: "kN·m" },
       { id: "height", label: "Section height (h)", type: "range", min: 100, max: 300, step: 10, value: 200, unit: "mm" },
-      { id: "width", label: "Base width (b)", type: "range", min: 60, max: 160, step: 10, value: 100, unit: "mm" },
-      { id: "tSection", label: "Use asymmetric T-section (shifts Neutral Axis)", type: "checkbox", value: false }
+      { id: "width", label: "Base width (b)", type: "range", min: 60, max: 160, step: 10, value: 100, unit: "mm" }
     ],
     notes: [
-      "Toggle the T-section to see how shifting the centroidal Neutral Axis upward changes the peak tensile and compressive stresses even under the same bending moment.",
-      "Positive M bends the beam concave-up (compression on top, tension on bottom). Reversing M flips both curvature and stress signs."
+      "Why the middle doesn't need to be reinforced: Because flexural stress grows linearly with distance from the neutral axis ($\\sigma = -My/I$), material near the middle ($y \\approx 0$) carries almost zero bending stress and contributes very little to bending stiffness.",
+      "By the parallel-axis theorem ($I = \\sum (\\bar{I} + A d^2)$), moving material away from the neutral axis increases $I_{\\text{NA}}$ with the square of the distance $d$. Switching to the I-Beam cuts over half the cross-sectional area from the middle while keeping around 75% of the solid rectangle's bending resistance—with the outer flanges carrying roughly 90% of $I_{\\text{NA}}$.",
+      "Switch to the T-Section to see how an asymmetric shape shifts $\\bar{y}$ upward toward the flange, making the peak tensile and compressive stresses unequal under the same bending moment. (In beams with transverse shear, a thin middle web is still kept to hold the flanges apart and carry shear.)"
     ],
     mount(ctx) {
-      const stage = ctx.createCanvas(360);
+      const stage = ctx.createCanvas(320);
+      const readout = ctx.createReadout();
       const c = stage.ctx;
 
       function render() {
         const W = stage.width;
         const H = stage.height;
-        const { moment, height, width, tSection } = ctx.state;
-        const sec = computeSection(width, height, Boolean(tSection));
+        const { moment, height, width, section } = ctx.state;
+        const sec = computeSection(width, height, section);
 
-        // Stresses in MPa: M (kN*m) -> N*mm via 1e6; y in mm; I in mm^4
         const sigmaTop = -(moment * 1e6 * sec.yTop) / sec.I;
         const sigmaBot = -(moment * 1e6 * sec.yBot) / sec.I;
 
@@ -139,7 +188,6 @@
         const rightX = compact ? 0 : leftWidth;
         const rightWidth = compact ? W : W - leftWidth;
 
-        // Divider between Beam View and Cross-Section / Stress Profile
         if (!compact) {
           c.strokeStyle = "#e5e5e5";
           c.lineWidth = 1;
@@ -151,15 +199,14 @@
 
         // --- LEFT PANEL: DEFORMED BEAM IN PURE BENDING ---
         const panelCenterX = leftWidth / 2;
-        const beamCy = compact ? 105 : 152;
+        const beamCy = compact ? 150 : 162;
         const beamHalfLen = Math.min(110, leftWidth * 0.34);
-        const pxScale = (compact ? 64 : 88) / 300;
+        const pxScale = (compact ? 68 : 88) / 300;
         const beamH = sec.h * pxScale;
         const yBarPx = sec.yBar * pxScale;
         const topDistPx = beamH - yBarPx;
         const botDistPx = yBarPx;
 
-        // Visual curvature proportional to moment M, tempered by section stiffness (I_ref / I)
         const refI = (100 * Math.pow(200, 3)) / 12;
         const stiffnessFactor = Math.max(0.6, Math.min(1.35, Math.pow(refI / sec.I, 0.35)));
         const visualBend = (moment / 40) * 0.0042 * stiffnessFactor;
@@ -187,26 +234,21 @@
             const cxArc = panelCenterX;
             const cyArc = beamCy - R;
 
-            const rNa = R;
-            const rTop = R - topDistPx;
-            const rBot = R + botDistPx;
-
             neutralPts.push({
-              x: cxArc + rNa * Math.sin(theta),
-              y: cyArc + rNa * Math.cos(theta)
+              x: cxArc + R * Math.sin(theta),
+              y: cyArc + R * Math.cos(theta)
             });
             topPts.push({
-              x: cxArc + rTop * Math.sin(theta),
-              y: cyArc + rTop * Math.cos(theta)
+              x: cxArc + (R - topDistPx) * Math.sin(theta),
+              y: cyArc + (R - topDistPx) * Math.cos(theta)
             });
             botPts.push({
-              x: cxArc + rBot * Math.sin(theta),
-              y: cyArc + rBot * Math.cos(theta)
+              x: cxArc + (R + botDistPx) * Math.sin(theta),
+              y: cyArc + (R + botDistPx) * Math.cos(theta)
             });
           }
         }
 
-        // Beam outline
         c.strokeStyle = "#181818";
         c.lineWidth = 1.6;
         c.beginPath();
@@ -217,7 +259,6 @@
         c.closePath();
         c.stroke();
 
-        // Cross-section slices showing plane sections remain plane
         c.strokeStyle = "#d4d4d4";
         c.lineWidth = 1;
         for (let i = 5; i < steps; i += 5) {
@@ -227,7 +268,6 @@
           c.stroke();
         }
 
-        // Neutral axis dashed line
         c.save();
         c.setLineDash([4, 4]);
         c.strokeStyle = "#181818";
@@ -237,7 +277,6 @@
         c.stroke();
         c.restore();
 
-        // Moment arrows at left and right ends (mirrored)
         if (Math.abs(moment) > 0) {
           const leftEnd = neutralPts[0];
           const rightEnd = neutralPts[neutralPts.length - 1];
@@ -249,20 +288,19 @@
         const COMP_COLOR = "#c92a2a";
         const TENS_COLOR = "#1d4ed8";
 
-        // Top & bottom fiber state annotations + red/blue compression/tension arrows
         c.font = "11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
         c.textAlign = "center";
         const topMid = topPts[Math.floor(steps / 2)];
         const botMid = botPts[Math.floor(steps / 2)];
 
-        function drawFiberCue(midX, y, state) {
+        function drawFiberCue(midX, y, fiberState) {
           const label =
-            state === 0 ? "Unstressed (M = 0)" : state < 0 ? "Compression (−)" : "Tension (+)";
-          const color = state === 0 ? "#666666" : state < 0 ? COMP_COLOR : TENS_COLOR;
+            fiberState === 0 ? "Unstressed (M = 0)" : fiberState < 0 ? "Compression (−)" : "Tension (+)";
+          const color = fiberState === 0 ? "#666666" : fiberState < 0 ? COMP_COLOR : TENS_COLOR;
           c.fillStyle = color;
           c.fillText(label, midX, y);
 
-          if (state !== 0) {
+          if (fiberState !== 0) {
             const halfText = c.measureText(label).width / 2;
             const gap = 8;
             const len = 14;
@@ -271,8 +309,7 @@
             c.lineWidth = 1.4;
             const ay = y - 3.5;
 
-            if (state < 0) {
-              // Inward red arrows (-> label <-)
+            if (fiberState < 0) {
               const lxStart = midX - halfText - gap - len;
               const lxEnd = midX - halfText - gap;
               c.beginPath();
@@ -289,7 +326,6 @@
               c.stroke();
               drawArrowHead(c, rxEnd, ay, Math.PI, 4.5);
             } else {
-              // Outward blue arrows (<- label ->)
               const lxStart = midX - halfText - gap;
               const lxEnd = midX - halfText - gap - len;
               c.beginPath();
@@ -313,14 +349,6 @@
         drawFiberCue(topMid.x, topMid.y - 12, moment === 0 ? 0 : moment > 0 ? -1 : 1);
         drawFiberCue(botMid.x, botMid.y + 18, moment === 0 ? 0 : moment > 0 ? 1 : -1);
 
-        if (!compact) {
-          c.fillStyle = "#181818";
-          c.font = "11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-          c.textAlign = "left";
-          c.fillText(`y_bar = ${sec.yBar.toFixed(1)} mm (from bottom)`, 18, H - 38);
-          c.fillText(`I_NA  = ${(sec.I / 1e6).toFixed(2)} × 10^6 mm^4`, 18, H - 20);
-        }
-
         // --- RIGHT PANEL: CROSS-SECTION + STRESS PROFILE ---
         if (!compact) {
           c.fillStyle = "#666666";
@@ -338,11 +366,11 @@
           c.lineWidth = 1.5;
           c.fillStyle = "#f5f5f5";
 
-          if (!sec.isTSection) {
+          if (sec.shape === "rect") {
             const wPx = sec.b * pxScale;
             c.fillRect(secCenterX - wPx / 2, secTopY, wPx, beamH);
             c.strokeRect(secCenterX - wPx / 2, secTopY, wPx, beamH);
-          } else {
+          } else if (sec.shape === "t") {
             const wf = sec.bFlange * pxScale;
             const hf = sec.hFlange * pxScale;
             const ww = sec.bWeb * pxScale;
@@ -360,9 +388,31 @@
             c.closePath();
             c.fill();
             c.stroke();
+          } else {
+            // I-Beam
+            const wf = sec.bFlange * pxScale;
+            const hf = sec.hFlange * pxScale;
+            const ww = sec.bWeb * pxScale;
+            const hw = sec.hWeb * pxScale;
+
+            c.beginPath();
+            c.moveTo(secCenterX - wf / 2, secTopY);
+            c.lineTo(secCenterX + wf / 2, secTopY);
+            c.lineTo(secCenterX + wf / 2, secTopY + hf);
+            c.lineTo(secCenterX + ww / 2, secTopY + hf);
+            c.lineTo(secCenterX + ww / 2, secTopY + hf + hw);
+            c.lineTo(secCenterX + wf / 2, secTopY + hf + hw);
+            c.lineTo(secCenterX + wf / 2, secBottomY);
+            c.lineTo(secCenterX - wf / 2, secBottomY);
+            c.lineTo(secCenterX - wf / 2, secTopY + hf + hw);
+            c.lineTo(secCenterX - ww / 2, secTopY + hf + hw);
+            c.lineTo(secCenterX - ww / 2, secTopY + hf);
+            c.lineTo(secCenterX - wf / 2, secTopY + hf);
+            c.closePath();
+            c.fill();
+            c.stroke();
           }
 
-          // Neutral axis dashed line across cross-section & stress plot
           const axisX = rightX + rightWidth * 0.70;
           c.save();
           c.setLineDash([4, 4]);
@@ -379,7 +429,6 @@
           c.textAlign = "right";
           c.fillText("NA", secCenterX - 44, naY + 3);
 
-          // Stress vertical zero baseline
           c.strokeStyle = "#999999";
           c.lineWidth = 1;
           c.beginPath();
@@ -387,7 +436,6 @@
           c.lineTo(axisX, secBottomY + 8);
           c.stroke();
 
-          // Dynamic stress scale against a 70 MPa reference (caps cleanly if extreme)
           const maxBar = Math.min(48, rightWidth * 0.21);
           const refStress = 70;
           const peakAbs = Math.max(Math.abs(sigmaTop), Math.abs(sigmaBot));
@@ -396,7 +444,6 @@
           const xTop = axisX + sigmaTop * pxPerMPa;
           const xBot = axisX + sigmaBot * pxPerMPa;
 
-          // Draw top-to-NA and NA-to-bottom stress envelope colored by compression (red) / tension (blue)
           if (Math.abs(moment) > 0) {
             c.lineWidth = 1.6;
 
@@ -415,7 +462,6 @@
             c.stroke();
           }
 
-          // Dynamic stress arrows along height (red = compression, blue = tension)
           const arrowRows = 8;
           c.lineWidth = 1.25;
           for (let i = 0; i <= arrowRows; i++) {
@@ -440,15 +486,42 @@
           c.fillText(`${sigmaTop >= 0 ? "+" : ""}${sigmaTop.toFixed(1)} MPa`, axisX, secTopY - 14);
           c.fillStyle = Math.abs(sigmaBot) < 0.05 ? "#666666" : sigmaBot < 0 ? COMP_COLOR : TENS_COLOR;
           c.fillText(`${sigmaBot >= 0 ? "+" : ""}${sigmaBot.toFixed(1)} MPa`, axisX, secBottomY + 22);
-        } else {
-          c.fillStyle = "#181818";
-          c.font = "11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-          c.textAlign = "left";
-          c.fillText(`y_bar = ${sec.yBar.toFixed(1)} mm`, 18, H - 72);
-          c.fillText(`I_NA  = ${(sec.I / 1e6).toFixed(2)} × 10^6 mm^4`, 18, H - 54);
-          c.fillText(`σ_top = ${sigmaTop >= 0 ? "+" : ""}${sigmaTop.toFixed(1)} MPa`, 18, H - 36);
-          c.fillText(`σ_bot = ${sigmaBot >= 0 ? "+" : ""}${sigmaBot.toFixed(1)} MPa`, 18, H - 18);
         }
+
+        // Live KaTeX LaTeX readouts below the canvas
+        const iMillions = (sec.I / 1e6).toFixed(2);
+        const areaText = Math.round(sec.area).toLocaleString("en-US");
+        const topStr = `${sigmaTop >= 0 ? "+" : ""}${sigmaTop.toFixed(1)}`;
+        const botStr = `${sigmaBot >= 0 ? "+" : ""}${sigmaBot.toFixed(1)}`;
+
+        const readoutItems = [
+          {
+            latex: `\\bar{y} = ${sec.yBar.toFixed(1)}\\text{ mm}`,
+            text: `y_bar = ${sec.yBar.toFixed(1)} mm`
+          },
+          {
+            latex: `I_{\\text{NA}} = ${iMillions} \\times 10^6\\text{ mm}^4`,
+            text: `I_NA = ${iMillions} × 10^6 mm^4`
+          },
+          {
+            latex: `A = ${areaText}\\text{ mm}^2`,
+            text: `A = ${areaText} mm^2`
+          },
+          {
+            latex: `\\sigma_{\\text{top}} = ${topStr}\\text{ MPa},\\; \\sigma_{\\text{bot}} = ${botStr}\\text{ MPa}`,
+            text: `σ_top = ${topStr} MPa, σ_bot = ${botStr} MPa`
+          }
+        ];
+
+        if (sec.flangeShare !== null) {
+          const flangePct = (sec.flangeShare * 100).toFixed(0);
+          readoutItems.push({
+            latex: `\\text{Flange share of } I_{\\text{NA}} \\approx ${flangePct}\\%`,
+            text: `Flange share of I_NA ≈ ${flangePct}%`
+          });
+        }
+
+        readout.setItems(readoutItems);
       }
 
       stage.onResize(render);

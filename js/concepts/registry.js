@@ -1,15 +1,17 @@
 /**
- * Registry of Engineering & Mathematics concepts (Statics & Mechanics of Materials).
+ * Registry of Engineering & Mathematics concepts organized by subject and topic.
  * Interactive modules (like Pure Bending & Neutral Axis) are registered in their
  * own files under js/concepts/ and loaded before this file.
  */
 (function () {
   const { register } = window.ConceptFramework;
 
-  // --- Stress, Material Strength & Section Properties ---
+  // --- Statics: Stress & Bending ---
 
   register({
     id: "axial-stress-yielding",
+    subject: "Statics",
+    topic: "Stress & Bending",
     title: "Axial Normal Stress, Yielding & Factor of Safety",
     category: "engineering",
     status: "planned",
@@ -24,6 +26,8 @@
 
   register({
     id: "pin-shear-stress",
+    subject: "Statics",
+    topic: "Stress & Bending",
     title: "Shear Stress & Pin Design",
     category: "engineering",
     status: "planned",
@@ -37,6 +41,8 @@
 
   register({
     id: "torsion-circular-shafts",
+    subject: "Statics",
+    topic: "Stress & Bending",
     title: "Torsion of Circular Shafts",
     category: "engineering",
     status: "planned",
@@ -50,6 +56,8 @@
 
   register({
     id: "composite-second-moment-of-area",
+    subject: "Statics",
+    topic: "Stress & Bending",
     title: "Composite Second Moment of Area",
     category: "mathematics",
     status: "planned",
@@ -57,14 +65,16 @@
       "The centroid and second moment of area of built-up shapes or cutouts are computed from simple sub-shapes using negative areas and the parallel-axis theorem.",
     formula: "I_x = \\sum \\left(\\bar{I}_x + A d_y^2\\right)",
     notes: [
-      "Placing material farther from the neutral axis increases I quadratically through the A·d² term, dramatically improving bending resistance."
+      "Placing material farther from the neutral axis increases $I$ quadratically through the $A d^2$ term, dramatically improving bending resistance."
     ]
   });
 
-  // --- Internal Forces & Beam Diagrams ---
+  // --- Statics: Beam Diagrams ---
 
   register({
     id: "internal-force-resultants",
+    subject: "Statics",
+    topic: "Beam Diagrams",
     title: "Internal Force & Moment Resultants",
     category: "engineering",
     status: "planned",
@@ -78,6 +88,8 @@
 
   register({
     id: "shear-bending-moment-diagrams",
+    subject: "Statics",
+    topic: "Beam Diagrams",
     title: "Shear Force & Bending Moment Diagrams",
     category: "engineering",
     status: "planned",
@@ -90,10 +102,12 @@
     ]
   });
 
-  // --- Trusses & Frames ---
+  // --- Statics: Trusses & Frames ---
 
   register({
     id: "trusses-method-of-joints",
+    subject: "Statics",
+    topic: "Trusses & Frames",
     title: "Trusses: Method of Joints & Zero-Force Members",
     category: "engineering",
     status: "planned",
@@ -108,6 +122,8 @@
 
   register({
     id: "trusses-method-of-sections",
+    subject: "Statics",
+    topic: "Trusses & Frames",
     title: "Trusses: Method of Sections",
     category: "engineering",
     status: "planned",
@@ -121,6 +137,8 @@
 
   register({
     id: "frames-multi-force-members",
+    subject: "Statics",
+    topic: "Trusses & Frames",
     title: "Frames & Multi-Force Members",
     category: "engineering",
     status: "planned",
@@ -131,10 +149,12 @@
     ]
   });
 
-  // --- Friction, Slipping & Tipping ---
+  // --- Statics: Friction ---
 
   register({
     id: "static-friction-impending-motion",
+    subject: "Statics",
+    topic: "Friction",
     title: "Static Friction & Impending Motion",
     category: "engineering",
     status: "planned",
@@ -142,12 +162,14 @@
       "Static friction adjusts only as much as needed to prevent sliding, reaching its upper limit μ_s·N strictly at impending slip.",
     formula: "f_s \\le \\mu_s N",
     notes: [
-      "Always determine the expected direction of relative motion before assigning friction directions, and never assume f_s = μ_s·N unless slip is impending."
+      "Always determine the expected direction of relative motion before assigning friction directions, and never assume $f_s = \\mu_s N$ unless slip is impending."
     ]
   });
 
   register({
     id: "slipping-vs-tipping",
+    subject: "Statics",
+    topic: "Friction",
     title: "Slipping vs. Tipping",
     category: "engineering",
     status: "planned",
@@ -160,6 +182,8 @@
 
   register({
     id: "belt-pulley-friction",
+    subject: "Statics",
+    topic: "Friction",
     title: "Belt & Pulley Friction",
     category: "engineering",
     status: "planned",
@@ -167,12 +191,14 @@
       "Friction along a wrapped cable creates an exponential ratio between tight-side and slack-side tensions governed by friction coefficient and contact wrap angle.",
     formula: "\\frac{T_2}{T_1} = e^{\\mu_s \\beta}",
     notes: [
-      "Because the wrap angle β enters exponentially, adding extra turns around a capstan or drum multiplies holding capacity dramatically."
+      "Because the wrap angle $\\beta$ enters exponentially, adding extra turns around a capstan or drum multiplies holding capacity dramatically."
     ]
   });
 
   register({
     id: "wedge-friction",
+    subject: "Statics",
+    topic: "Friction",
     title: "Wedge Friction",
     category: "engineering",
     status: "planned",
@@ -180,10 +206,12 @@
       "A wedge converts a smaller transverse push into large lifting or clamping forces, with motion controlled by friction along multiple contact planes."
   });
 
-  // --- Distributed Loads, Centroids & Fluid Forces ---
+  // --- Statics: Loads & Fluids ---
 
   register({
     id: "distributed-load-resultants",
+    subject: "Statics",
+    topic: "Loads & Fluids",
     title: "Equivalent Resultants of Distributed Loads",
     category: "engineering",
     status: "planned",
@@ -194,6 +222,8 @@
 
   register({
     id: "centroids-composite-integration",
+    subject: "Statics",
+    topic: "Loads & Fluids",
     title: "Centroids by Composite Areas & Integration",
     category: "mathematics",
     status: "planned",
@@ -204,6 +234,8 @@
 
   register({
     id: "buoyancy-archimedes",
+    subject: "Statics",
+    topic: "Loads & Fluids",
     title: "Buoyancy & Archimedes' Principle",
     category: "engineering",
     status: "planned",
@@ -214,6 +246,8 @@
 
   register({
     id: "hydrostatic-pressure-gates",
+    subject: "Statics",
+    topic: "Loads & Fluids",
     title: "Hydrostatic Pressure on Submerged Surfaces",
     category: "engineering",
     status: "planned",
@@ -222,10 +256,12 @@
     formula: "p(h) = \\rho g h"
   });
 
-  // --- Vectors, Moments & Rigid-Body Equilibrium ---
+  // --- Statics: Vectors & Equilibrium ---
 
   register({
     id: "force-vectors-3d",
+    subject: "Statics",
+    topic: "Vectors & Equilibrium",
     title: "3D Force Vectors & Unit Direction",
     category: "mathematics",
     status: "planned",
@@ -236,6 +272,8 @@
 
   register({
     id: "vector-projections-dot-product",
+    subject: "Statics",
+    topic: "Vectors & Equilibrium",
     title: "Vector Projections & Dot Products",
     category: "mathematics",
     status: "planned",
@@ -246,6 +284,8 @@
 
   register({
     id: "particle-equilibrium",
+    subject: "Statics",
+    topic: "Vectors & Equilibrium",
     title: "2D & 3D Particle Equilibrium",
     category: "engineering",
     status: "planned",
@@ -256,6 +296,8 @@
 
   register({
     id: "moment-of-force-3d",
+    subject: "Statics",
+    topic: "Vectors & Equilibrium",
     title: "Moment of a Force (r × F)",
     category: "mathematics",
     status: "planned",
@@ -266,6 +308,8 @@
 
   register({
     id: "equivalent-force-couple-systems",
+    subject: "Statics",
+    topic: "Vectors & Equilibrium",
     title: "Resultant Force & Equivalent Moment Systems",
     category: "engineering",
     status: "planned",
@@ -275,6 +319,8 @@
 
   register({
     id: "rigid-body-equilibrium-supports",
+    subject: "Statics",
+    topic: "Vectors & Equilibrium",
     title: "Rigid-Body Equilibrium & Support Reactions",
     category: "engineering",
     status: "planned",

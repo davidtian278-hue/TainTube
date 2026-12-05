@@ -53,14 +53,11 @@
       <div id="concepts-index">
         <h1 id="concepts-heading" class="page-title">Concepts</h1>
         <p class="page-intro">
-          A space for notes, formulas, and interactive engineering &amp; mathematics visualizations.
+          Notes, formulas, and interactive engineering &amp; mathematics visualizations organized by subject.
         </p>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter concepts by category">
-          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-btn" data-filter="engineering" role="tab" aria-selected="false">Engineering</button>
-          <button type="button" class="filter-btn" data-filter="mathematics" role="tab" aria-selected="false">Mathematics</button>
-        </div>
+        <div id="subject-tabs" class="subject-bar" role="tablist" aria-label="Subjects"></div>
+        <div id="topic-tabs" class="filter-bar" role="tablist" aria-label="Topics within subject"></div>
 
         <ul id="concepts-list" class="entry-list" aria-live="polite"></ul>
       </div>

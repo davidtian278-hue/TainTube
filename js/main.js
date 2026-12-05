@@ -1,9 +1,10 @@
 /**
- * Main application controller: hash routing, Projects rendering, and Concepts view management.
+ * Main application controller: hash routing, Projects rendering, and subject-tabbed Concepts view.
  */
 (function () {
   const routes = ["about", "projects", "concepts"];
-  let activeCategory = "all";
+  let activeSubject = null;
+  let activeTopic = null;
 
   const elements = {
     navLinks: Array.from(document.querySelectorAll(".nav-link")),
@@ -14,8 +15,9 @@
     },
     projectsList: document.getElementById("projects-list"),
     conceptsIndex: document.getElementById("concepts-index"),
+    subjectTabs: document.getElementById("subject-tabs"),
+    topicTabs: document.getElementById("topic-tabs"),
     conceptsList: document.getElementById("concepts-list"),
-    filterButtons: Array.from(document.querySelectorAll(".filter-btn")),
     conceptDetail: document.getElementById("concept-detail"),
     conceptBack: document.getElementById("concept-back"),
     conceptEls: {
@@ -96,14 +98,70 @@
     });
   }
 
+  function renderSubjectTabs() {
+    const subjects = window.ConceptFramework.getSubjects();
+    if (!activeSubject || !subjects.includes(activeSubject)) {
+      activeSubject = subjects[0] || "Statics";
+    }
+
+    elements.subjectTabs.innerHTML = "";
+    subjects.forEach((subj) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "subject-btn";
+      const isActive = subj === activeSubject;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.textContent = subj;
+      btn.addEventListener("click", () => {
+        activeSubject = subj;
+        activeTopic = null;
+        renderSubjectTabs();
+        renderTopicTabs();
+        renderConceptsList();
+      });
+      elements.subjectTabs.appendChild(btn);
+    });
+  }
+
+  function renderTopicTabs() {
+    const topics = window.ConceptFramework.getTopics(activeSubject);
+    const topicChoices = [...topics, "all"];
+    if (!activeTopic || !topicChoices.includes(activeTopic)) {
+      activeTopic = topics[0] || "all";
+    }
+
+    elements.topicTabs.innerHTML = "";
+    topicChoices.forEach((topic) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn";
+      const isActive = topic === activeTopic;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.textContent = topic === "all" ? "All" : topic;
+      btn.addEventListener("click", () => {
+        activeTopic = topic;
+        renderTopicTabs();
+        renderConceptsList();
+      });
+      elements.topicTabs.appendChild(btn);
+    });
+  }
+
   function renderConceptsList() {
-    const items = window.ConceptFramework.filter(activeCategory);
+    const items = window.ConceptFramework.filter({
+      subject: activeSubject,
+      topic: activeTopic
+    });
     elements.conceptsList.innerHTML = "";
 
     if (items.length === 0) {
       const empty = document.createElement("li");
       empty.className = "empty-state";
-      empty.textContent = "No concepts in this category yet.";
+      empty.textContent = "No concepts in this tab yet.";
       elements.conceptsList.appendChild(empty);
       return;
     }
@@ -131,7 +189,8 @@
 
       const meta = document.createElement("span");
       meta.className = "entry-meta";
-      meta.textContent = `${concept.category} · ${concept.status || "planned"}`;
+      const metaLabel = activeTopic === "all" && concept.topic ? concept.topic : concept.category;
+      meta.textContent = `${metaLabel} · ${concept.status || "planned"}`;
       header.appendChild(meta);
 
       li.appendChild(header);
@@ -174,7 +233,6 @@
   function applyRoute() {
     const { route, subId } = parseHash();
 
-    // Stop any running visualization animation when leaving a concept
     if (route !== "concepts" || !subId) {
       window.ConceptFramework.cleanupActive();
     }
@@ -199,12 +257,22 @@
       if (subId) {
         const concept = window.ConceptFramework.getById(subId);
         if (concept) {
+          if (concept.subject) {
+            activeSubject = concept.subject;
+          }
+          if (concept.topic) {
+            activeTopic = concept.topic;
+          }
           elements.conceptsIndex.hidden = true;
           elements.conceptDetail.hidden = false;
+          elements.conceptBack.innerHTML = `&larr; Back to ${activeSubject || "Concepts"}`;
           window.ConceptFramework.mount(concept, elements.conceptEls);
           return;
         }
       }
+      renderSubjectTabs();
+      renderTopicTabs();
+      renderConceptsList();
       elements.conceptDetail.hidden = true;
       elements.conceptsIndex.hidden = false;
     }
@@ -213,18 +281,6 @@
   function bindEvents() {
     window.addEventListener("hashchange", applyRoute);
 
-    elements.filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.filter || "all";
-        elements.filterButtons.forEach((item) => {
-          const active = item === btn;
-          item.classList.toggle("is-active", active);
-          item.setAttribute("aria-selected", String(active));
-        });
-        renderConceptsList();
-      });
-    });
-
     elements.conceptBack.addEventListener("click", () => {
       window.location.hash = "#concepts";
     });
@@ -232,6 +288,8 @@
 
   function init() {
     renderProjects();
+    renderSubjectTabs();
+    renderTopicTabs();
     renderConceptsList();
     bindEvents();
     applyRoute();

@@ -44,11 +44,54 @@
     return concepts.find((item) => item.id === id) || null;
   }
 
-  function filter(category) {
-    if (!category || category === "all") {
+  function getSubjects() {
+    const seen = new Set();
+    const list = [];
+    concepts.forEach((item) => {
+      const subj = item.subject || "General";
+      if (!seen.has(subj)) {
+        seen.add(subj);
+        list.push(subj);
+      }
+    });
+    return list;
+  }
+
+  function getTopics(subject) {
+    const seen = new Set();
+    const list = [];
+    concepts.forEach((item) => {
+      if (subject && (item.subject || "General") !== subject) {
+        return;
+      }
+      const topic = item.topic || item.category || "General";
+      if (!seen.has(topic)) {
+        seen.add(topic);
+        list.push(topic);
+      }
+    });
+    return list;
+  }
+
+  function filter(criteria) {
+    if (!criteria) {
       return getAll();
     }
-    return concepts.filter((item) => item.category === category);
+    if (typeof criteria === "string") {
+      return criteria === "all" ? getAll() : concepts.filter((item) => item.category === criteria);
+    }
+    const { subject, topic } = criteria;
+    return concepts.filter((item) => {
+      const itemSubject = item.subject || "General";
+      const itemTopic = item.topic || item.category || "General";
+      if (subject && subject !== "all" && itemSubject !== subject) {
+        return false;
+      }
+      if (topic && topic !== "all" && itemTopic !== topic) {
+        return false;
+      }
+      return true;
+    });
   }
 
   function cleanupActive() {
@@ -104,6 +147,54 @@
         updaters.push(() => {
           input.checked = Boolean(state[ctrl.id]);
         });
+        return;
+      }
+
+      if (ctrl.type === "select" && Array.isArray(ctrl.options)) {
+        const row = document.createElement("div");
+        row.className = "control-segmented-row";
+
+        const label = document.createElement("span");
+        label.className = "control-label";
+        label.textContent = ctrl.label;
+
+        const group = document.createElement("div");
+        group.className = "control-segmented";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", ctrl.label);
+
+        const buttons = [];
+        function syncButtons() {
+          buttons.forEach((b) => {
+            const active = b.dataset.value === String(state[ctrl.id]);
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+        }
+
+        ctrl.options.forEach((opt) => {
+          const optValue = typeof opt === "object" ? opt.value : opt;
+          const optLabel = typeof opt === "object" ? opt.label : opt;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "segmented-btn";
+          btn.dataset.value = String(optValue);
+          btn.textContent = optLabel;
+          btn.addEventListener("click", () => {
+            state[ctrl.id] = optValue;
+            syncButtons();
+            onChange();
+          });
+          buttons.push(btn);
+          group.appendChild(btn);
+        });
+
+        syncButtons();
+        row.appendChild(label);
+        row.appendChild(group);
+        container.appendChild(row);
+
+        updaters.push(syncButtons);
         return;
       }
 
@@ -204,6 +295,33 @@
       return svg;
     }
 
+    function createReadout() {
+      const bar = document.createElement("div");
+      bar.className = "stage-readout";
+      stageEl.appendChild(bar);
+
+      return {
+        setItems(items) {
+          bar.innerHTML = "";
+          items.forEach((item) => {
+            const span = document.createElement("span");
+            span.className = "stage-readout-item";
+            const latex = typeof item === "string" ? item : item.latex;
+            const text = typeof item === "string" ? item : item.text || item.latex;
+            if (window.katex && typeof window.katex.render === "function") {
+              window.katex.render(latex, span, {
+                displayMode: false,
+                throwOnError: false
+              });
+            } else {
+              span.textContent = text;
+            }
+            bar.appendChild(span);
+          });
+        }
+      };
+    }
+
     function loop(tickFn) {
       let lastTime = performance.now();
       function frame(now) {
@@ -232,6 +350,7 @@
       state,
       createCanvas,
       createSVG,
+      createReadout,
       loop,
       onUpdate,
       onCleanup,
@@ -261,7 +380,7 @@
   function mount(concept, els) {
     cleanupActive();
 
-    els.category.textContent = concept.category || "concept";
+    els.category.textContent = concept.topic || concept.category || "concept";
     els.status.textContent = concept.status || "planned";
     els.title.textContent = concept.title;
     els.summary.textContent = concept.summary || "";
@@ -342,6 +461,8 @@
     register,
     getAll,
     getById,
+    getSubjects,
+    getTopics,
     filter,
     mount,
     cleanupActive
