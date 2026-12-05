@@ -267,7 +267,14 @@
     els.summary.textContent = concept.summary || "";
 
     if (concept.formula) {
-      els.formula.textContent = concept.formula;
+      if (window.katex && typeof window.katex.render === "function") {
+        window.katex.render(concept.formula, els.formula, {
+          displayMode: true,
+          throwOnError: false
+        });
+      } else {
+        els.formula.textContent = concept.formulaText || concept.formula;
+      }
       els.formula.hidden = false;
     } else {
       els.formula.textContent = "";
@@ -306,6 +313,16 @@
         els.notes.appendChild(p);
       });
       els.notes.hidden = false;
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(els.notes, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      }
     } else {
       els.notes.innerHTML = "";
       els.notes.hidden = true;

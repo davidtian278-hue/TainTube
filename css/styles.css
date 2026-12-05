@@ -287,12 +287,16 @@ a {
 
 .formula-box {
   margin: 0 0 24px;
-  padding: 14px 18px;
+  padding: 16px 18px;
   border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.6;
   overflow-x: auto;
+  text-align: center;
+}
+
+.formula-box .katex-display {
+  margin: 0;
 }
 
 .concept-stage {

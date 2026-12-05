@@ -104,7 +104,8 @@
     status: "interactive",
     summary:
       "Where transverse shear is zero and bending moment is constant, plane cross sections rotate linearly about the centroidal neutral axis—creating compression on one side and tension on the other.",
-    formula: "σ(y) = −M·y / I    (σ = 0 at the Neutral Axis, y = 0)",
+    formula: "\\sigma(y) = -\\frac{M y}{I} \\qquad (\\sigma = 0 \\text{ at the Neutral Axis, } y = 0)",
+    formulaText: "σ(y) = −M·y / I    (σ = 0 at the Neutral Axis, y = 0)",
     controls: [
       { id: "moment", label: "Bending moment (M)", type: "range", min: -40, max: 40, step: 1, value: 20, unit: "kN·m" },
       { id: "height", label: "Section height (h)", type: "range", min: 100, max: 300, step: 10, value: 200, unit: "mm" },
