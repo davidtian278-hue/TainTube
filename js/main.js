@@ -148,7 +148,7 @@
       const openLink = document.createElement("a");
       openLink.className = "entry-link";
       openLink.href = `#concepts/${concept.id}`;
-      openLink.textContent = "Open framework";
+      openLink.textContent = concept.status === "interactive" ? "Open visualization" : "Open notes";
       linksWrap.appendChild(openLink);
       li.appendChild(linksWrap);
 

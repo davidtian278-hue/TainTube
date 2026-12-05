@@ -1,55 +1,285 @@
 /**
- * Registry of Engineering & Mathematics concepts.
- *
- * These starter entries demonstrate the data structure and parameter-control
- * schema without implementing full visualizations yet.
- *
- * To turn any entry into a live visualization later:
- *   1. Add a `mount(ctx)` function (here or in its own file loaded before main.js).
- *   2. Change `status` from "planned" to "interactive".
+ * Registry of Engineering & Mathematics concepts (Statics & Mechanics of Materials).
+ * Interactive modules (like Pure Bending & Neutral Axis) are registered in their
+ * own files under js/concepts/ and loaded before this file.
  */
 (function () {
   const { register } = window.ConceptFramework;
 
+  // --- Stress, Material Strength & Section Properties ---
+
   register({
-    id: "damped-harmonic-oscillator",
-    title: "Damped Harmonic Oscillator",
+    id: "axial-stress-yielding",
+    title: "Axial Normal Stress, Yielding & Factor of Safety",
     category: "engineering",
     status: "planned",
     summary:
-      "Placeholder framework entry for visualizing underdamped, critically damped, and overdamped second-order mechanical systems.",
-    formula: "m x''(t) + c x'(t) + k x(t) = 0",
-    controls: [
-      { id: "damping", label: "Damping ratio (zeta)", type: "range", min: 0, max: 2, step: 0.05, value: 0.2 },
-      { id: "frequency", label: "Natural frequency (omega_n)", type: "range", min: 0.5, max: 5, step: 0.1, value: 2.0, unit: "rad/s" },
-      { id: "showEnvelope", label: "Show decay envelope", type: "checkbox", value: true }
-    ],
+      "Tension and compression generate axial normal stress inversely proportional to cross-sectional area; comparing stress to yield strength establishes the factor of safety.",
+    formula: "σ = F / A      FS = σ_y / |σ|",
     notes: [
-      "Framework slot ready: when mount(ctx) is implemented, the sliders above will drive ctx.state in real time."
+      "Both tension and compression create uniform normal stress across a prismatic member away from supports and load points.",
+      "Design safety requires keeping working stress below the material yield strength by an appropriate factor of safety."
     ]
-    // Example mount(ctx) signature:
-    // mount(ctx) {
-    //   const { canvas, ctx: draw, width, height } = ctx.createCanvas(300);
-    //   function render() { /* draw using ctx.state.damping, etc. */ }
-    //   ctx.onUpdate(render);
-    //   render();
-    // }
   });
 
   register({
-    id: "fourier-series-synthesis",
-    title: "Fourier Series Synthesis",
+    id: "pin-shear-stress",
+    title: "Shear Stress & Pin Design",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Pin connections transmit forces across cross sections in single or double shear, sizing the minimum pin diameter from allowable shear stress.",
+    formula: "τ_avg = V / A      A = π d² / 4",
+    notes: [
+      "In double shear, two cross-sectional planes share the applied load so each plane carries half the total force."
+    ]
+  });
+
+  register({
+    id: "torsion-circular-shafts",
+    title: "Torsion of Circular Shafts",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Applied torque produces shear stress that increases linearly from zero at the center to a maximum at the outer surface, with twist governed by shear modulus G.",
+    formula: "τ(ρ) = T·ρ / J      φ = T·L / (J·G)",
+    notes: [
+      "Changing internal torque or shaft diameter along a stepped shaft produces distinct shear stresses in each segment."
+    ]
+  });
+
+  register({
+    id: "composite-second-moment-of-area",
+    title: "Composite Second Moment of Area",
     category: "mathematics",
     status: "planned",
     summary:
-      "Placeholder framework entry for decomposing periodic waveforms into sums of sines and cosines.",
-    formula: "f(x) = a_0 / 2 + sum_{n=1}^{N} [ a_n cos(nx) + b_n sin(nx) ]",
-    controls: [
-      { id: "harmonics", label: "Number of harmonics (N)", type: "range", min: 1, max: 25, step: 1, value: 5 },
-      { id: "showComponents", label: "Show individual harmonics", type: "checkbox", value: false }
-    ],
+      "The centroid and second moment of area of built-up shapes or cutouts are computed from simple sub-shapes using negative areas and the parallel-axis theorem.",
+    formula: "I_x = Σ (I_bar_x + A · d_y²)",
     notes: [
-      "Framework slot ready: add mount(ctx) with ctx.createCanvas() or ctx.createSVG() when you are ready to build this visualization."
+      "Placing material farther from the neutral axis increases I quadratically through the A·d² term, dramatically improving bending resistance."
     ]
+  });
+
+  // --- Internal Forces & Beam Diagrams ---
+
+  register({
+    id: "internal-force-resultants",
+    title: "Internal Force & Moment Resultants",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Cutting a structural member exposes the internal axial, shear, bending, and torsional resultants transmitted across its cross section.",
+    formula: "ΣF = 0,  ΣM = 0  on the cut segment",
+    notes: [
+      "External loads do not stay at the surface—internal resultants transfer those loads through the member to the supports."
+    ]
+  });
+
+  register({
+    id: "shear-bending-moment-diagrams",
+    title: "Shear Force & Bending Moment Diagrams",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Graphical and piecewise relationships connect distributed load intensity, internal shear force, and internal bending moment along a beam to locate critical sections.",
+    formula: "dV/dx = −w(x)      dM/dx = V(x)",
+    notes: [
+      "Changes in shear equal the negative area under the load diagram; changes in bending moment equal the area under the shear diagram.",
+      "Maximum bending moment typically occurs where shear crosses zero or at concentrated moments and supports."
+    ]
+  });
+
+  // --- Trusses & Frames ---
+
+  register({
+    id: "trusses-method-of-joints",
+    title: "Trusses: Method of Joints & Zero-Force Members",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Pin-connected two-force truss members carry purely axial tension or compression; joint equilibrium and geometry immediately reveal zero-force members.",
+    formula: "ΣF_x = 0,  ΣF_y = 0  at every joint",
+    notes: [
+      "At an unloaded two-member joint that is not collinear, both members carry zero force.",
+      "At an unloaded three-member joint with two collinear members, the third member carries zero force."
+    ]
+  });
+
+  register({
+    id: "trusses-method-of-sections",
+    title: "Trusses: Method of Sections",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Passing an imaginary cut through a truss exposes internal member forces so specific members can be solved directly using rigid-body equilibrium.",
+    formula: "ΣF = 0,  ΣM_P = 0  on one side of the cut",
+    notes: [
+      "Choosing moment centers where two unknown member lines of action intersect isolates the third member force in a single equation."
+    ]
+  });
+
+  register({
+    id: "frames-multi-force-members",
+    title: "Frames & Multi-Force Members",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Unlike trusses, frames contain multi-force members and pulleys analyzed by separating bodies with equal-and-opposite internal pin reactions.",
+    notes: [
+      "Disassembling connected members into separate free-body diagrams exposes internal pin forces that cancel in the assembled whole."
+    ]
+  });
+
+  // --- Friction, Slipping & Tipping ---
+
+  register({
+    id: "static-friction-impending-motion",
+    title: "Static Friction & Impending Motion",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Static friction adjusts only as much as needed to prevent sliding, reaching its upper limit μ_s·N strictly at impending slip.",
+    formula: "f_s ≤ μ_s · N",
+    notes: [
+      "Always determine the expected direction of relative motion before assigning friction directions, and never assume f_s = μ_s·N unless slip is impending."
+    ]
+  });
+
+  register({
+    id: "slipping-vs-tipping",
+    title: "Slipping vs. Tipping",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "A rigid body under lateral loading can fail either by sliding across its support or rotating about an edge; whichever requires the smaller applied force governs.",
+    notes: [
+      "At impending tipping, the normal reaction concentrates at the pivoting corner edge rather than staying centered under the body."
+    ]
+  });
+
+  register({
+    id: "belt-pulley-friction",
+    title: "Belt & Pulley Friction",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Friction along a wrapped cable creates an exponential ratio between tight-side and slack-side tensions governed by friction coefficient and contact wrap angle.",
+    formula: "T_2 / T_1 = e^(μ_s · β)",
+    notes: [
+      "Because the wrap angle β enters exponentially, adding extra turns around a capstan or drum multiplies holding capacity dramatically."
+    ]
+  });
+
+  register({
+    id: "wedge-friction",
+    title: "Wedge Friction",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "A wedge converts a smaller transverse push into large lifting or clamping forces, with motion controlled by friction along multiple contact planes."
+  });
+
+  // --- Distributed Loads, Centroids & Fluid Forces ---
+
+  register({
+    id: "distributed-load-resultants",
+    title: "Equivalent Resultants of Distributed Loads",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "A continuous load distributed over a length or area can be replaced for external equilibrium by one resultant force equal to the diagram area acting at its centroid.",
+    formula: "F_R = ∫ w(x) dx      x_bar = ∫ x·w(x) dx / F_R"
+  });
+
+  register({
+    id: "centroids-composite-integration",
+    title: "Centroids by Composite Areas & Integration",
+    category: "mathematics",
+    status: "planned",
+    summary:
+      "Locating the geometric center of complex shapes by summing simpler positive and negative regions or integrating first moments of area.",
+    formula: "x_bar = Σ(x_i · A_i) / ΣA_i"
+  });
+
+  register({
+    id: "buoyancy-archimedes",
+    title: "Buoyancy & Archimedes' Principle",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Submerged or floating objects experience an upward buoyant force equal to the weight of the displaced fluid, balanced against weight and support reactions.",
+    formula: "F_B = ρ · g · V_displaced"
+  });
+
+  register({
+    id: "hydrostatic-pressure-gates",
+    title: "Hydrostatic Pressure on Submerged Surfaces",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Fluid pressure grows linearly with depth, producing a distributed load whose resultant magnitude and center of pressure govern gate reactions and moments.",
+    formula: "p(h) = ρ · g · h"
+  });
+
+  // --- Vectors, Moments & Rigid-Body Equilibrium ---
+
+  register({
+    id: "force-vectors-3d",
+    title: "3D Force Vectors & Unit Direction",
+    category: "mathematics",
+    status: "planned",
+    summary:
+      "A force directed along a physical cable or line is resolved into Cartesian components by scaling its magnitude with the spatial unit vector.",
+    formula: "F = |F| · (r / |r|)"
+  });
+
+  register({
+    id: "vector-projections-dot-product",
+    title: "Vector Projections & Dot Products",
+    category: "mathematics",
+    status: "planned",
+    summary:
+      "Projecting a force vector onto an axis unit vector isolates the exact component acting parallel or perpendicular to a cable or member.",
+    formula: "F_parallel = (F · u) u"
+  });
+
+  register({
+    id: "particle-equilibrium",
+    title: "2D & 3D Particle Equilibrium",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "A particle or concurrent cable junction stays stationary only when the vector sum of all normal and tension forces balances to zero in every coordinate direction.",
+    formula: "ΣF_x = 0,  ΣF_y = 0,  ΣF_z = 0"
+  });
+
+  register({
+    id: "moment-of-force-3d",
+    title: "Moment of a Force (r × F)",
+    category: "mathematics",
+    status: "planned",
+    summary:
+      "A force creates a rotational tendency about a point or axis based on both its magnitude and the perpendicular lever arm from the reference point.",
+    formula: "M = r × F      M_axis = u · (r × F)"
+  });
+
+  register({
+    id: "equivalent-force-couple-systems",
+    title: "Resultant Force & Equivalent Moment Systems",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Multiple forces and couples acting on a rigid body can be reduced to a single resultant force and a single resultant moment at a chosen reference point."
+  });
+
+  register({
+    id: "rigid-body-equilibrium-supports",
+    title: "Rigid-Body Equilibrium & Support Reactions",
+    category: "engineering",
+    status: "planned",
+    summary:
+      "Rollers, pins, cables, and fixed supports constrain different translations and rotations; choosing moment axes strategically eliminates unknown reactions.",
+    formula: "ΣF = 0  and  ΣM = 0"
   });
 })();
