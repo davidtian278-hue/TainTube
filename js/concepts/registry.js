@@ -9,22 +9,6 @@
   // --- Statics: Stress & Bending ---
 
   register({
-    id: "axial-stress-yielding",
-    subject: "Statics",
-    topic: "Stress & Bending",
-    title: "Axial Normal Stress, Yielding & Factor of Safety",
-    category: "engineering",
-    status: "planned",
-    summary:
-      "Tension and compression generate axial normal stress inversely proportional to cross-sectional area; comparing stress to yield strength establishes the factor of safety.",
-    formula: "\\sigma = \\frac{F}{A} \\qquad \\text{FS} = \\frac{\\sigma_y}{|\\sigma|}",
-    notes: [
-      "Both tension and compression create uniform normal stress across a prismatic member away from supports and load points.",
-      "Design safety requires keeping working stress below the material yield strength by an appropriate factor of safety."
-    ]
-  });
-
-  register({
     id: "pin-shear-stress",
     subject: "Statics",
     topic: "Stress & Bending",
@@ -36,21 +20,6 @@
     formula: "\\tau_{\\text{avg}} = \\frac{V}{A} \\qquad A = \\frac{\\pi d^2}{4}",
     notes: [
       "In double shear, two cross-sectional planes share the applied load so each plane carries half the total force."
-    ]
-  });
-
-  register({
-    id: "torsion-circular-shafts",
-    subject: "Statics",
-    topic: "Stress & Bending",
-    title: "Torsion of Circular Shafts",
-    category: "engineering",
-    status: "planned",
-    summary:
-      "Applied torque produces shear stress that increases linearly from zero at the center to a maximum at the outer surface, with twist governed by shear modulus G.",
-    formula: "\\tau(\\rho) = \\frac{T \\rho}{J} \\qquad \\phi = \\frac{T L}{J G}",
-    notes: [
-      "Changing internal torque or shaft diameter along a stepped shaft produces distinct shear stresses in each segment."
     ]
   });
 
@@ -83,22 +52,6 @@
     formula: "\\sum \\mathbf{F} = \\mathbf{0}, \\qquad \\sum \\mathbf{M} = \\mathbf{0}",
     notes: [
       "External loads do not stay at the surface—internal resultants transfer those loads through the member to the supports."
-    ]
-  });
-
-  register({
-    id: "shear-bending-moment-diagrams",
-    subject: "Statics",
-    topic: "Beam Diagrams",
-    title: "Shear Force & Bending Moment Diagrams",
-    category: "engineering",
-    status: "planned",
-    summary:
-      "Graphical and piecewise relationships connect distributed load intensity, internal shear force, and internal bending moment along a beam to locate critical sections.",
-    formula: "\\frac{dV}{dx} = -w(x) \\qquad \\frac{dM}{dx} = V(x)",
-    notes: [
-      "Changes in shear equal the negative area under the load diagram; changes in bending moment equal the area under the shear diagram.",
-      "Maximum bending moment typically occurs where shear crosses zero or at concentrated moments and supports."
     ]
   });
 
