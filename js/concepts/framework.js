@@ -15,7 +15,7 @@
  *       ctx provides:
  *         - stage: HTMLElement
  *         - state: Record<string, number | boolean> (live control values)
- *         - createCanvas(heightPx?): { canvas, ctx, width, height, onResize(fn) }
+   *         - createCanvas(heightPxOrWidthCallback?): { canvas, ctx, width, height, onResize(fn) }
  *         - createSVG(heightPx?): SVGSVGElement
  *         - loop(tickFn): void  (managed requestAnimationFrame loop)
  *         - onUpdate(fn): void  (called when any control changes or resets)
@@ -45,16 +45,9 @@
   }
 
   function getSubjects() {
-    const seen = new Set();
-    const list = [];
-    concepts.forEach((item) => {
-      const subj = item.subject || "General";
-      if (!seen.has(subj)) {
-        seen.add(subj);
-        list.push(subj);
-      }
-    });
-    return list;
+    const subjects = new Set(["Statics", "Differential Equations", "Thermodynamics", "Linear Algebra"]);
+    concepts.forEach((item) => subjects.add(item.subject || "General"));
+    return [...subjects];
   }
 
   function getTopics(subject) {
@@ -250,7 +243,6 @@
     function createCanvas(heightPx = 300) {
       stageEl.innerHTML = "";
       const canvas = document.createElement("canvas");
-      canvas.style.height = `${heightPx}px`;
       stageEl.appendChild(canvas);
 
       const ctx = canvas.getContext("2d");
@@ -258,7 +250,7 @@
         canvas,
         ctx,
         width: 0,
-        height: heightPx,
+        height: 0,
         onResize(fn) {
           resizeListeners.push(fn);
         }
@@ -266,9 +258,9 @@
 
       function syncSize() {
         const dpr = window.devicePixelRatio || 1;
-        const rect = stageEl.getBoundingClientRect();
-        const width = Math.max(1, Math.floor(rect.width));
-        const height = heightPx;
+        const width = Math.max(1, Math.floor(canvas.getBoundingClientRect().width));
+        const height = typeof heightPx === "function" ? heightPx(width) : heightPx;
+        canvas.style.height = `${height}px`;
 
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
@@ -424,9 +416,53 @@
       els.resetBtn.onclick = null;
     }
 
-    if (Array.isArray(concept.notes) && concept.notes.length > 0) {
+    if (concept.worksheet || concept.notes?.length) {
       els.notes.innerHTML = "";
-      concept.notes.forEach((paragraph) => {
+      if (concept.worksheet) {
+        const worksheet = document.createElement("section");
+        worksheet.className = "concept-worksheet";
+        const heading = document.createElement("h2");
+        heading.textContent = "Practice worksheet";
+        const link = document.createElement("a");
+        link.className = "entry-link";
+        link.href = concept.worksheet;
+        link.textContent = "Open worksheet (PDF)";
+        const preview = document.createElement("object");
+        preview.type = "application/pdf";
+        preview.data = concept.worksheet;
+        preview.setAttribute("aria-label", `${concept.title} practice worksheet`);
+        worksheet.append(heading, link, preview);
+        if (concept.worksheetTopics?.length) {
+          const topicsHeading = document.createElement("h3");
+          topicsHeading.textContent = "Concepts covered";
+          const topics = document.createElement("ul");
+          for (const topic of concept.worksheetTopics) {
+            const item = document.createElement("li");
+            item.textContent = topic;
+            topics.appendChild(item);
+          }
+          worksheet.append(topicsHeading, topics);
+        }
+        if (concept.solutionVideo) {
+          const walkthrough = document.createElement("details");
+          walkthrough.className = "solution-walkthrough";
+          const toggle = document.createElement("summary");
+          toggle.textContent = "Watch my solution";
+          const note = document.createElement("p");
+          note.textContent = "This video reflects my interpretation of the problem and how I would solve it. It’s an unofficial walkthrough for study and reference.";
+          const video = document.createElement("video");
+          video.src = concept.solutionVideo;
+          if (concept.solutionVideoPoster) video.poster = concept.solutionVideoPoster;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "none";
+          video.setAttribute("aria-label", `${concept.title} solution walkthrough`);
+          walkthrough.append(toggle, note, video);
+          worksheet.appendChild(walkthrough);
+        }
+        els.notes.appendChild(worksheet);
+      }
+      (concept.notes || []).forEach((paragraph) => {
         const p = document.createElement("p");
         p.textContent = paragraph;
         els.notes.appendChild(p);

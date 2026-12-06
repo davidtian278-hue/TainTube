@@ -22,7 +22,7 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#about" class="nav-link is-active" data-route="about">About Me</a>
         <a href="#projects" class="nav-link" data-route="projects">Projects</a>
-        <a href="#concepts" class="nav-link" data-route="concepts">Concepts</a>
+        <a href="#concepts" class="nav-link" data-route="concepts">TainTube</a>
       </nav>
     </div>
   </header>
@@ -33,10 +33,7 @@
       <h1 id="about-heading" class="page-title">About Me</h1>
       <div class="prose">
         <p>
-          Write a short introduction about yourself here — your background, what you are studying or working on, and what interests you most.
-        </p>
-        <p>
-          You can edit this text directly in <code>index.html</code>, add your projects in <code>js/projects-data.js</code>, and build interactive engineering and math visualizations inside <code>js/concepts/</code>.
+          Hi, I’m David, a mechanical engineering student at Purdue University. I made this site to practice explaining engineering and math topics in a way that’s clear and easy to follow. On <a href="#concepts">TainTube</a>, I use notes, interactive diagrams, practice problems, and recorded solutions to show how the ideas work and how to apply them.
         </p>
       </div>
     </section>
@@ -51,7 +48,14 @@
     <!-- Concepts View -->
     <section id="view-concepts" class="view" aria-labelledby="concepts-heading" hidden>
       <div id="concepts-index">
-        <h1 id="concepts-heading" class="page-title">Concepts</h1>
+        <h1 id="concepts-heading" class="page-title">TainTube</h1>
+        <figure class="taintube-mascot">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/taintube-sign-flip.webp">
+            <img src="assets/images/taintube-sign-flip.gif" width="640" height="480" alt="A smiling chinchilla in round glasses tosses and catches a TainTube sign">
+          </picture>
+          <figcaption>(No, the mispelt last name was not an accident.)</figcaption>
+        </figure>
         <p class="page-intro">
           Notes, formulas, and interactive engineering &amp; mathematics visualizations organized by subject.
         </p>
@@ -64,7 +68,7 @@
 
       <!-- Concept Workspace / Visualization Stage -->
       <div id="concept-detail" class="concept-detail" hidden>
-        <button type="button" id="concept-back" class="back-link">&larr; All Concepts</button>
+        <button type="button" id="concept-back" class="back-link">&larr; Back to TainTube</button>
         <div class="concept-meta">
           <span id="concept-category" class="meta-label"></span>
           <span id="concept-status" class="meta-status"></span>
@@ -88,9 +92,9 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/davidtian278-hue" target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep" aria-hidden="true">/</span>
-      <a href="mailto:you@example.com">Email</a>
+      <a href="mailto:davidtian278@gmail.com">Email</a>
     </div>
   </footer>
 </body>

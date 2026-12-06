@@ -127,7 +127,7 @@
 
   function renderTopicTabs() {
     const topics = window.ConceptFramework.getTopics(activeSubject);
-    const topicChoices = [...topics, "all"];
+    const topicChoices = topics.length ? [...topics, "all"] : [];
     if (!activeTopic || !topicChoices.includes(activeTopic)) {
       activeTopic = topics[0] || "all";
     }
@@ -161,56 +161,20 @@
     if (items.length === 0) {
       const empty = document.createElement("li");
       empty.className = "empty-state";
-      empty.textContent = "No concepts in this tab yet.";
+      empty.textContent = "No concepts in this subject yet.";
       elements.conceptsList.appendChild(empty);
       return;
     }
 
     items.forEach((concept) => {
       const li = document.createElement("li");
-      li.className = "entry-item";
-
-      const header = document.createElement("div");
-      header.className = "entry-header";
-
-      const title = document.createElement("h2");
-      title.className = "entry-title";
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "entry-title-btn";
-      btn.textContent = concept.title;
-      btn.addEventListener("click", () => {
-        window.location.hash = `#concepts/${concept.id}`;
-      });
-
-      title.appendChild(btn);
-      header.appendChild(title);
-
-      const meta = document.createElement("span");
-      meta.className = "entry-meta";
-      const metaLabel = activeTopic === "all" && concept.topic ? concept.topic : concept.category;
-      meta.textContent = `${metaLabel} · ${concept.status || "planned"}`;
-      header.appendChild(meta);
-
-      li.appendChild(header);
-
-      if (concept.summary) {
-        const desc = document.createElement("p");
-        desc.className = "entry-desc";
-        desc.textContent = concept.summary;
-        li.appendChild(desc);
-      }
-
-      const linksWrap = document.createElement("div");
-      linksWrap.className = "entry-links";
+      li.className = "concept-row";
       const openLink = document.createElement("a");
-      openLink.className = "entry-link";
+      openLink.className = "concept-link";
       openLink.href = `#concepts/${concept.id}`;
-      openLink.textContent = concept.status === "interactive" ? "Open visualization" : "Open notes";
-      linksWrap.appendChild(openLink);
-      li.appendChild(linksWrap);
-
+      openLink.textContent = concept.title;
+      openLink.title = concept.title;
+      li.appendChild(openLink);
       elements.conceptsList.appendChild(li);
     });
   }
@@ -265,7 +229,7 @@
           }
           elements.conceptsIndex.hidden = true;
           elements.conceptDetail.hidden = false;
-          elements.conceptBack.innerHTML = `&larr; Back to ${activeSubject || "Concepts"}`;
+          elements.conceptBack.innerHTML = `&larr; Back to ${activeSubject || "TainTube"}`;
           window.ConceptFramework.mount(concept, elements.conceptEls);
           return;
         }

@@ -4,22 +4,12 @@
  */
 window.SITE_PROJECTS = [
   {
-    title: "Project Title One",
-    meta: "2026",
+    title: "Arcaea Score Tracker & B50 Generator",
+    meta: "Python · Discord bot",
     description:
-      "A concise one- or two-sentence summary of what you built, the problem it solves, and the tools used.",
+      "A Discord bot that uses Gemini to read Arcaea result screenshots, logs scores in Google Sheets, and creates a shareable image of your best 50 plays.",
     links: [
-      { label: "GitHub", url: "https://github.com/yourusername/project-one" },
-      { label: "Live Demo", url: "#" }
-    ]
-  },
-  {
-    title: "Project Title Two",
-    meta: "2025",
-    description:
-      "Another project entry. Replace this with a real engineering build, simulation, script, or web app.",
-    links: [
-      { label: "GitHub", url: "https://github.com/yourusername/project-two" }
+      { label: "GitHub", url: "https://github.com/davidtian278-hue/Arcaea-B30-Generator" }
     ]
   }
 ];
