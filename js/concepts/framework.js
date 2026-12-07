@@ -416,12 +416,13 @@
       els.resetBtn.onclick = null;
     }
 
-    if (concept.worksheet || concept.notes?.length) {
+    if (concept.worksheet || concept.notes?.length || concept.mountNotes) {
       els.notes.innerHTML = "";
       if (concept.worksheet) {
         const worksheet = document.createElement("section");
         worksheet.className = "concept-worksheet";
         const heading = document.createElement("h2");
+        heading.id = "concept-worksheet-heading";
         heading.textContent = "Practice worksheet";
         const link = document.createElement("a");
         link.className = "entry-link";
@@ -443,10 +444,19 @@
           }
           worksheet.append(topicsHeading, topics);
         }
+        if (concept.solutionPdf) {
+          const solution = document.createElement("a");
+          solution.id = "concept-solution-pdf";
+          solution.className = "entry-link";
+          solution.href = concept.solutionPdf;
+          solution.textContent = "Open my worked solution (PDF)";
+          worksheet.appendChild(solution);
+        }
         if (concept.solutionVideo) {
           const walkthrough = document.createElement("details");
           walkthrough.className = "solution-walkthrough";
           const toggle = document.createElement("summary");
+          toggle.id = "concept-solution-video";
           toggle.textContent = "Watch my solution";
           const note = document.createElement("p");
           note.textContent = "This video reflects my interpretation of the problem and how I would solve it. It’s an unofficial walkthrough for study and reference.";
@@ -467,6 +477,7 @@
         p.textContent = paragraph;
         els.notes.appendChild(p);
       });
+      concept.mountNotes?.(els.notes);
       els.notes.hidden = false;
       if (typeof window.renderMathInElement === "function") {
         window.renderMathInElement(els.notes, {

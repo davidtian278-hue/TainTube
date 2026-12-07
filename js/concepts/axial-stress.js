@@ -100,17 +100,110 @@
     text(c, 140, 211, "Yield load  " + capacity.toFixed(1) + " kN    ·    FS  " + fs, 13);
   }
 
+  const tensileCurves = [
+    {
+      name: "Mild steel",
+      description: "A very typical stress–strain curve. Once the steel starts to yield, it keeps stretching at nearly constant stress. Then strain hardening kicks in, and it takes more stress to keep stretching it. Eventually, the steel thins in one spot and breaks.",
+      elastic: [[35, 142], [56, 89]],
+      plateauEnd: [92, 89],
+      plastic: [[92, 89], [112, 89], [148, 29], [183, 29]],
+      necking: [[183, 29], [218, 29], [240, 43], [258, 62]]
+    },
+    {
+      name: "Rubber",
+      description: "Rubber can stretch well beyond its original length and still spring back. It gets harder to stretch as you pull it farther, and eventually it snaps.",
+      elastic: [[35, 142], [112, 126], [204, 142], [238, 35]]
+    },
+    {
+      name: "Glass",
+      description: "Glass stretches a little when you pull on it. Then it breaks with almost no permanent stretching.",
+      elastic: [[35, 142], [83, 39]]
+    }
+  ];
+
+  function drawTensileCurve(c, material) {
+    line(c, 35, 142, 269, 142, muted);
+    line(c, 35, 142, 35, 18, muted);
+    text(c, 152, 164, "Strain", 12, muted);
+    text(c, 8, 15, "Stress", 12, muted, "left");
+
+    if (material.plateauEnd) line(c, ...material.elastic.at(-1), ...material.plateauEnd, rust, 2.5);
+    const segments = [[material.elastic, blue], [material.plastic, rust], [material.necking, muted]];
+    for (const [points, color] of segments) {
+      if (!points) continue;
+      c.beginPath();
+      c.moveTo(...points[0]);
+      if (points.length === 2) c.lineTo(...points[1]);
+      else c.bezierCurveTo(...points[1], ...points[2], ...points[3]);
+      c.strokeStyle = color;
+      c.lineWidth = 2.5;
+      c.stroke();
+    }
+    const [x, y] = (material.necking || material.elastic).at(-1);
+    const nearRight = x > 220;
+    c.beginPath();
+    c.arc(x, y, 3, 0, 2 * Math.PI);
+    c.fillStyle = ink;
+    c.fill();
+    text(c, x + (nearRight ? 6 : 11), y + 17, "Fracture", 11, ink, nearRight ? "right" : "left");
+  }
+
+  function mountTensileCurves(notes) {
+    const section = document.createElement("section");
+    section.className = "tensile-curves";
+    const heading = document.createElement("h2");
+    heading.id = "concept-stress-strain";
+    heading.textContent = "Stress–strain curves in tension";
+    const intro = document.createElement("p");
+    intro.textContent = "Elastic means the material returns to its original length when you release the load. Plastic means some of the stretch stays. Each sketch uses its own scale.";
+    const key = document.createElement("p");
+    key.className = "tensile-curve-key";
+    for (const [color, region] of [[blue, "Elastic"], [rust, "Plastic before necking"], [muted, "Necking"]]) {
+      const item = document.createElement("span");
+      item.style.setProperty("--curve-color", color);
+      item.textContent = region;
+      key.append(item);
+    }
+    const grid = document.createElement("div");
+    grid.className = "tensile-curve-grid";
+    for (const material of tensileCurves) {
+      const figure = document.createElement("figure");
+      const title = document.createElement("h3");
+      title.textContent = material.name;
+      const canvas = document.createElement("canvas");
+      canvas.width = 560;
+      canvas.height = 344;
+      canvas.setAttribute("aria-hidden", "true");
+      const c = canvas.getContext("2d");
+      if (c) {
+        c.scale(2, 2);
+        drawTensileCurve(c, material);
+      }
+      const caption = document.createElement("figcaption");
+      caption.textContent = material.description;
+      figure.append(title, canvas, caption);
+      grid.append(figure);
+    }
+    section.append(heading, intro, key, grid);
+    notes.append(section);
+  }
+
   window.ConceptFramework.register({
     id: "axial-stress-yielding", subject: "Statics", topic: "Stress & Bending",
     title: "Axial Normal Stress, Yielding & Factor of Safety", category: "engineering", status: "interactive",
-    summary: "Axial stress is the force divided by the bar’s cross-sectional area. For the same force, a thicker bar has less stress. Yielding begins when the stress magnitude reaches the material’s yield strength.",
+    summary: "Pulling or pushing along a bar creates axial normal stress. Pulling stretches the bar, and pushing shortens it. The same force causes more stress in a thinner bar. Once the stress reaches the material’s yield strength, some of that change in length is permanent.",
     formula: "\\sigma = \\frac{F}{A} \\qquad A=\\frac{\\pi d^2}{4} \\qquad \\mathrm{FS}=\\frac{\\sigma_y}{|\\sigma|}",
     formulaText: "σ = F/A     A = πd²/4     FS = σᵧ/|σ|",
     controls: [
       { id: "load", label: "Axial load", type: "range", min: -180, max: 180, step: 1, value: 50, unit: "kN" },
       { id: "diameter", label: "Bar diameter", type: "range", min: 10, max: 30, step: 1, value: 20, unit: "mm" }
     ],
-    notes: ["The steel has an assumed yield strength of 250 MPa in tension and compression. A factor of safety of 1 marks first yield. The model uses nominal stress based on the original area and assumes the bar is restrained against buckling."],
+    notes: [
+      "Say a steel rod is under 125 MPa of tension and starts to yield at 250 MPa. The factor of safety against yielding is 2 because the stress would have to double before the rod starts to yield.",
+      "Engineers use this margin because real loads can be higher than expected and material strength can vary. How much margin they need depends on what the part is used for.",
+      "The bar in this visual yields at 250 MPa in tension or compression. The stress calculation uses the bar’s original cross-sectional area."
+    ],
+    mountNotes: mountTensileCurves,
     mount(ctx) {
       const stage = ctx.createCanvas(w => w < 540 ? 446 : 232);
       stage.canvas.setAttribute("role", "img");

@@ -15,6 +15,7 @@
   <script defer src="js/concepts/torsion.js"></script>
   <script defer src="js/concepts/axial-stress.js"></script>
   <script defer src="js/concepts/beam-diagrams.js"></script>
+  <script defer src="js/concepts/course-interactives.js"></script>
   <script defer src="js/concepts/registry.js"></script>
   <script defer src="js/main.js"></script>
 </head>
@@ -25,7 +26,10 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#about" class="nav-link is-active" data-route="about">About Me</a>
         <a href="#projects" class="nav-link" data-route="projects">Projects</a>
-        <a href="#concepts" class="nav-link" data-route="concepts">TainTube</a>
+        <a href="#concepts" class="nav-link taintube-nav-link" data-route="concepts">
+          TainTube
+          <img id="taintube-thumbnail" class="taintube-thumbnail" src="assets/images/taintube-chinchilla.png" width="26" height="26" alt="" hidden>
+        </a>
       </nav>
     </div>
   </header>
@@ -51,41 +55,83 @@
     <!-- Concepts View -->
     <section id="view-concepts" class="view" aria-labelledby="concepts-heading" hidden>
       <div id="concepts-index">
-        <h1 id="concepts-heading" class="page-title">TainTube</h1>
-        <figure class="taintube-mascot">
-          <img src="assets/images/taintube-chinchilla.png" width="1400" height="1400" alt="A gray chinchilla holding a paper TainTube sign">
-          <figcaption>(No, the mispelt last name was not an accident.)</figcaption>
-        </figure>
-        <p class="page-intro">
-          Notes, formulas, and interactive engineering &amp; mathematics visualizations organized by subject.
-        </p>
-
-        <div id="subject-tabs" class="subject-bar" role="tablist" aria-label="Subjects"></div>
-        <div id="topic-tabs" class="filter-bar" role="tablist" aria-label="Topics within subject"></div>
-
-        <ul id="concepts-list" class="entry-list" aria-live="polite"></ul>
+        <nav class="subject-sidebar" aria-labelledby="courses-heading">
+          <h2 id="courses-heading">Courses</h2>
+          <div id="subject-tabs" class="subject-bar"></div>
+        </nav>
+        <div class="subject-content">
+          <div class="taintube-heading">
+            <h1 id="concepts-heading" class="page-title"><a href="#concepts">TainTube</a></h1>
+          </div>
+          <div id="taintube-landing">
+            <figure class="taintube-mascot">
+              <img src="assets/images/taintube-chinchilla.png" width="1400" height="1400" alt="A gray chinchilla holding a paper TainTube sign">
+              <figcaption>(No, the mispelt last name was not an accident.)</figcaption>
+            </figure>
+            <p class="page-intro">
+              Notes, formulas, and interactive engineering &amp; mathematics visualizations organized by subject.
+            </p>
+          </div>
+          <section id="subject-materials" aria-labelledby="subject-heading" hidden>
+            <div class="subject-header">
+              <h2 id="subject-heading" class="subject-heading"></h2>
+              <figure id="statics-bridge" class="statics-bridge" hidden>
+                <img src="assets/images/statics-truss-bridge.jpg" width="960" height="640" alt="A wooden truss footbridge reflected in a calm river" loading="lazy">
+                <figcaption>
+                  <a href="https://commons.wikimedia.org/wiki/File:Wooden_pedestrian_truss_bridge_over_a_river_in_Transylvania_%282025%29.jpg">Paul Colin Hennig firstdorsal.eu</a>
+                  · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Cropped
+                </figcaption>
+              </figure>
+            </div>
+            <div class="course-layout">
+              <aside id="course-resources" class="course-resources" aria-label="Course resources">
+                <details>
+                  <summary>Materials</summary>
+                  <div id="course-materials-list"></div>
+                </details>
+                <details>
+                  <summary>Interactives</summary>
+                  <ul id="course-interactives" class="entry-list"></ul>
+                </details>
+              </aside>
+              <section id="course-curriculum" class="course-section" aria-labelledby="curriculum-heading" hidden>
+                <h3 id="curriculum-heading">Concepts by unit</h3>
+                <div id="topic-tabs" class="filter-bar" role="tablist" aria-label="Topics within subject"></div>
+                <ul id="concepts-list" class="entry-list" aria-live="polite"></ul>
+              </section>
+            </div>
+          </section>
+        </div>
       </div>
 
       <!-- Concept Workspace / Visualization Stage -->
       <div id="concept-detail" class="concept-detail" hidden>
-        <button type="button" id="concept-back" class="back-link">&larr; Back to TainTube</button>
-        <div class="concept-meta">
-          <span id="concept-category" class="meta-label"></span>
-          <span id="concept-status" class="meta-status"></span>
+        <div class="concept-sidebar">
+          <button type="button" id="concept-back" class="back-link">&larr; Back to TainTube</button>
+          <nav id="concept-outline" class="concept-outline" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol id="concept-outline-links"></ol>
+          </nav>
         </div>
-        <h1 id="concept-title" class="page-title"></h1>
-        <p id="concept-summary" class="page-intro"></p>
+        <div class="concept-content">
+          <div class="concept-meta">
+            <span id="concept-category" class="meta-label"></span>
+            <span id="concept-status" class="meta-status"></span>
+          </div>
+          <h1 id="concept-title" class="page-title"></h1>
+          <p id="concept-summary" class="page-intro"></p>
 
-        <div id="concept-formula" class="formula-box" hidden></div>
+          <div id="concept-formula" class="formula-box" hidden></div>
 
-        <div id="concept-stage" class="concept-stage" aria-label="Interactive visualization stage"></div>
+          <div id="concept-stage" class="concept-stage" aria-label="Interactive visualization stage"></div>
 
-        <div id="concept-controls-wrap" class="concept-controls-wrap" hidden>
-          <div id="concept-controls" class="concept-controls"></div>
-          <button type="button" id="concept-reset" class="text-btn">Reset parameters</button>
+          <div id="concept-controls-wrap" class="concept-controls-wrap" hidden>
+            <div id="concept-controls" class="concept-controls"></div>
+            <button type="button" id="concept-reset" class="text-btn">Reset parameters</button>
+          </div>
+
+          <div id="concept-notes" class="prose concept-notes" hidden></div>
         </div>
-
-        <div id="concept-notes" class="prose concept-notes" hidden></div>
       </div>
     </section>
   </main>
@@ -94,7 +140,7 @@
     <div class="footer-inner">
       <a href="https://github.com/davidtian278-hue" target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep" aria-hidden="true">/</span>
-      <a href="mailto:davidtian278@gmail.com">Email</a>
+      <a href="mailto:davidtian277@gmail.com">Email</a>
     </div>
   </footer>
 </body>
