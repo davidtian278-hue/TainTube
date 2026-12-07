@@ -306,7 +306,10 @@
     c.beginPath();
     c.arc(sectionX, na, 3.5, 0, Math.PI * 2);
     c.fill();
-    label(c, "NA", x + 16, na - 8, { size: 10 });
+    const axisLabelX = x + 5;
+    label(c, "+y", axisLabelX, na - 24, { color: ink });
+    label(c, "NA", axisLabelX, na - 6, { size: 10 });
+    label(c, "−y", axisLabelX, na + 20, { color: ink });
   }
   const sectionOptions = [
     { value: "rect", label: "Rectangle" },
@@ -322,7 +325,7 @@
     category: "engineering",
     status: "interactive",
     summary:
-      "In pure bending, the bending moment is constant and transverse shear is zero. The neutral axis passes through the centroid, where normal stress is zero. As the beam bends, material farther from this axis stretches or compresses more. The stress magnitude grows in direct proportion to that distance, so the outer surface farthest from the neutral axis has the greatest stress magnitude.",
+      "In pure bending, the bending moment is constant and transverse shear is zero. The neutral axis passes through the centroid, where normal stress is zero. As the beam bends, material farther from this axis stretches or compresses more. The stress magnitude grows in direct proportion to that distance, so the outer surface farthest from the neutral axis has the greatest stress magnitude. +y is above the neutral axis, and −y is below it.",
     formula: "\\sigma(y) = -\\frac{M y}{I} \\qquad \\sigma(0) = 0",
     formulaText: "σ(y) = −M·y / I    σ(0) = 0",
     worksheet: "assets/worksheets/pure-bending-worksheet.pdf",
@@ -334,6 +337,7 @@
       "Finding the second moment of area with the parallel-axis theorem",
       "Calculating maximum tensile and compressive bending stresses"
     ],
+    solutionPdf: "assets/worksheets/pure-bending-worked-solution.pdf",
     solutionVideo: "assets/videos/t-beam-worked-solution.mp4",
     solutionVideoPoster: "assets/videos/t-beam-worked-solution-preview.webp",
     controls: [
@@ -382,7 +386,7 @@
         drawSectionAndStress(c, sectionX, sectionY, sectionWidth, h - sectionY - inset, sec, sigmaTop, sigmaBot);
 
         stage.canvas.setAttribute("aria-label",
-          `${shapeName} under ${moment} kN·m. Top stress ${topStress} MPa. Bottom stress ${bottomStress} MPa. Neutral axis ${sec.yBar.toFixed(1)} mm above the bottom.`);
+          `${shapeName} under ${moment} kN·m. Top stress ${topStress} MPa. Bottom stress ${bottomStress} MPa. Neutral axis ${sec.yBar.toFixed(1)} mm above the bottom. Positive y is above the neutral axis and negative y is below it.`);
       }
 
       stage.onResize(render);
