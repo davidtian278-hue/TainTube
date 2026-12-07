@@ -6,10 +6,19 @@
   const subjects = window.ConceptFramework.getSubjects();
   const subjectSlug = subject => subject.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const subjectsBySlug = new Map(subjects.map(subject => [subjectSlug(subject), subject]));
-  const starterNotes = {
-    "Differential Equations": ["First-order equations", "In y′ = k·y, the rate of change is proportional to the current value. With starting value y₀, the solution is y(t) = y₀eᵏᵗ. A negative k gives decay, and a positive k gives growth."],
-    "Thermodynamics": ["Ideal gases and isothermal processes", "An ideal gas follows PV = nRT. If the temperature stays constant, pressure goes up as volume goes down. The area under the pressure–volume curve gives the work done by the gas during a reversible expansion."],
-    "Linear Algebra": ["Matrices as transformations", "The columns of a matrix tell you where the basis vectors go. The absolute value of the determinant tells you how much areas scale. A negative determinant reverses orientation, and a zero determinant collapses area."]
+  const curriculumMaterials = {
+    "Differential Equations": {
+      description: "My MA 266 notes, organized in assignment order. Each topic has a short explanation and an example or key result.",
+      featuredTopics: ["ode-integrating-factor", "ode-characteristic-roots", "ode-eigenvalues", "ode-laplace-ivp"]
+    },
+    "Thermodynamics": {
+      description: "My ME 200 notes, organized in lecture order. The topics go from setting up a system and writing energy balances to working through power and refrigeration cycles.",
+      featuredTopics: ["thermo-closed-first-law", "thermo-flow-first-law", "thermo-flow-entropy"]
+    },
+    "Linear Algebra": {
+      description: "Math 265 notes organized by the homework schedule. Repeated lessons on the same section are grouped together.",
+      featuredTopics: ["linalg-row-reduction", "linalg-null-column-spaces", "linalg-diagonalization", "linalg-least-squares"]
+    }
   };
   const staticsUnits = [
     ["Forces & Particle Equilibrium", ["force-vectors-3d", "vector-projections-dot-product", "particle-equilibrium"]],
@@ -30,6 +39,25 @@
   const staticsLocations = new Map(staticsUnits.flatMap(unit =>
     unit.ids.map((id, index) => [id, { unit, number: `${unit.number}.${index + 1}` }])
   ));
+  function unitsForLessons(subject) {
+    const units = new Map();
+    for (const concept of window.ConceptFramework.filter({ subject })) {
+      if (!concept.section) continue;
+      let unit = units.get(concept.topic);
+      if (!unit) {
+        unit = { title: concept.topic, number: units.size + 1, ids: [] };
+        units.set(concept.topic, unit);
+      }
+      unit.ids.push(concept.id);
+    }
+    return [...units.values()];
+  }
+  const courseUnits = new Map([
+    ["Statics", staticsUnits],
+    ["Differential Equations", unitsForLessons("Differential Equations")],
+    ["Thermodynamics", unitsForLessons("Thermodynamics")],
+    ["Linear Algebra", unitsForLessons("Linear Algebra")]
+  ]);
   let activeSubject = null;
   let activeTopic = null;
   let outlineTargets = new Map();
@@ -150,7 +178,7 @@
   }
 
   function renderTopicTabs() {
-    const topics = staticsUnits.map(unit => ({ id: unit.number, label: `${unit.number}. ${unit.title}` }));
+    const topics = courseUnits.get(activeSubject).map(unit => ({ id: unit.number, label: `${unit.number}. ${unit.title}` }));
     const topicChoices = [{ id: "all", label: "All units" }, ...topics];
     if (!topicChoices.some(topic => topic.id === activeTopic)) {
       activeTopic = topicChoices[0]?.id || "all";
@@ -177,7 +205,8 @@
 
   function conceptTitle(concept) {
     const location = staticsLocations.get(concept.id);
-    return location ? `${location.number} ${concept.title}` : concept.title;
+    const number = location?.number ?? concept.section;
+    return number ? `${number} ${concept.title}` : concept.title;
   }
 
   function conceptRow(concept) {
@@ -189,6 +218,12 @@
     openLink.textContent = conceptTitle(concept);
     openLink.title = openLink.textContent;
     li.appendChild(openLink);
+    if (window.ConceptFramework.isUnderConstruction(concept)) {
+      const badge = document.createElement("span");
+      badge.className = "construction-status";
+      badge.textContent = "Under construction";
+      li.appendChild(badge);
+    }
     return li;
   }
 
@@ -201,14 +236,19 @@
     const interactives = concepts.filter(concept => concept?.mount);
     interactivesList.replaceChildren(...interactives.map(conceptRow));
     if (activeSubject === "Statics") {
-      const bending = window.ConceptFramework.getById("pure-bending-neutral-axis");
       const list = document.createElement("ul");
       list.className = "entry-list";
       const resources = [
-        ["Pure bending practice worksheet (PDF)", bending.worksheet],
-        ["Pure bending worked solution (PDF)", bending.solutionPdf],
-        ["Pure bending solution video", `#concepts/${bending.id}?section=solution-video`]
-      ];
+        ["force-vectors-3d", "3D force vectors"],
+        ["pure-bending-neutral-axis", "Pure bending"]
+      ].flatMap(([id, label]) => {
+        const concept = window.ConceptFramework.getById(id);
+        return [
+          [`${label} practice worksheet (PDF)`, concept.worksheet],
+          [`${label} worked solution (PDF)`, concept.solutionPdf],
+          [`${label} solution video`, `#concepts/${id}?section=solution-video`]
+        ];
+      });
       for (const [label, href] of resources) {
         const item = document.createElement("li");
         item.className = "concept-row";
@@ -220,22 +260,23 @@
         list.append(item);
       }
       materialsList.append(list);
-    } else if (starterNotes[activeSubject]) {
-      const [title, explanation] = starterNotes[activeSubject];
-      const notes = document.createElement("div");
+    } else if (curriculumMaterials[activeSubject]) {
+      const { description, featuredTopics } = curriculumMaterials[activeSubject];
+      const notes = document.createElement("p");
       notes.className = "course-notes";
-      const heading = document.createElement("h3");
-      heading.textContent = title;
-      const text = document.createElement("p");
-      text.textContent = explanation;
-      notes.append(heading, text);
-      materialsList.append(notes);
+      notes.textContent = description;
+      const list = document.createElement("ul");
+      list.className = "entry-list";
+      for (const id of featuredTopics) {
+        list.append(conceptRow(window.ConceptFramework.getById(id)));
+      }
+      materialsList.append(notes, list);
     }
   }
 
   function renderConceptsList() {
     elements.conceptsList.replaceChildren();
-    for (const unit of staticsUnits) {
+    for (const unit of courseUnits.get(activeSubject)) {
       if (activeTopic !== "all" && activeTopic !== unit.number) continue;
       const group = document.createElement("li");
       group.className = "concept-unit";
@@ -345,14 +386,14 @@
           activeSubject = concept.subject;
         }
         const staticsLocation = staticsLocations.get(concept.id);
-        activeTopic = staticsLocation?.unit.number ?? concept.topic;
+        const unit = staticsLocation?.unit ?? courseUnits.get(concept.subject)?.find(item => item.title === concept.topic);
+        activeTopic = unit?.number ?? concept.topic;
         elements.conceptsIndex.hidden = true;
         elements.conceptDetail.hidden = false;
         elements.conceptBack.innerHTML = `&larr; Back to ${activeSubject || "TainTube"}`;
         window.ConceptFramework.mount(concept, elements.conceptEls);
         elements.conceptEls.title.textContent = conceptTitle(concept);
-        if (staticsLocation) {
-          const { unit } = staticsLocation;
+        if (unit) {
           elements.conceptEls.category.textContent = `Unit ${unit.number} · ${unit.title}`;
         }
         renderOutline(concept);
@@ -372,7 +413,7 @@
         activeSubject = subject;
         elements.subjectHeading.textContent = subject;
         renderCourseResources();
-        elements.curriculum.hidden = subject !== "Statics";
+        elements.curriculum.hidden = !courseUnits.has(subject);
         if (!elements.curriculum.hidden) {
           renderTopicTabs();
           renderConceptsList();

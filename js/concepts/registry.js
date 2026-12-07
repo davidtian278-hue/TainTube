@@ -217,10 +217,20 @@
     topic: "Vectors & Equilibrium",
     title: "3D Force Vectors & Unit Direction",
     category: "mathematics",
-    status: "planned",
+    status: "worksheet",
     summary:
-      "A force directed along a physical cable or line is resolved into Cartesian components by scaling its magnitude with the spatial unit vector.",
-    formula: "\\mathbf{F} = |\\mathbf{F}|\\,\\frac{\\mathbf{r}}{|\\mathbf{r}|}"
+      "A force along a cable can be represented in Cartesian form by multiplying the force magnitude by the unit vector along the cable.",
+    formula: "\\hat{\\mathbf{u}} = \\frac{\\mathbf{r}}{\\lVert\\mathbf{r}\\rVert} \\qquad \\mathbf{F} = \\lVert\\mathbf{F}\\rVert\\,\\hat{\\mathbf{u}}",
+    formulaText: "û = r / ‖r‖     F = ‖F‖ û",
+    worksheet: "assets/worksheets/statics-1-1-practice-worksheet.pdf",
+    worksheetTopics: [
+      "Finding a position vector from two points",
+      "Finding cable length and a unit direction vector",
+      "Writing a cable force in Cartesian components"
+    ],
+    solutionPdf: "assets/worksheets/statics-1-1-worked-solution.pdf",
+    solutionVideo: "assets/videos/statics-1-1-worked-solution.mp4",
+    solutionVideoPoster: "assets/videos/statics-1-1-worked-solution-preview.webp"
   });
 
   register({
