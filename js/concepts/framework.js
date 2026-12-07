@@ -5,7 +5,7 @@
  *   - id: string (unique URL slug, used in #concepts/<id>)
  *   - title: string
  *   - category: "engineering" | "mathematics"
- *   - status: "planned" | "draft" | "interactive"
+ *   - status: "planned" | "draft" | "notes" | "worksheet" | "interactive"
  *   - summary: string
  *   - formula?: string (optional equation/notation shown above the stage)
  *   - controls?: Array<{ id, label, type: "range"|"checkbox", min?, max?, step?, value, unit? }>
@@ -350,32 +350,20 @@
     };
   }
 
-  function renderPlaceholderStage(stageEl, concept) {
-    stageEl.innerHTML = "";
-    const box = document.createElement("div");
-    box.className = "stage-placeholder";
-    box.innerHTML = `
-      <p>Visualization framework ready for <strong>${escapeHtml(concept.title)}</strong>.</p>
-      <p>Implement <code>mount(ctx)</code> in <code>js/concepts/registry.js</code> (or a dedicated file under <code>js/concepts/</code>) to render a Canvas or SVG visualization here.</p>
-    `;
-    stageEl.appendChild(box);
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function isUnderConstruction(concept) {
+    return concept.id !== "pure-bending-neutral-axis" && concept.status !== "worksheet";
   }
 
   function mount(concept, els) {
     cleanupActive();
 
     els.category.textContent = concept.topic || concept.category || "concept";
-    els.status.textContent = concept.status || "planned";
+    const underConstruction = isUnderConstruction(concept);
+    els.status.textContent = underConstruction ? "Under construction" : concept.status;
+    els.status.classList.toggle("construction-status", underConstruction);
     els.title.textContent = concept.title;
     els.summary.textContent = concept.summary || "";
+    els.stage.hidden = typeof concept.mount !== "function";
 
     if (concept.formula) {
       if (window.katex && typeof window.katex.render === "function") {
@@ -500,7 +488,7 @@
         activeCleanups.push(maybeCleanup);
       }
     } else {
-      renderPlaceholderStage(els.stage, concept);
+      els.stage.replaceChildren();
     }
   }
 
@@ -510,6 +498,7 @@
     getById,
     getSubjects,
     getTopics,
+    isUnderConstruction,
     filter,
     mount,
     cleanupActive

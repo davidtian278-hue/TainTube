@@ -43,8 +43,8 @@
     return Array.from({ length: 61 }, (_, index) => fn(from + (to - from) * index / 60));
   }
 
-  function mountChart(ctx, draw) {
-    const stage = ctx.createCanvas(286);
+  function mountChart(ctx, draw, height = 286) {
+    const stage = ctx.createCanvas(height);
     stage.canvas.setAttribute("role", "img");
     function render() {
       stage.ctx.clearRect(0, 0, stage.width, stage.height);
@@ -56,6 +56,106 @@
     ctx.onUpdate(render);
     render();
   }
+
+  const tankCapacity = 200;
+  const tankMinutes = 30;
+  const maxConcentration = 50;
+
+  function mixtureAt(state, time) {
+    const { initialVolume, initialSalt, inflow, outflow, inletSalt } = state;
+    const netFlow = inflow - outflow;
+    const volume = Math.max(0, Math.min(tankCapacity, initialVolume + netFlow * time));
+    if (volume === 0) return { volume, concentration: null };
+    if (initialVolume === 0) return { volume, concentration: inletSalt };
+    if (inflow === 0) return { volume, concentration: initialSalt };
+
+    // The difference from the inlet concentration decays at rate inflow / volume.
+    // At capacity, overflow keeps the volume constant.
+    const changingTime = netFlow > 0 ? Math.min(time, (tankCapacity - initialVolume) / netFlow) : time;
+    const dilution = netFlow === 0 ? time / initialVolume
+      : Math.log1p(netFlow * changingTime / initialVolume) / netFlow
+        + (time - changingTime) / tankCapacity;
+    const concentration = inletSalt + (initialSalt - inletSalt) * Math.exp(-inflow * dilution);
+    return { volume, concentration };
+  }
+
+  function drawTank(c, width, { volume, concentration }, inflow, outflow) {
+    const center = width / 2;
+    const left = center - 54, right = center + 54;
+    const top = 52, base = 200;
+    const surface = base - (base - top) * volume / tankCapacity;
+    text(c, "Mixing tank", center, 22, "center");
+    c.fillStyle = "#dbeaf6";
+    c.fillRect(left, surface, right - left, base - surface);
+    if (volume > 0) path(c, [[left, surface], [right, surface]], blue, 2);
+    path(c, [[left, top], [left, base], [right, base], [right, top]], ink, 1.5);
+    path(c, [[left - 12, 36], [center, 36], [center, 45]], ink, 1.5);
+    if (inflow) {
+      path(c, [[center, 45], [center, Math.max(52, surface)]], blue, 1 + inflow / 8);
+    }
+    path(c, [[right, base - 7], [right + 17, base - 7], [right + 17, base + 9]], ink, 1.5);
+    if (outflow) path(c, [[right + 17, base + 9], [right + 17, base + 23]], blue, 1 + outflow / 8);
+    if (concentration !== null) text(c, concentration.toFixed(1) + " g/L", center, 227, "center");
+    text(c, "In " + inflow.toFixed(1) + " L/min  ·  Out " + outflow.toFixed(1) + " L/min", center, 246, "center");
+  }
+
+  register({
+    id: "filling-and-draining-tank", subject: "Differential Equations", topic: "Applications & Numerical Methods",
+    title: "Water Tank & Salt Mixing", category: "mathematics", status: "interactive",
+    summary: "The tank fills or drains depending on which flow is larger. Salt comes in with the incoming water, mixes throughout the tank, and leaves at the tank’s current concentration. The volume can stay the same while the concentration changes.",
+    formula: "\\begin{gathered}\\frac{dV}{dt}=Q_{\\rm in}-Q_{\\rm out}\\\\[4pt]\\frac{dS}{dt}=Q_{\\rm in}C_{\\rm in}-Q_{\\rm out}\\frac{S}{V}\\end{gathered}",
+    formulaText: "dV/dt = inflow − outflow. dS/dt = inflow × inlet concentration − outflow × tank concentration.",
+    controls: [
+      { id: "initialVolume", label: "Starting volume", type: "range", min: 0, max: tankCapacity, step: 5, value: 100, unit: "L" },
+      { id: "inflow", label: "Inflow", type: "range", min: 0, max: 12, step: 1, value: 6, unit: "L/min" },
+      { id: "outflow", label: "Outflow", type: "range", min: 0, max: 12, step: 1, value: 4, unit: "L/min" },
+      { id: "initialSalt", label: "Starting salt concentration", type: "range", min: 0, max: maxConcentration, step: 1, value: 20, unit: "g/L" },
+      { id: "inletSalt", label: "Incoming salt concentration", type: "range", min: 0, max: maxConcentration, step: 1, value: 0, unit: "g/L" },
+      { id: "tank-plot", label: "Show on graph", type: "select", value: "volume", options: [
+        { value: "volume", label: "Volume" }, { value: "salt", label: "Salt concentration" }
+      ] },
+      { id: "tank-time", label: "Time", type: "range", min: 0, max: tankMinutes, step: 0.5, value: 8, unit: "min" }
+    ],
+    notes: [
+      "V is the volume in liters and S is the amount of salt in grams. Dividing S by V gives the tank’s concentration in grams per liter. The model assumes the salt mixes immediately.",
+      "The tank holds up to 200 L. Extra water spills over at the tank’s concentration and counts toward the total outflow in the equations. Once the tank is empty, there’s no tank concentration to plot."
+    ],
+    mount(ctx) {
+      const stackBelow = 540;
+      mountChart(ctx, (c, width, state) => {
+        const { inflow, outflow } = state;
+        const time = state["tank-time"];
+        const current = mixtureAt(state, time);
+        const drain = current.volume === 0 ? Math.min(inflow, outflow) : outflow;
+        const showSalt = state["tank-plot"] === "salt";
+        const stacked = width < stackBelow;
+        const tankWidth = stacked ? width : Math.min(255, width * 0.36);
+        drawTank(c, tankWidth, current, inflow, drain);
+        c.save();
+        c.translate(stacked ? 0 : tankWidth, stacked ? 256 : 0);
+        const { x, y } = graph(c, stacked ? width : width - tankWidth, 0, tankMinutes,
+          showSalt ? maxConcentration : tankCapacity, "Time (min)", showSalt ? "Salt concentration (g/L)" : "Water volume (L)");
+        const selectValue = mix => showSalt ? mix.concentration : mix.volume;
+        const curve = sample(0, tankMinutes, t => [t, selectValue(mixtureAt(state, t))])
+          .filter(([, value]) => value !== null).map(([t, value]) => [x(t), y(value)]);
+        if (curve.length > 1) path(c, curve, blue, 2);
+        const value = selectValue(current);
+        if (value !== null) {
+          path(c, [[x(time), y(0)], [x(time), y(value)]], ink);
+          c.beginPath();
+          c.arc(x(time), y(value), 4, 0, 2 * Math.PI);
+          c.fillStyle = blue;
+          c.fill();
+        }
+        const volumeLabel = current.volume.toFixed(1) + " L";
+        const saltLabel = current.concentration === null ? "Tank empty" : current.concentration.toFixed(1) + " g/L";
+        text(c, volumeLabel + "  ·  " + saltLabel + " at " + time + " min", 44, 268);
+        c.restore();
+        return "At " + time + " min, tank volume " + volumeLabel + ". "
+          + (current.concentration === null ? "Tank empty." : "Salt concentration " + saltLabel + ".");
+      }, width => width < stackBelow ? 542 : 286);
+    }
+  });
 
   register({
     id: "exponential-growth-decay", subject: "Differential Equations", topic: "First-Order Equations",
@@ -82,7 +182,7 @@
   });
 
   register({
-    id: "isothermal-ideal-gas", subject: "Thermodynamics", topic: "Ideal Gases",
+    id: "isothermal-ideal-gas", subject: "Thermodynamics", topic: "Properties & Ideal Gases",
     title: "Isothermal Expansion & Compression", category: "engineering", status: "interactive",
     summary: "An ideal gas at constant temperature has higher pressure in a smaller volume. On a pressure–volume diagram, the shaded area shows the size of the work. The sign depends on whether the gas expands or compresses.",
     formula: "PV=nRT \\qquad W_{\\mathrm{by}}=nRT\\ln\\!\\left(\\frac{V_f}{V_i}\\right)",
@@ -114,7 +214,46 @@
   });
 
   register({
-    id: "matrix-transformations-2d", subject: "Linear Algebra", topic: "Linear Transformations",
+    id: "carnot-engine-limit", subject: "Thermodynamics", topic: "The Second Law & Carnot Limits",
+    title: "Carnot Heat Engine", category: "engineering", status: "interactive",
+    summary: "A reversible engine gives the most work possible between two temperatures. A larger temperature difference can raise that limit, but the efficiency depends on the ratio of the two absolute temperatures.",
+    formula: "\\eta_{\\max}=1-\\frac{T_C}{T_H}\\qquad W_{\\mathrm{net}}=Q_H-Q_C",
+    formulaText: "Maximum efficiency = 1 − TC/TH. Net work = heat in − heat out.",
+    controls: [
+      { id: "hot-temperature", label: "Hot reservoir", type: "range", min: 400, max: 1000, step: 10, value: 600, unit: "K" },
+      { id: "cold-temperature", label: "Cold reservoir", type: "range", min: 250, max: 400, step: 10, value: 300, unit: "K" }
+    ],
+    notes: ["The model uses 100 kJ of heat input each cycle. The width of each colored bar shows where that energy goes. At equal reservoir temperatures, the engine produces zero net work."],
+    mount(ctx) {
+      mountChart(ctx, (c, width, state) => {
+        const hot = state["hot-temperature"], cold = state["cold-temperature"];
+        const efficiency = 1 - cold / hot;
+        const work = efficiency * 100, rejected = 100 - work;
+        const left = 24, bar = width - 2 * left;
+        text(c, "Heat in · 100 kJ at " + hot + " K", left, 44);
+        c.fillStyle = "#a64334";
+        c.fillRect(left, 54, bar, 22);
+        text(c, "Where the energy goes", left, 117);
+        c.fillStyle = "#32664a";
+        c.fillRect(left, 129, bar * efficiency, 22);
+        c.fillStyle = blue;
+        c.fillRect(left + bar * efficiency, 129, bar * (1 - efficiency), 22);
+        c.fillStyle = "#32664a";
+        c.fillRect(left, 178, 10, 10);
+        text(c, "Net work · " + work.toFixed(1) + " kJ", left + 18, 187);
+        c.fillStyle = blue;
+        c.fillRect(left, 205, 10, 10);
+        text(c, "Heat out · " + rejected.toFixed(1) + " kJ at " + cold + " K", left + 18, 214);
+        const reading = "Maximum efficiency " + work.toFixed(1) + "%";
+        text(c, reading, left, 253);
+        return "Hot reservoir " + hot + " K and cold reservoir " + cold + " K. Net work "
+          + work.toFixed(1) + " kJ from 100 kJ heat input. " + reading + ".";
+      });
+    }
+  });
+
+  register({
+    id: "matrix-transformations-2d", subject: "Linear Algebra", topic: "Linear Systems & Transformations",
     title: "2D Matrix Transformations", category: "mathematics", status: "interactive",
     summary: "A matrix moves the two basis vectors and changes the shape of the unit square. The resulting parallelogram has area equal to the absolute value of the determinant.",
     formula: "A=\\begin{bmatrix}a & b\\\\c & d\\end{bmatrix} \\qquad \\det(A)=ad-bc",
