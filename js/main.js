@@ -9,6 +9,11 @@
   const curriculumMaterials = {
     "Differential Equations": {
       description: "My MA 266 notes, organized in assignment order. Each topic has a short explanation and an example or key result.",
+      practiceProblems: [
+        ["First-Order ODE Practice Problems (PDF)", "assets/worksheets/differential-equations-first-order-practice-problems.pdf"],
+        ["Systems & Damping Practice Problems (PDF)", "assets/worksheets/differential-equations-systems-and-damping-practice-problems.pdf"],
+        ["Laplace Transform Practice Problems (PDF)", "assets/worksheets/differential-equations-laplace-practice-problems.pdf"]
+      ],
       featuredTopics: ["ode-integrating-factor", "ode-characteristic-roots", "ode-eigenvalues", "ode-laplace-ivp"]
     },
     "Thermodynamics": {
@@ -209,15 +214,20 @@
     return number ? `${number} ${concept.title}` : concept.title;
   }
 
-  function conceptRow(concept) {
+  function resourceRow(label, href) {
     const li = document.createElement("li");
     li.className = "concept-row";
     const openLink = document.createElement("a");
     openLink.className = "concept-link";
-    openLink.href = `#concepts/${concept.id}`;
-    openLink.textContent = conceptTitle(concept);
-    openLink.title = openLink.textContent;
+    openLink.href = href;
+    openLink.textContent = label;
+    openLink.title = label;
     li.appendChild(openLink);
+    return li;
+  }
+
+  function conceptRow(concept) {
+    const li = resourceRow(conceptTitle(concept), `#concepts/${concept.id}`);
     if (window.ConceptFramework.isUnderConstruction(concept)) {
       const badge = document.createElement("span");
       badge.className = "construction-status";
@@ -250,23 +260,17 @@
         ];
       });
       for (const [label, href] of resources) {
-        const item = document.createElement("li");
-        item.className = "concept-row";
-        const link = document.createElement("a");
-        link.className = "concept-link";
-        link.href = href;
-        link.textContent = label;
-        item.append(link);
-        list.append(item);
+        list.append(resourceRow(label, href));
       }
       materialsList.append(list);
     } else if (curriculumMaterials[activeSubject]) {
-      const { description, featuredTopics } = curriculumMaterials[activeSubject];
+      const { description, featuredTopics, practiceProblems = [] } = curriculumMaterials[activeSubject];
       const notes = document.createElement("p");
       notes.className = "course-notes";
       notes.textContent = description;
       const list = document.createElement("ul");
       list.className = "entry-list";
+      for (const [label, href] of practiceProblems) list.append(resourceRow(label, href));
       for (const id of featuredTopics) {
         list.append(conceptRow(window.ConceptFramework.getById(id)));
       }
