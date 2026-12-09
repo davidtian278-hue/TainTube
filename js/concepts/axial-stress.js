@@ -191,6 +191,7 @@
   window.ConceptFramework.register({
     id: "axial-stress-yielding", subject: "Statics", topic: "Stress & Bending",
     title: "Axial Normal Stress, Yielding & Factor of Safety", category: "engineering", status: "interactive",
+    worksheet: "assets/worksheets/statics-7-1-practice-worksheet.pdf",
     summary: "Pulling or pushing along a bar creates axial normal stress. Pulling stretches the bar, and pushing shortens it. The same force causes more stress in a thinner bar. Once the stress reaches the material’s yield strength, some of that change in length is permanent.",
     formula: "\\sigma = \\frac{F}{A} \\qquad A=\\frac{\\pi d^2}{4} \\qquad \\mathrm{FS}=\\frac{\\sigma_y}{|\\sigma|}",
     formulaText: "σ = F/A     A = πd²/4     FS = σᵧ/|σ|",

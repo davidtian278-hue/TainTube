@@ -165,6 +165,7 @@
   window.ConceptFramework.register({
     id: "shear-bending-moment-diagrams", subject: "Statics", topic: "Beam Diagrams",
     title: "Shear Force & Bending Moment Diagrams", category: "engineering", status: "interactive",
+    worksheet: "assets/worksheets/statics-6-2-practice-worksheet.pdf",
     summary: "A point load makes a jump in the shear diagram. A uniform load makes a straight slope, while a load that tapers makes the shear curve. The slope of the moment diagram equals the shear.",
     formula: "\\frac{dV}{dx}=-w \\qquad \\frac{dM}{dx}=V",
     formulaText: "dV/dx = −w     dM/dx = V",

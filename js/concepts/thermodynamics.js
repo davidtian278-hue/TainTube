@@ -123,7 +123,7 @@
         "For the same cycle, heat pump COP is one greater than refrigerator COP because the warm side receives both the heat taken from the cold side and the work input."]
     ]],
     ["Gas Power Cycles", [
-      ["otto", "Air-Standard Assumptions & the Otto Cycle",
+      ["otto", "Four-Stroke Engine & the Otto Cycle",
         "An air-standard cycle models the working fluid as air and treats combustion as heat addition. In the ideal Otto cycle, heat is added at constant volume.",
         "The ideal Otto cycle models a spark-ignition engine. A higher compression ratio raises the ideal efficiency when specific heats are held constant."],
       ["diesel-dual", "Diesel & Dual Cycles",
@@ -140,11 +140,20 @@
 
   units.forEach(([unit, topics], unitIndex) => {
     topics.forEach(([id, title, summary, example], topicIndex) => {
-      window.ConceptFramework.register({
+      const concept = {
         id: "thermo-" + id, title, subject: "Thermodynamics", topic: unit,
         section: `${unitIndex + 1}.${topicIndex + 1}`,
         category: "engineering", status: "notes", summary, notes: [example]
-      });
+      };
+      if (id === "otto") {
+        concept.status = "interactive";
+        concept.mount = ({ stage }) => {
+          const engine = window.createFourStrokeEngine();
+          stage.replaceChildren(engine.element);
+          return engine.pause;
+        };
+      }
+      window.ConceptFramework.register(concept);
     });
   });
 })();
