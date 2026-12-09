@@ -161,6 +161,7 @@
     }
 
     let frame;
+    let autoPlayPending = false;
     function updateScrubber() {
       scrubber.value = Math.round(viewer.currentTime / viewer.duration * 360);
       updateSpringLength();
@@ -174,17 +175,29 @@
       button.textContent = "Play motion";
     }
 
+    function playMotion() {
+      autoPlayPending = false;
+      viewer.play();
+      button.textContent = "Pause motion";
+      updateScrubber();
+    }
+
+    function playWhenVisible() {
+      if (autoPlayPending && preview.open && viewer.modelIsVisible) playMotion();
+    }
+
+    function requestAutoplay() {
+      autoPlayPending = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      playWhenVisible();
+    }
+
     button.addEventListener("click", () => {
-      if (viewer.paused) {
-        viewer.play();
-        button.textContent = "Pause motion";
-        updateScrubber();
-      } else {
-        pauseMotion();
-      }
+      if (viewer.paused) playMotion();
+      else pauseMotion();
     });
 
     function seek(angle) {
+      autoPlayPending = false;
       pauseMotion();
       scrubber.value = angle;
       viewer.currentTime = angle / 360 * viewer.duration;
@@ -198,13 +211,16 @@
     scrubber.addEventListener("input", () => seek(Number(scrubber.value)));
     preview.addEventListener("toggle", () => {
       if (!preview.open) {
+        autoPlayPending = false;
         pauseMotion();
-      } else if (analysis) {
-        analysis.element.open = true;
+      } else {
+        if (analysis) analysis.element.open = true;
+        requestAutoplay();
       }
     });
     viewer.addEventListener("model-visibility", (event) => {
-      if (!event.detail.visible) pauseMotion();
+      if (event.detail.visible) playWhenVisible();
+      else pauseMotion();
     });
     viewer.addEventListener("error", () => {
       pauseMotion();
@@ -220,6 +236,7 @@
       status.parentElement.after(analysis.element);
     }
     seek(initialAngle);
+    if (preview.open) requestAutoplay();
   }
 
   function renderProjects() {
@@ -286,9 +303,23 @@
           status.textContent = "The 3D preview couldn’t load.";
         }
 
+        function scrollToModel(viewer) {
+          requestAnimationFrame(() => {
+            if (!preview.open || !viewer.getClientRects().length) return;
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const target = modelView.querySelector(".project-model-controls") ? modelView : viewer;
+            target.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "instant" : "smooth" });
+          });
+        }
+
         let loading = false;
         preview.addEventListener("toggle", async () => {
-          if (!preview.open || loading || preview.querySelector("model-viewer")) return;
+          if (!preview.open || loading) return;
+          const existingViewer = modelView.querySelector("model-viewer");
+          if (existingViewer) {
+            scrollToModel(existingViewer);
+            return;
+          }
 
           loading = true;
           status.textContent = "Loading 3D model…";
@@ -315,6 +346,7 @@
               status.textContent = "Drag to rotate. Right-drag to pan. Scroll or pinch to zoom.";
               if (viewer.availableAnimations.length) {
                 addModelPlayback(preview, viewer, status, modelScript, project.initialAngle);
+                scrollToModel(viewer);
               }
             }, { once: true });
             viewer.addEventListener("error", () => {
@@ -323,6 +355,7 @@
               showModelError();
             });
             status.before(viewer);
+            scrollToModel(viewer);
           } catch {
             showModelError();
           } finally {

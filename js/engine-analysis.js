@@ -85,12 +85,12 @@
         <p>The Little Blazer shows how heat and air pressure can turn a crankshaft. The cam opens the valve so the piston can draw in hot gas from an external flame. After the valve closes, the gas cools and its pressure drops. Outside air pressure pushes the piston back, and the connecting rod turns the crankshaft.</p>
         <p>The cooling fins help the gas lose heat, and the flywheel stores energy to keep the crank turning between power strokes. <a href="https://craftsmanshipmuseum.com/exhibit/fire-eater-vacuum-or-atmospheric-engine/">More on Duclos’s atmospheric engine</a></p>
       </div>
-      <p class="engine-angle"></p>
-      <dl class="engine-readings">
-        <div><dt>Piston travel</dt><dd data-piston-reading></dd></div>
-        <div><dt>Spring compression</dt><dd data-compression-reading></dd></div>
-      </dl>
       <div class="engine-torque-estimate">
+        <p class="engine-angle"></p>
+        <dl class="engine-readings">
+          <div><dt>Piston travel</dt><dd data-piston-reading></dd></div>
+          <div><dt>Spring compression</dt><dd data-compression-reading></dd></div>
+        </dl>
         <div class="engine-force-inputs">
           <label>Pressure drop (kPa)<input type="number" name="pressure" min="0" max="101.3" step="any" inputmode="decimal" value="30"></label>
         </div>

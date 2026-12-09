@@ -17,7 +17,7 @@
 
   function label(c, x, y, text, size = 13) {
     c.fillStyle = ink;
-    c.font = size + "px system-ui, sans-serif";
+    c.font = window.ConceptFramework.canvasFont(size);
     c.textAlign = "center";
     c.fillText(text, x, y);
   }

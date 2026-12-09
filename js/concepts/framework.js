@@ -22,6 +22,8 @@
  *         - onCleanup(fn): void (called when leaving the concept or switching tabs)
  */
 (function () {
+  const pageFont = getComputedStyle(document.documentElement).fontFamily;
+  const canvasFont = (size, weight = 400) => `${weight} ${size}px ${pageFont}`;
   const concepts = [];
   let activeCleanups = [];
   let activeRafId = null;
@@ -272,6 +274,12 @@
       }
 
       syncSize();
+      const font = canvasFont(13);
+      if (!document.fonts.check(font)) {
+        document.fonts.load(font).then(() => {
+          if (canvas.getBoundingClientRect().width > 0) syncSize();
+        }, () => {});
+      }
       window.addEventListener("resize", syncSize);
       activeCleanups.push(() => window.removeEventListener("resize", syncSize));
 
@@ -498,6 +506,7 @@
   }
 
   window.ConceptFramework = {
+    canvasFont,
     register,
     getAll,
     getById,

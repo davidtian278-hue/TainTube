@@ -108,7 +108,7 @@
   }
 
   function label(c, text, x, y, { size = 12, weight = 500, color = muted, align = "left" } = {}) {
-    c.font = `${weight} ${size}px system-ui, sans-serif`;
+    c.font = window.ConceptFramework.canvasFont(size, weight);
     c.fillStyle = color;
     c.textAlign = align;
     c.fillText(text, x, y);
