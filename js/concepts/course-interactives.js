@@ -17,7 +17,7 @@
   }
 
   function text(c, label, x, y, align = "left") {
-    c.font = "13px system-ui, sans-serif";
+    c.font = window.ConceptFramework.canvasFont(13);
     c.textAlign = align;
     c.fillStyle = ink;
     c.fillText(label, x, y);

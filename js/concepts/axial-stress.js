@@ -6,7 +6,7 @@
   const yieldLoad = d => yieldStress * area(d) / 1000; // kN
 
   function text(c, x, y, value, size = 13, color = ink, align = "center") {
-    c.font = size + "px system-ui, sans-serif";
+    c.font = window.ConceptFramework.canvasFont(size);
     c.fillStyle = color;
     c.textAlign = align;
     c.fillText(value, x, y);
