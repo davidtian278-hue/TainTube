@@ -460,11 +460,16 @@
         }
         els.notes.appendChild(worksheet);
       }
-      (concept.notes || []).forEach((paragraph) => {
-        const p = document.createElement("p");
-        p.textContent = paragraph;
-        els.notes.appendChild(p);
-      });
+      if (concept.notes?.length) {
+        const explanation = document.createElement("div");
+        explanation.id = "concept-explanation";
+        for (const paragraph of concept.notes) {
+          const p = document.createElement("p");
+          p.textContent = paragraph;
+          explanation.appendChild(p);
+        }
+        els.notes.appendChild(explanation);
+      }
       concept.mountNotes?.(els.notes);
       els.notes.hidden = false;
       if (typeof window.renderMathInElement === "function") {

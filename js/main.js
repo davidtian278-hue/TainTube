@@ -9,6 +9,7 @@
   const curriculumMaterials = {
     "Differential Equations": {
       description: "My MA 266 notes, organized in assignment order. Each topic has a short explanation and an example or key result.",
+      worksheetUnits: 5,
       practiceProblems: [
         ["First-Order ODE Practice Problems (PDF)", "assets/worksheets/differential-equations-first-order-practice-problems.pdf"],
         ["Systems & Damping Practice Problems (PDF)", "assets/worksheets/differential-equations-systems-and-damping-practice-problems.pdf"],
@@ -18,10 +19,12 @@
     },
     "Thermodynamics": {
       description: "My ME 200 notes, organized in lecture order. The topics go from setting up a system and writing energy balances to working through power and refrigeration cycles.",
+      worksheetUnits: 8,
       featuredTopics: ["thermo-closed-first-law", "thermo-flow-first-law", "thermo-flow-entropy"]
     },
     "Linear Algebra": {
       description: "Math 265 notes organized by the homework schedule. Repeated lessons on the same section are grouped together.",
+      worksheetUnits: 7,
       featuredTopics: ["linalg-row-reduction", "linalg-null-column-spaces", "linalg-diagonalization", "linalg-least-squares"]
     }
   };
@@ -104,6 +107,121 @@
     }
   };
 
+  function loadProjectScript(url) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = url;
+      script.onload = () => {
+        script.remove();
+        resolve(script);
+      };
+      script.onerror = () => {
+        script.remove();
+        reject(new Error(`Couldn’t load ${url}`));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  let modelViewerReady;
+
+  function addModelPlayback(preview, viewer, status, modelScript, initialAngle = 0) {
+    viewer.play();
+    viewer.pause();
+
+    const { springLengths, pistonTravel } = modelScript;
+    const controls = document.createElement("div");
+    controls.className = "project-model-controls";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Play motion";
+
+    const label = document.createElement("label");
+    label.textContent = "Engine cycle";
+
+    const scrubber = document.createElement("input");
+    scrubber.type = "range";
+    scrubber.min = "0";
+    scrubber.max = "360";
+    scrubber.value = "0";
+    label.appendChild(scrubber);
+
+    const springLength = document.createElement("span");
+    springLength.className = "project-spring-length";
+    if (springLengths?.length) {
+      springLength.textContent = `Spring length ${springLengths[0].toFixed(1)} mm`;
+    }
+
+    function updateSpringLength() {
+      const length = springLengths?.[Number(scrubber.value)];
+      if (length === undefined) return;
+      const text = `Spring length ${length.toFixed(1)} mm`;
+      if (springLength.textContent !== text) springLength.textContent = text;
+    }
+
+    let frame;
+    function updateScrubber() {
+      scrubber.value = Math.round(viewer.currentTime / viewer.duration * 360);
+      updateSpringLength();
+      analysis?.update(Number(scrubber.value));
+      frame = requestAnimationFrame(updateScrubber);
+    }
+
+    function pauseMotion() {
+      viewer.pause();
+      cancelAnimationFrame(frame);
+      button.textContent = "Play motion";
+    }
+
+    button.addEventListener("click", () => {
+      if (viewer.paused) {
+        viewer.play();
+        button.textContent = "Pause motion";
+        updateScrubber();
+      } else {
+        pauseMotion();
+      }
+    });
+
+    function seek(angle) {
+      pauseMotion();
+      scrubber.value = angle;
+      viewer.currentTime = angle / 360 * viewer.duration;
+      updateSpringLength();
+      analysis?.update(angle);
+    }
+
+    const analysis = pistonTravel?.length
+      ? window.createEngineAnalysis({ pistonTravel, springLengths, seek })
+      : null;
+    scrubber.addEventListener("input", () => seek(Number(scrubber.value)));
+    preview.addEventListener("toggle", () => {
+      if (!preview.open) {
+        pauseMotion();
+      } else if (analysis) {
+        analysis.element.open = true;
+      }
+    });
+    viewer.addEventListener("model-visibility", (event) => {
+      if (!event.detail.visible) pauseMotion();
+    });
+    viewer.addEventListener("error", () => {
+      pauseMotion();
+      controls.remove();
+      analysis?.element.remove();
+    });
+
+    controls.append(button, label);
+    if (springLengths?.length) controls.appendChild(springLength);
+    status.before(controls);
+    if (analysis) {
+      analysis.element.open = preview.open;
+      status.parentElement.after(analysis.element);
+    }
+    seek(initialAngle);
+  }
+
   function renderProjects() {
     const projects = Array.isArray(window.SITE_PROJECTS) ? window.SITE_PROJECTS : [];
     elements.projectsList.innerHTML = "";
@@ -143,6 +261,75 @@
         desc.className = "entry-desc";
         desc.textContent = project.description;
         li.appendChild(desc);
+      }
+
+      if (project.model) {
+        const preview = document.createElement("details");
+        preview.className = "project-model";
+
+        const summary = document.createElement("summary");
+        summary.textContent = "View 3D model";
+        preview.appendChild(summary);
+
+        const status = document.createElement("p");
+        status.setAttribute("role", "status");
+
+        const body = document.createElement("div");
+        body.className = "project-model-body";
+        const modelView = document.createElement("div");
+        modelView.className = "project-model-view";
+        modelView.appendChild(status);
+        body.appendChild(modelView);
+        preview.appendChild(body);
+
+        function showModelError() {
+          status.textContent = "The 3D preview couldn’t load.";
+        }
+
+        let loading = false;
+        preview.addEventListener("toggle", async () => {
+          if (!preview.open || loading || preview.querySelector("model-viewer")) return;
+
+          loading = true;
+          status.textContent = "Loading 3D model…";
+          try {
+            modelViewerReady ??= loadProjectScript("js/vendor/model-viewer-umd.min.js").catch((error) => {
+              modelViewerReady = undefined;
+              throw error;
+            });
+            const [, modelScript] = await Promise.all([modelViewerReady, loadProjectScript(project.model)]);
+            // Blob URLs also work when the browser opens index.html directly.
+            const bytes = Uint8Array.from(atob(modelScript.modelData), (byte) => byte.charCodeAt(0));
+            const modelFile = new Blob([bytes], { type: "model/gltf-binary" });
+            const modelUrl = URL.createObjectURL(modelFile);
+            const viewer = document.createElement("model-viewer");
+            viewer.setAttribute("src", modelUrl);
+            viewer.setAttribute("alt", `Interactive 3D model of the ${project.title}`);
+            viewer.setAttribute("camera-controls", "");
+            viewer.setAttribute("touch-action", "pan-y");
+            viewer.setAttribute("interaction-prompt", "none");
+            viewer.setAttribute("shadow-intensity", "0.6");
+            viewer.addEventListener("contextmenu", (event) => event.preventDefault());
+            if (project.cameraOrbit) viewer.setAttribute("camera-orbit", project.cameraOrbit);
+            viewer.addEventListener("load", () => {
+              status.textContent = "Drag to rotate. Right-drag to pan. Scroll or pinch to zoom.";
+              if (viewer.availableAnimations.length) {
+                addModelPlayback(preview, viewer, status, modelScript, project.initialAngle);
+              }
+            }, { once: true });
+            viewer.addEventListener("error", () => {
+              URL.revokeObjectURL(modelUrl);
+              viewer.remove();
+              showModelError();
+            });
+            status.before(viewer);
+          } catch {
+            showModelError();
+          } finally {
+            loading = false;
+          }
+        });
+        li.appendChild(preview);
       }
 
       if (Array.isArray(project.links) && project.links.length > 0) {
@@ -237,6 +424,18 @@
     return li;
   }
 
+  function worksheetList(title, resources) {
+    const section = document.createElement("details");
+    section.className = "course-worksheet-list";
+    const summary = document.createElement("summary");
+    summary.textContent = title;
+    const list = document.createElement("ul");
+    list.className = "entry-list";
+    for (const [label, href] of resources) list.append(resourceRow(label, href));
+    section.append(summary, list);
+    return section;
+  }
+
   function renderCourseResources() {
     const { materialsList, interactivesList } = elements;
     materialsList.replaceChildren();
@@ -262,9 +461,11 @@
       for (const [label, href] of resources) {
         list.append(resourceRow(label, href));
       }
-      materialsList.append(list);
+      const worksheets = concepts.filter(concept => concept?.worksheet && !concept.solutionVideo)
+        .map(concept => [conceptTitle(concept) + " (PDF)", concept.worksheet]);
+      materialsList.append(list, worksheetList("More worksheets by topic", worksheets));
     } else if (curriculumMaterials[activeSubject]) {
-      const { description, featuredTopics, practiceProblems = [] } = curriculumMaterials[activeSubject];
+      const { description, featuredTopics, practiceProblems = [], worksheetUnits } = curriculumMaterials[activeSubject];
       const notes = document.createElement("p");
       notes.className = "course-notes";
       notes.textContent = description;
@@ -274,7 +475,11 @@
       for (const id of featuredTopics) {
         list.append(conceptRow(window.ConceptFramework.getById(id)));
       }
-      materialsList.append(notes, list);
+      const worksheets = courseUnits.get(activeSubject).slice(0, worksheetUnits).map(unit => [
+        "Unit " + unit.number + " · " + unit.title + " (PDF)",
+        "assets/worksheets/" + subjectSlug(activeSubject) + "-unit-" + unit.number + "-practice-worksheet.pdf"
+      ]);
+      materialsList.append(notes, worksheetList("Worksheets by unit", worksheets), list);
     }
   }
 
@@ -320,11 +525,11 @@
       ["formulas", "Formulas", concept.formula && conceptEls.formula],
       ["visual", "Interactive visual", concept.mount && conceptEls.stage],
       ["controls", "Controls", !conceptEls.controlsWrap.hidden && conceptEls.controlsWrap],
-      ["notes", stressStrain ? "Factor of safety" : "Notes", concept.notes?.length && !concept.worksheet && conceptEls.notes],
-      ["stress-strain", "Stress–strain curves", stressStrain],
       ["worksheet", "Practice worksheet", document.getElementById("concept-worksheet-heading")],
       ["worked-solution", "Worked solution (PDF)", document.getElementById("concept-solution-pdf")],
-      ["solution-video", "Solution video", document.getElementById("concept-solution-video")]
+      ["solution-video", "Solution video", document.getElementById("concept-solution-video")],
+      ["notes", stressStrain ? "Factor of safety" : "Notes", document.getElementById("concept-explanation")],
+      ["stress-strain", "Stress–strain curves", stressStrain]
     ];
     outlineTargets = new Map();
     outlineLinks.replaceChildren();

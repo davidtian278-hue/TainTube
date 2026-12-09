@@ -120,6 +120,7 @@
   window.ConceptFramework.register({
     id: "torsion-circular-shafts", subject: "Statics", topic: "Stress & Bending",
     title: "Torsion of Circular Shafts", category: "engineering", status: "interactive",
+    worksheet: "assets/worksheets/statics-7-3-practice-worksheet.pdf",
     summary: "An applied torque twists the shaft, turning one cross section relative to the next. For the same angle of twist, a point farther from the center moves through a longer arc. That extra movement produces more shear strain, so in the elastic range, shear stress increases linearly with radius and is greatest at the outer surface.",
     formula: "\\begin{gathered}\\tau(\\rho)=\\frac{T\\rho}{J} \\qquad \\phi=\\frac{TL}{GJ}\\\\[6pt] J_{\\rm solid}=\\frac{\\pi d_o^4}{32} \\qquad J_{\\rm hollow}=\\frac{\\pi(d_o^4-d_i^4)}{32}\\end{gathered}",
     formulaText: "τ(ρ) = Tρ/J     φ = TL/(GJ)     Solid: J = πdₒ⁴/32     Hollow: J = π(dₒ⁴ − dᵢ⁴)/32",
