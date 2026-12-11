@@ -9,7 +9,8 @@ window.SITE_PROJECTS = [
     description: "I originally modeled the Little Blazer Engine in Siemens NX for a class. After learning more about engines in thermodynamics, I got interested in how this one works and came back to model its motion and physics.",
     model: "assets/models/lbe-assembly.js",
     cameraOrbit: "43deg 70deg 88%",
-    initialAngle: 298
+    initialAngle: 298,
+    fullSpeedRpm: 1500
   },
   {
     title: "Arcaea Score Tracker & B50 Generator",
