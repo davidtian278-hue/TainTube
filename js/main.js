@@ -125,7 +125,7 @@
 
   let modelViewerReady;
 
-  function addModelPlayback(preview, viewer, status, modelScript, initialAngle = 0) {
+  function addModelPlayback(preview, viewer, status, modelScript, { initialAngle = 0, fullSpeedRpm }) {
     viewer.play();
     viewer.pause();
 
@@ -136,6 +136,25 @@
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = "Play motion";
+
+    const playbackButtons = document.createElement("div");
+    playbackButtons.className = "project-playback-buttons";
+    playbackButtons.appendChild(button);
+
+    if (fullSpeedRpm) {
+      const speedButton = document.createElement("button");
+      speedButton.type = "button";
+      speedButton.textContent = `Full speed (${fullSpeedRpm.toLocaleString()} rpm)`;
+      speedButton.setAttribute("aria-pressed", "false");
+      speedButton.addEventListener("click", () => {
+        const fullSpeed = speedButton.getAttribute("aria-pressed") === "false";
+        speedButton.setAttribute("aria-pressed", String(fullSpeed));
+        // The clip contains one crank revolution.
+        viewer.timeScale = fullSpeed ? fullSpeedRpm * viewer.duration / 60 : 1;
+        if (fullSpeed && viewer.paused) playMotion();
+      });
+      playbackButtons.appendChild(speedButton);
+    }
 
     const label = document.createElement("label");
     label.textContent = "Engine cycle";
@@ -228,7 +247,7 @@
       analysis?.element.remove();
     });
 
-    controls.append(button, label);
+    controls.append(playbackButtons, label);
     if (springLengths?.length) controls.appendChild(springLength);
     status.before(controls);
     if (analysis) {
@@ -345,7 +364,7 @@
             viewer.addEventListener("load", () => {
               status.textContent = "Drag to rotate. Right-drag to pan. Scroll or pinch to zoom.";
               if (viewer.availableAnimations.length) {
-                addModelPlayback(preview, viewer, status, modelScript, project.initialAngle);
+                addModelPlayback(preview, viewer, status, modelScript, project);
                 scrollToModel(viewer);
               }
             }, { once: true });
@@ -604,6 +623,12 @@
 
     if (!concept) {
       window.ConceptFramework.cleanupActive();
+    }
+
+    if (route !== "projects") {
+      for (const preview of elements.projectsList.querySelectorAll(".project-model[open]")) {
+        preview.open = false;
+      }
     }
 
     elements.navLinks.forEach((link) => {
