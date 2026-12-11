@@ -1,0 +1,22 @@
+[
+  {
+    "course": "MA26500",
+    "title": "Linear Algebra",
+    "examCount": 29,
+    "problemCount": 495,
+    "examsManifest": "assets/exams/ma26500/exams.json",
+    "problemsManifest": "assets/exams/ma26500/problems.json",
+    "conceptsManifest": "assets/exams/ma26500/concepts.json",
+    "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA26500"
+  },
+  {
+    "course": "MA26600",
+    "title": "Ordinary Differential Equations",
+    "examCount": 30,
+    "problemCount": 443,
+    "examsManifest": "assets/exams/ma26600/exams.json",
+    "problemsManifest": "assets/exams/ma26600/problems.json",
+    "conceptsManifest": "assets/exams/ma26600/concepts.json",
+    "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA26600"
+  }
+]
