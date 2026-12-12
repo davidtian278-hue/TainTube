@@ -18,6 +18,7 @@
     "slug": "differential-equations",
     "readerManifest": "assets/exams/ma26600/reader.json",
     "studyManifest": "assets/exams/ma26600/study-topics.json",
+    "hintsManifest": "assets/exams/ma26600/study-hints.json",
     "referenceSheet": {
       "title": "Laplace transform table",
       "pdf": "assets/exams/ma26600/laplace-transform-table.pdf",

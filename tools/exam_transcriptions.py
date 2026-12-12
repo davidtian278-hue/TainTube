@@ -20,8 +20,12 @@ def choice_text(text):
 MATH_BLOCK = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
 PRIMES = re.compile(r"\^\{('+)\}")
 CONDITION_COMMA = re.compile(
-    r",\s*(?=(?:[A-Za-z]|\\[A-Za-z]+)(?:_\{[^{}]+\}|_\w)?'*"
-    r"(?:\([^()]*\))?\s*(?:[=<>]|\\(?:geq?|leq?|ne|in)\b))"
+    r",\s*(?=(?:"
+    r"(?:[A-Za-z]|\\[A-Za-z]+)'*(?:_\{[^{}]+\}|_\w)?'*(?:\([^()]*\))?"
+    r"\s*(?:[=<>]|\\(?:geq?|leq?|ne|in)\b)"
+    r"|[-−+]?(?:\\frac\{[^{}]+\}\{[^{}]+\}|[A-Za-z0-9]+|\\[A-Za-z]+)"
+    r"\s*(?:[<>]|\\(?:geq?|leq?)\b)"
+    r"))"
 )
 NUMBER = r"[+−-]?(?:\d+(?:\.\d+)?|\d+/\d+)"
 NUMERIC_CHOICE = re.compile(rf"\s*(?:{NUMBER}(?:\s*,\s*{NUMBER})*|[\[(]{NUMBER}\s*,\s*{NUMBER}[\])])\s*")

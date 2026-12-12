@@ -590,6 +590,7 @@ def main():
             record = {
                 "id": exam["id"], "label": f'{exam["term"]} {exam["year"]} · {exam["examType"]}',
                 "type": exam["examType"], "pdf": exam["examPdf"],
+                "sourceUrl": exam.get("sourceUrl"),
                 "pages": [[page.rect.width, page.rect.height] for page in document],
                 "questions": questions, "answerKey": grading_key(exam, questions)
             }

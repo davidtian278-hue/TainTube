@@ -135,6 +135,9 @@
   function subjectUrl(subject) { return archive + "/" + subject.slug; }
   function studyUrl(subject) { return subjectUrl(subject) + "/study"; }
   function examUrl(subject, exam) { return subjectUrl(subject) + "/" + exam.id; }
+  function examSourceUrl(exam) {
+    return exam.sourceUrl || (exam.id ? "https://www.math.purdue.edu/academic/courses/past-exams/" + exam.id + ".pdf" : exam.pdf);
+  }
   function subjectName(subject) { return subject.readerTitle ?? subject.title; }
   function courseNumber(subject) { return subject.course.replace(/^MA/, "MA "); }
 
@@ -246,7 +249,7 @@
       if (!question) throw new Error("A study question is missing from its source exam.");
       const n = questions.length + 1;
       questions.push({ ...question, n, sourceKey: examId + "-" + number,
-        sourceExam: source.label, sourceQuestion: number, sourcePdf: source.pdf });
+        sourceExam: source.label, sourceQuestion: number, sourcePdf: source.pdf, sourceUrl: examSourceUrl(source) });
       if (source.answerKey?.[number]) answerKey[n] = source.answerKey[number];
     }
     return {
@@ -299,13 +302,7 @@
 
     update(question, edit) {
       const record = this.record(question);
-      const previous = record.answer;
       edit(record);
-      if (record.answer !== previous && this.submitted) {
-        this.submitted = false;
-        save(this.exam.id + ".submission", null);
-        this.renderResult();
-      }
       save(this.exam.id, this.progress);
       this.refresh();
     }
@@ -327,16 +324,32 @@
 
     submit() {
       this.submitted = true;
+      this.tool = "answer";
       save(this.exam.id + ".submission", this.answerSignature());
       this.renderResult();
       this.refresh();
     }
 
-    renderResult() {
+    reset() {
+      if (!window.confirm("Reset this attempt? Your answers, bookmarks, marks, and score will be cleared.")) return;
+      this.progress = {};
+      this.submitted = false;
+      this.tool = "answer";
+      save(this.exam.id, this.progress);
+      save(this.exam.id + ".submission", null);
+      for (const pageNumber of this.pages.keys()) this.refreshInk(pageNumber);
+      this.questionHeading = null;
+      this.dockQuestion = null;
+      this.hintQuestion = null;
+      this.setIndex(0, { scroll: true, focus: true });
+      this.renderResult("Attempt reset.");
+    }
+
+    renderResult(unsubmittedMessage = "") {
       this.submitButton.textContent = this.submitted ? "Submitted" : this.isStudy ? "Submit practice" : "Submit exam";
       this.submitButton.disabled = this.submitted;
       if (!this.submitted) {
-        this.result.textContent = "Answer changed. Submit again for an updated result.";
+        this.result.textContent = unsubmittedMessage;
         return;
       }
       const results = Object.keys(this.answerKey).map(n => this.grade(n));
@@ -359,6 +372,7 @@
     }
 
     choose(question, value) {
+      if (this.submitted) return;
       this.update(question, record => {
         if (typeof value === "string" && value === record.answer) delete record.answer;
         else {
@@ -369,6 +383,7 @@
     }
 
     strike(question, label) {
+      if (this.submitted) return;
       this.update(question, record => {
         const strikes = new Set(record.strikes ?? []);
         if (strikes.has(label)) strikes.delete(label);
@@ -399,13 +414,7 @@
 
     refresh() {
       const record = this.record();
-      const answered = this.exam.questions.filter(question => this.progressFor(question.n).answer?.trim()).length;
-      this.counter.textContent = answered + " / " + this.exam.questions.length + " answered";
-      this.activeNumber.textContent = "Question " + this.question.n;
-      const currentGrade = this.grade(this.question.n);
-      this.questionResult.textContent = !currentGrade || currentGrade === "Correct"
-        ? currentGrade : currentGrade + " · Correct answer " + this.answerKey[this.question.n];
-      this.questionResult.hidden = !currentGrade;
+      if (this.activeNumber) this.activeNumber.textContent = "Question " + this.question.n;
       for (const [n, element] of this.jumpButtons) {
         const state = this.progressFor(n);
         const current = n === this.question.n;
@@ -425,36 +434,62 @@
         else element.removeAttribute("aria-current");
       }
       for (const [type, element] of Object.entries(this.markButtons)) pressed(element, record[type]);
-      this.inkButton && pressed(this.inkButton, this.tool === "ink");
-      this.strikeButton && pressed(this.strikeButton, this.tool === "strike");
-      if (this.clearInkButton) this.clearInkButton.disabled = !record.ink?.length;
+      if (this.strikeButton) {
+        this.strikeButton.disabled = this.submitted;
+        pressed(this.strikeButton, this.tool === "strike");
+      }
+      if (this.clearInkButton) this.clearInkButton.hidden = !record.ink?.length;
+      this.renderHints();
       this.content.dataset.tool = this.tool;
       for (const el of this.previousButtons) el.disabled = this.index === 0;
       for (const el of this.nextButtons) el.disabled = this.index === this.exam.questions.length - 1;
       if (this.mode === "question") {
-        for (const row of this.choiceControls ?? []) this.choiceState(row, record);
+        for (const row of this.choiceControls ?? []) this.choiceState(row, this.question.n);
       } else {
         for (const page of this.pages.values()) {
           for (const [n, area] of page.anchors) {
             area.classList.toggle("is-current", n === this.question.n);
           }
-          for (const row of page.hotspots) this.choiceState(row, this.progressFor(row.question.n));
+          for (const row of page.hotspots) this.choiceState(row, row.question.n);
         }
         if (this.dockQuestion !== this.question) {
           this.dockQuestion = this.question;
-          this.dockChoices = this.renderChoices(this.dock, this.question, true);
+          const needsDock = this.answerSheet || !this.question.choices.length ||
+            this.question.choices.some(choice => !choice.marker);
+          this.dock.hidden = !needsDock;
+          if (needsDock) {
+            this.dockChoices = this.renderChoices(this.dock, this.question, true);
+          } else {
+            this.dock.replaceChildren();
+            this.dockChoices = [];
+            this.writtenInput = null;
+          }
         }
-        for (const row of this.dockChoices) this.choiceState(row, record);
+        for (const row of this.dockChoices) this.choiceState(row, this.question.n);
       }
+      if (this.writtenInput) this.writtenInput.readOnly = this.submitted;
     }
 
-    choiceState({ label, select, strike, wrapper }, record) {
+    choiceState({ label, select, strike, wrapper }, number) {
+      const record = this.progressFor(number);
       const selected = record.answer === label;
       const crossed = Boolean(record.strikes?.includes(label));
+      const reviewedWrong = this.grade(number) === "Incorrect";
+      const showCorrect = reviewedWrong && label === this.answerKey[number];
+      const showIncorrect = reviewedWrong && selected;
       pressed(select, selected);
-      if (strike) pressed(strike, crossed);
+      select.disabled = this.submitted;
+      if (strike) {
+        strike.disabled = this.submitted;
+        pressed(strike, crossed);
+      }
       wrapper.classList.toggle("is-selected", selected);
       wrapper.classList.toggle("is-struck", crossed);
+      wrapper.classList.toggle("is-correct-answer", showCorrect);
+      wrapper.classList.toggle("is-incorrect-answer", showIncorrect);
+      if (showCorrect) select.setAttribute("aria-description", "Correct answer");
+      else if (showIncorrect) select.setAttribute("aria-description", "Your answer was incorrect");
+      else if (select.hasAttribute("aria-description")) select.removeAttribute("aria-description");
     }
 
     makePaging() {
@@ -465,6 +500,44 @@
       this.previousButtons.push(prev);
       this.nextButtons.push(next);
       return row;
+    }
+
+    async loadHints() {
+      try {
+        const [units, hints] = await Promise.all([
+          index(this.subject.studyManifest), index(this.subject.hintsManifest)
+        ]);
+        if (this.life.signal.aborted) return;
+        this.hints = new Map();
+        for (const unit of units) {
+          for (const topic of unit.topics) {
+            for (const [id, number] of topic.questions) {
+              const key = id + "-" + number;
+              const start = hints.questions[key] ?? hints.topics[topic.id];
+              if (start) this.hints.set(key, [topic.title, start]);
+            }
+          }
+        }
+        this.renderHints();
+      } catch (error) {
+        if (!this.life.signal.aborted) console.warn("Could not load exam hints.", error);
+      }
+    }
+
+    renderHints() {
+      if (!this.hints || this.hintQuestion === this.question) return;
+      this.hintQuestion = this.question;
+      const key = this.question.sourceKey ?? this.exam.id + "-" + this.question.n;
+      const hints = this.hints.get(key);
+      this.hintPanel.hidden = !hints;
+      this.hintPanel.replaceChildren();
+      if (!hints) return;
+      for (const [index, label] of ["Hint 1 · Topic", "Hint 2 · How to start"].entries()) {
+        const hint = make("details");
+        hint.append(make("summary", "", label), make("p", "exam-typeset", hints[index]));
+        this.hintPanel.append(hint);
+      }
+      paintMath(this.hintPanel);
     }
 
     mount() {
@@ -484,7 +557,7 @@
         (this.mode === "pdf" ? pdf : single).setAttribute("aria-current", "page");
         modes.append(pdf);
         if (this.exam.questions.length && !this.answerSheet) modes.append(single);
-        const original = link("Open original PDF ↗", this.exam.pdf, "exam-original");
+        const original = link("Open original PDF ↗", examSourceUrl(this.exam), "exam-original");
         original.target = "_blank";
         original.rel = "noopener";
         toolbar.append(modes, original, themeField());
@@ -504,38 +577,30 @@
       this.sidebar = sidebar;
       const nav = make("nav", "exam-question-nav");
       nav.setAttribute("aria-label", this.answerSheet ? "Choose a question on the answer sheet" : "Jump to a question");
-      this.counter = make("span", "exam-count");
-      const sidebarTitle = make("div", "exam-sidebar-heading");
-      sidebarTitle.append(make("h2", "", this.answerSheet ? "Answer sheet" : "Questions"), this.counter);
       this.jumpButtons = new Map(this.exam.questions.map((question, index) => [
         question.n, button(question.n, () => this.setIndex(index, { scroll: true, focus: true }), "exam-jump")
       ]));
       nav.append(...this.jumpButtons.values());
 
-      this.activeNumber = make("h2", "exam-current");
-      this.questionResult = make("p", "exam-question-result");
-      this.questionResult.setAttribute("role", "status");
       const actions = make("div", "exam-actions");
       this.markButtons = {
         bookmark: button("Bookmark", () => this.mark(this.question, "bookmark"), "exam-button")
       };
       actions.append(...Object.values(this.markButtons));
-      this.dock = make("div", "exam-answer-dock");
       this.previousButtons = [];
       this.nextButtons = [];
       if (this.mode === "pdf") {
+        this.dock = make("div", "exam-answer-dock");
         this.strikeButton = button("Cross out", () => this.toggleTool("strike"), "exam-button");
-        if (this.answerSheet) {
-          actions.append(this.strikeButton);
-        } else {
-          this.inkButton = button("Draw highlight", () => this.toggleTool("ink"), "exam-button");
+        actions.append(this.strikeButton);
+        if (!this.answerSheet) {
           this.strikeButton.title = "Click choices on the PDF to cross them out or restore them";
           this.clearInkButton = button("Clear drawing", () => {
             const question = this.question;
             this.update(question, record => { delete record.ink; });
             this.refreshInk(question.page);
           }, "exam-button");
-          actions.append(this.inkButton, this.strikeButton, this.clearInkButton);
+          actions.append(this.clearInkButton);
         }
         this.buildPages();
       } else {
@@ -543,19 +608,36 @@
         this.content.insertBefore(this.makePaging(), this.content.querySelector(".exam-question-source"));
       }
       const submission = make("div", "exam-submission");
+      const submissionActions = make("div", "exam-submission-actions");
       this.submitButton = button(this.isStudy ? "Submit practice" : "Submit exam", () => this.submit(), "exam-button exam-submit");
+      const resetButton = button(this.isStudy ? "Reset practice" : "Reset exam", () => this.reset(), "exam-button");
       this.result = make("div", "exam-result");
       this.result.setAttribute("role", "status");
-      submission.append(this.submitButton, this.result);
-      sidebar.append(sidebarTitle);
+      submissionActions.append(this.submitButton, resetButton);
+      submission.append(submissionActions);
+      sidebar.append(this.result);
+      if (this.answerSheet) sidebar.append(make("h2", "", "Answer sheet"));
       if (subject.referenceSheet) sidebar.append(referenceSheet(subject.referenceSheet));
-      sidebar.append(nav, this.makePaging(), this.activeNumber, this.questionResult, this.dock, actions, submission);
+      sidebar.append(nav, this.makePaging());
+      if (this.answerSheet) {
+        this.activeNumber = make("h2", "exam-current");
+        sidebar.append(this.activeNumber);
+      }
+      if (this.dock) sidebar.append(this.dock);
+      sidebar.append(actions);
+      if (subject.studyManifest && subject.hintsManifest) {
+        this.hintPanel = make("div", "exam-hints");
+        this.hintPanel.hidden = true;
+        sidebar.append(this.hintPanel);
+      }
+      sidebar.append(submission);
       layout.append(sidebar, this.content);
       root.replaceChildren(header, ...controls, layout);
       this.measureControls(layout);
       if (this.submitted) this.renderResult();
       else if (!Object.keys(this.answerKey).length) this.result.textContent = "No answer key available.";
       this.refresh();
+      if (this.hintPanel) this.loadHints();
       if (this.mode === "pdf" && !this.answerSheet) {
         if (this.index !== 0) this.setIndex(this.index, { scroll: true });
         this.bindScroll();
@@ -637,7 +719,7 @@
       choices.setAttribute("aria-label", "Answer");
       this.choiceControls = this.renderChoices(choices, question, false, version);
       const oldPaging = this.content.querySelector(".exam-paging");
-      const original = link("Check this question in the original PDF ↗", (question.sourcePdf ?? this.exam.pdf) + "#page=" + question.page, "exam-original exam-question-source");
+      const original = link("Check this question in the original PDF ↗", (question.sourceUrl ?? examSourceUrl(this.exam)) + "#page=" + question.page, "exam-original exam-question-source");
       original.target = "_blank";
       original.rel = "noopener";
       this.content.replaceChildren(card, choices);
@@ -655,6 +737,7 @@
     }
 
     renderChoices(parent, question, compact, version) {
+      this.writtenInput = null;
       parent.replaceChildren(...(!compact && question.choices.length ? [make("h3", "", "Answer choices")] : []));
       if (!compact && question.source) {
         parent.append(make("p", "exam-source-note", "Use the choices shown in the original excerpt above."));
@@ -665,7 +748,11 @@
         field.rows = compact ? 2 : 4;
         field.setAttribute("aria-label", "Answer for question " + question.n);
         field.placeholder = "Type your answer";
-        field.addEventListener("input", () => this.update(question, record => { record.answer = field.value; }));
+        field.readOnly = this.submitted;
+        field.addEventListener("input", () => {
+          if (!this.submitted) this.update(question, record => { record.answer = field.value; });
+        });
+        this.writtenInput = field;
         parent.append(field);
         return [];
       }
@@ -842,7 +929,6 @@
         wrapper.append(ink);
         this.pages.set(pageNumber, { anchors, hotspots, ink, questions });
         this.refreshInk(pageNumber);
-        this.bindInk(wrapper, pageNumber, width, height);
         this.content.append(wrapper);
         this.observer.observe(wrapper);
       });
@@ -897,46 +983,6 @@
         (this.record(question).ink ?? []).map(points => this.path(points))));
     }
 
-    bindInk(wrapper, number, width, height) {
-      let stroke;
-      const location = event => {
-        const rect = wrapper.getBoundingClientRect();
-        return [
-          Math.round((event.clientX - rect.left) / rect.width * width),
-          Math.round((event.clientY - rect.top) / rect.height * height)
-        ];
-      };
-      wrapper.addEventListener("pointerdown", event => {
-        if (this.tool !== "ink" || event.button !== 0 || stroke) return;
-        const point = location(event);
-        const page = this.pages.get(number);
-        const question = page.questions.find(q => point[1] >= q.region[1] && point[1] < q.region[3]);
-        if (!question) return;
-        event.preventDefault();
-        this.setIndex(this.exam.questions.indexOf(question));
-        const points = [point, [point[0] + 1, point[1]]];
-        const path = this.path(points);
-        page.ink.append(path);
-        stroke = { id: event.pointerId, question, points, path };
-        wrapper.setPointerCapture(event.pointerId);
-      });
-      wrapper.addEventListener("pointermove", event => {
-        if (event.pointerId !== stroke?.id) return;
-        stroke.points.push(location(event));
-        stroke.path.setAttribute("points", stroke.points.map(pair => pair.join(",")).join(" "));
-      });
-      wrapper.addEventListener("pointerup", event => {
-        if (event.pointerId !== stroke?.id) return;
-        const { points, question } = stroke;
-        stroke = undefined;
-        this.update(question, record => { record.ink = [...(record.ink ?? []), points]; });
-      });
-      wrapper.addEventListener("lostpointercapture", () => {
-        if (!stroke) return;
-        stroke.path.remove();
-        stroke = undefined;
-      });
-    }
   }
 
   function close() {

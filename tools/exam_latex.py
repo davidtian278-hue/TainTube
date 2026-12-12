@@ -246,19 +246,27 @@ def radicals(glyphs, bars, size, depth):
         a, b, y = matching[0]
         members = [g for g in glyphs if g != root and a - 1 <= (g.x0 + g.x1) / 2 <= b + .7
                    and y < g.middle < y + size * 1.75]
+        if not members:
+            raise UnsupportedFormula
+        root_size = max(g.size for g in members)
+        root_baseline = median(g.y for g in members if g.size >= root_size * .9)
+        index_glyphs = [g for g in glyphs if g != root and g not in members and g.size < root_size * .78
+                        and root.x0 - 1.5 <= g.x0 and g.x1 <= a + .5 and g.x1 > root.x0 + .5
+                        and y - 1.0 <= g.y <= root_baseline - root_size * .2]
         inside = [bar for bar in bars if a <= bar[0] and bar[1] <= b and bar[2] > y]
         body = linear(members, inside, None, depth + 1)
         bars = [bar for bar in bars if bar not in inside and bar != matching[0]]
-        glyphs = [g for g in glyphs if g != root and g not in members]
-        root_size = max(g.size for g in members)
-        root_baseline = median(g.y for g in members if g.size >= root_size * .9)
+        glyphs = [g for g in glyphs if g != root and g not in members and g not in index_glyphs]
+        prefix = r"\sqrt"
+        if index_glyphs:
+            prefix += "[" + token_text(sorted(index_glyphs, key=lambda g: g.x0)) + "]"
         glyphs.append(replace(root, x1=b, y=root_baseline, size=root_size,
-                              middle=root_baseline - root_size * .3, font="TeX", text=r"\sqrt{" + body + "}"))
+                              middle=root_baseline - root_size * .3, font="TeX", text=prefix + "{" + body + "}"))
     return glyphs, bars
 
 
-def linear(glyphs, bars, baseline=None, depth=0):
-    if not glyphs or depth > 4:
+def linear(glyphs, bars, baseline=None, depth=0, same_size_scripts=False):
+    if not glyphs or depth > 5:
         raise UnsupportedFormula
     if baseline is None:
         base_pool = [g for g in glyphs if not g.font.startswith("CMEX")]
@@ -271,7 +279,9 @@ def linear(glyphs, bars, baseline=None, depth=0):
                 weights[round(glyph.y, 1)] += glyph.size ** 2
         if not weights:
             raise UnsupportedFormula
-        baseline = weights.most_common(1)[0][0]
+        top_y, top_w = weights.most_common(1)[0]
+        tied = [y for y, w in weights.items() if abs(w - top_w) < 1e-6]
+        baseline = min(base_pool, key=lambda g: g.x0).y if (same_size_scripts and len(tied) > 1) else top_y
     on_base = [g.size for g in glyphs if abs(g.y - baseline) < 1]
     size = median(on_base) if on_base else max(g.size for g in glyphs)
     glyphs = [replace(g, text="√", font="CMSY") if g.font.startswith("CMEX") and g.text in RADICALS else g
@@ -301,11 +311,12 @@ def linear(glyphs, bars, baseline=None, depth=0):
         items.append((a, "base", r"\frac{" + upper + "}{" + lower + "}"))
     if len(used_bars) != len(set(bars)):
         raise UnsupportedFormula
+    thresh = min(1.15, max(0.45, size * 0.095))
     for glyph in glyphs:
         offset = glyph.y - baseline
-        if abs(offset) <= 1.15:
+        if abs(offset) <= thresh:
             role = "base"
-        elif glyph.size < size * .85 and 1.15 < abs(offset) < size * .68:
+        elif (glyph.size < size * .85 or (same_size_scripts and glyph.size <= 6.5)) and thresh < abs(offset) < size * .92:
             role = "sub" if offset > 0 else "sup"
         else:
             raise UnsupportedFormula
@@ -316,7 +327,20 @@ def linear(glyphs, bars, baseline=None, depth=0):
 
     def flush():
         if run:
-            content = token_text(run)
+            if role != "base" and len(run) > 1:
+                max_run = max(g.size for g in run)
+                run_ys = [g.y for g in run]
+                if any(g.size < max_run * .85 for g in run) or (
+                    max_run <= 6.5 and max(run_ys) - min(run_ys) > max(0.7, max_run * 0.14)
+                ):
+                    try:
+                        content = linear(list(run), [], None, depth + 1, same_size_scripts=True)
+                    except UnsupportedFormula:
+                        content = token_text(run)
+                else:
+                    content = token_text(run)
+            else:
+                content = token_text(run)
             if role == "base":
                 tokens.append(content)
             else:
@@ -379,9 +403,9 @@ INLINE_MATH_CHARS = frozenset("=<>≤≥≠±×·→∈∞∂√′″∪∩∅|
 def _inline_tex_piece(text, font):
     if "MSBM" in font:
         return "".join(rf"\mathbb{{{ch}}}" if ch in "RNCZQ" else SYMBOLS.get(ch, ch) for ch in text)
-    if re.fullmatch(r"[A-Za-z]+(?:/[A-Za-z]+)+", text):
-        return rf"\mathrm{{{text}}}"
     if "CMR" in font or "CMBX" in font or "CMSS" in font:
+        if re.fullmatch(r"[A-Za-z]+(?:/[A-Za-z]+)+", text):
+            return rf"\mathrm{{{text}}}"
         out = []
         index = 0
         while index < len(text):
@@ -403,7 +427,7 @@ def _inline_tex_piece(text, font):
     return "".join(SYMBOLS.get(ch, ch) for ch in text)
 
 
-def _format_cluster_tex(pieces):
+def _format_cluster_tex(pieces, depth=0):
     out = []
     index = 0
     while index < len(pieces):
@@ -412,7 +436,25 @@ def _format_cluster_tex(pieces):
             end = index + 1
             while end < len(pieces) and pieces[end][4] == script:
                 end += 1
-            inner = "".join(_inline_tex_piece(p[0], p[1]) for p in pieces[index:end]).strip()
+            sub_pieces = pieces[index:end]
+            inner = ""
+            if depth < 4 and len(sub_pieces) > 1:
+                sub_max = max(p[2] for p in sub_pieces)
+                if any(p[2] < sub_max * .85 for p in sub_pieces):
+                    sub_pool = [p[3] for p in sub_pieces if p[2] >= sub_max * .88]
+                    if sub_pool:
+                        sub_base = median(sub_pool)
+                        sub_thresh = min(1.0, max(0.45, sub_max * 0.095))
+                        reclassified = [
+                            (p[0], p[1], p[2], p[3],
+                             ("sup" if p[3] - sub_base < 0 else "sub")
+                             if (p[2] < sub_max * .85 and abs(p[3] - sub_base) > sub_thresh) else None)
+                            for p in sub_pieces
+                        ]
+                        if any(p[4] for p in reclassified) and any(not p[4] for p in reclassified):
+                            inner = _format_cluster_tex(reclassified, depth + 1).strip()
+            if not inner:
+                inner = "".join(_inline_tex_piece(p[0], p[1]) for p in sub_pieces).strip()
             if inner:
                 out.append(("^" if script == "sup" else "_") + "{" + inner + "}")
             index = end
@@ -484,7 +526,7 @@ def format_inline_row(spans):
             kinds.append("MATH")
         elif plain in OPERATORS and all("CM" in p[1] for p in cluster):
             kinds.append("OP")
-        elif re.fullmatch(r"(?:[-−]?\d+(?:\.\d+)?[.,;:?!)\]]*|[-−+/(),\[\]]+)", plain):
+        elif re.fullmatch(r"(?:[-−]?\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?[.,;:?!)\]]*|[-−+/(),\[\]]+)", plain):
             kinds.append("CONNECT")
         else:
             kinds.append("PROSE")
@@ -507,7 +549,7 @@ def format_inline_row(spans):
                 index += 1
                 continue
             plain_here = "".join(p[0] for p in clusters[index])
-            if re.fullmatch(r"[-−]?\d+(?:\.\d+)?[.,;:]+", plain_here):
+            if re.fullmatch(r"[-−]?\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?[.,;:]+", plain_here):
                 # Number ending a list/clause shouldn't bind punctuation into following math.
                 output.append(plain_here)
                 index += 1
@@ -532,7 +574,7 @@ def format_inline_row(spans):
             if tail in (",", ";", ":", ")", "]", "("):
                 break
             tail_core = tail.rstrip(".,;:?!)")
-            if re.fullmatch(r"[-−]?\d+(?:\.\d+)?", tail_core):
+            if re.fullmatch(r"[-−]?\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?", tail_core):
                 prev_tail = "".join(p[0] for p in clusters[end - 2])
                 if prev_tail.endswith(("=", "+", "-", "−", "<", ">", "(", ",", "/")):
                     break
