@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/four-stroke-engine.css">
+  <link rel="stylesheet" href="css/exam-reader.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script defer src="js/projects-data.js"></script>
@@ -24,6 +25,7 @@
   <script defer src="js/concepts/thermodynamics.js"></script>
   <script defer src="js/concepts/linear-algebra.js"></script>
   <script defer src="js/concepts/registry.js"></script>
+  <script defer src="js/exam-reader.js"></script>
   <script defer src="js/main.js"></script>
 </head>
 <body>
@@ -33,6 +35,7 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#about" class="nav-link is-active" data-route="about">About Me</a>
         <a href="#projects" class="nav-link" data-route="projects">Projects</a>
+        <a href="#exams" class="nav-link" data-route="exams">Past Exams</a>
         <a href="#concepts" class="nav-link taintube-nav-link" data-route="concepts">
           TainTube
           <img id="taintube-thumbnail" class="taintube-thumbnail" src="assets/images/taintube-chinchilla.png" width="26" height="26" alt="" hidden>
@@ -62,6 +65,7 @@
       </section>
     </section>
 
+    <section id="view-exams" class="view" aria-label="Past exams" hidden></section>
     <!-- Concepts View -->
     <section id="view-concepts" class="view" aria-labelledby="concepts-heading" hidden>
       <div id="concepts-index">

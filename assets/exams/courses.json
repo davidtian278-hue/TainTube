@@ -2,6 +2,8 @@
   {
     "course": "MA26500",
     "title": "Linear Algebra",
+    "slug": "linear-algebra",
+    "readerManifest": "assets/exams/ma26500/reader.json",
     "examCount": 29,
     "problemCount": 495,
     "examsManifest": "assets/exams/ma26500/exams.json",
@@ -12,6 +14,10 @@
   {
     "course": "MA26600",
     "title": "Ordinary Differential Equations",
+    "readerTitle": "Differential Equations",
+    "slug": "differential-equations",
+    "readerManifest": "assets/exams/ma26600/reader.json",
+    "studyManifest": "assets/exams/ma26600/study-topics.json",
     "examCount": 30,
     "problemCount": 443,
     "examsManifest": "assets/exams/ma26600/exams.json",

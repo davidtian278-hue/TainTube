@@ -1261,6 +1261,41 @@ textarea {
     gap: 12px;
   }
 
+  .site-nav {
+    gap: 12px 16px;
+  }
+
+  .taintube-nav-link {
+    gap: 5px;
+  }
+
+  .taintube-thumbnail {
+    width: 18px;
+    height: 18px;
+  }
+
+  .subject-header:has(.statics-bridge:not([hidden])) {
+    padding-top: 0;
+  }
+
+  .statics-bridge {
+    position: static;
+    width: 100%;
+    margin: 8px 0 12px;
+  }
+
+  .statics-bridge img {
+    height: clamp(110px, 28vw, 150px);
+  }
+
+  .statics-bridge figcaption {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin-top: 4px;
+    text-align: right;
+  }
+
   .site-main {
     margin-top: 36px;
     padding: 0 20px;

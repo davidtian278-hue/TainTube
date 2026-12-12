@@ -2,7 +2,8 @@
  * Main application controller: hash routing, Projects rendering, and subject-tabbed Concepts view.
  */
 (function () {
-  const routes = ["about", "projects", "concepts"];
+  const routes = ["about", "projects", "concepts", "exams"];
+  const examReader = window.TainTubeExamReader;
   const subjects = window.ConceptFramework.getSubjects();
   const subjectSlug = subject => subject.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const subjectsBySlug = new Map(subjects.map(subject => [subjectSlug(subject), subject]));
@@ -75,7 +76,8 @@
     views: {
       about: document.getElementById("view-about"),
       projects: document.getElementById("view-projects"),
-      concepts: document.getElementById("view-concepts")
+      concepts: document.getElementById("view-concepts"),
+      exams: document.getElementById("view-exams")
     },
     projectsList: document.getElementById("projects-list"),
     conceptsIndex: document.getElementById("concepts-index"),
@@ -646,6 +648,13 @@
       section.hidden = !active;
       section.classList.toggle("is-active", active);
     });
+
+    if (route === "exams") {
+      if (examReader) examReader.open(subId);
+      else elements.views.exams.textContent = "The exam reader script did not load. Reload the website to try again.";
+    } else {
+      examReader?.close();
+    }
 
     if (route === "concepts") {
       if (concept) {
