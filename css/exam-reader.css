@@ -130,6 +130,33 @@ html[data-exam-theme="dark"] #view-exams {
 }
 .exam-sidebar-heading { justify-content: space-between; }
 .exam-sidebar h2, .exam-choices h3 { font-size: 1rem; font-weight: 650; margin: 0; }
+.exam-reference-toggle { display: inline-block; margin-top: .35rem; font-size: .9rem; }
+.exam-reference-sheet {
+  position: fixed;
+  inset: calc(var(--exam-toolbar-height) + 12px) 12px auto auto;
+  width: min(530px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--exam-toolbar-height) - 24px);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--exam-panel);
+  color: var(--text);
+  box-shadow: 0 3px 18px #0003;
+  overflow: auto;
+}
+.exam-reference-heading {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+  padding: .5rem .7rem;
+  background: var(--exam-panel);
+  border-bottom: 1px solid var(--border);
+}
+.exam-reference-preview { display: block; width: 100%; height: auto; }
 .exam-sidebar .exam-current { margin: .65rem 0 .35rem; }
 .exam-count { color: var(--text-muted); font-size: .9rem; }
 .exam-question-nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 6px; }

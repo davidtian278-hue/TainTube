@@ -44,6 +44,40 @@
     element.setAttribute("aria-pressed", String(Boolean(value)));
   }
 
+  function referenceSheet({ title, pdf, preview }) {
+    const full = link("Open PDF ↗", pdf, "exam-original");
+    full.target = "_blank";
+    full.rel = "noopener";
+
+    const panel = make("section", "exam-reference-sheet");
+    if (typeof panel.showPopover !== "function") {
+      full.textContent = title + " (PDF) ↗";
+      full.className = "exam-button exam-reference-toggle";
+      return full;
+    }
+    panel.setAttribute("popover", "auto");
+    panel.setAttribute("aria-label", title);
+
+    const toggle = make("button", "exam-button exam-reference-toggle", title);
+    toggle.type = "button";
+    toggle.popoverTargetElement = panel;
+
+    const close = button("Close", () => panel.hidePopover(), "exam-button");
+    const heading = make("div", "exam-reference-heading");
+    heading.append(make("h2", "", title), full, close);
+    const image = make("img", "exam-reference-preview");
+    image.src = preview;
+    image.alt = title + " with 19 formulas. The PDF contains selectable text.";
+    image.loading = "lazy";
+    image.width = 980;
+    image.height = 1302;
+    panel.append(heading, image);
+
+    const group = make("div", "exam-reference");
+    group.append(toggle, panel);
+    return group;
+  }
+
   function visibleTheme() {
     const saved = read("theme", "white");
     return Object.hasOwn(options, saved) ? saved : "white";
@@ -501,7 +535,9 @@
       this.result = make("div", "exam-result");
       this.result.setAttribute("role", "status");
       submission.append(this.submitButton, this.result);
-      sidebar.append(sidebarTitle, nav, this.makePaging(), this.activeNumber, this.questionResult, this.dock, actions, submission);
+      sidebar.append(sidebarTitle);
+      if (subject.referenceSheet) sidebar.append(referenceSheet(subject.referenceSheet));
+      sidebar.append(nav, this.makePaging(), this.activeNumber, this.questionResult, this.dock, actions, submission);
       layout.append(sidebar, this.content);
       root.replaceChildren(header, ...controls, layout);
       this.measureControls(layout);
