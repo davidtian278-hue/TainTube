@@ -17,6 +17,40 @@ def choice_text(text):
     return text if r"\(" in text else math(r"\displaystyle " + text)
 
 
+MATH_BLOCK = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
+PRIMES = re.compile(r"\^\{('+)\}")
+CONDITION_COMMA = re.compile(
+    r",\s*(?=(?:[A-Za-z]|\\[A-Za-z]+)(?:_\{[^{}]+\}|_\w)?'*"
+    r"(?:\([^()]*\))?\s*(?:[=<>]|\\(?:geq?|leq?|ne|in)\b))"
+)
+NUMBER = r"[+−-]?(?:\d+(?:\.\d+)?|\d+/\d+)"
+NUMERIC_CHOICE = re.compile(rf"\s*(?:{NUMBER}(?:\s*,\s*{NUMBER})*|[\[(]{NUMBER}\s*,\s*{NUMBER}[\])])\s*")
+
+
+def format_math(text):
+    def space_condition(match):
+        latex = match[1] if match[1] is not None else match[2]
+        latex = PRIMES.sub(r"\1", latex)
+        latex = CONDITION_COMMA.sub(lambda _: r",\;", latex)
+        return math(latex) if match[1] is not None else display(latex)
+
+    return MATH_BLOCK.sub(space_condition, text)
+
+
+def format_question_math(question):
+    for name in ("prompt", "written"):
+        if name in question:
+            question[name] = [format_math(part) if isinstance(part, str) else part for part in question[name]]
+    for choice in question["choices"]:
+        blocks = choice["blocks"]
+        if len(blocks) == 1 and isinstance(blocks[0], str) and NUMERIC_CHOICE.fullmatch(blocks[0]):
+            numeric = blocks[0].strip().replace("−", "-")
+            numeric = re.sub(r"(\d+)/(\d+)", r"\\frac{\1}{\2}", numeric)
+            choice["blocks"] = [choice_text(numeric)]
+        else:
+            choice["blocks"] = [format_math(part) if isinstance(part, str) else part for part in blocks]
+
+
 SPRING_2024_EXAM_1 = {
     1: (
         ["Find the general solution of the equation", display(r"(t^2+1)\frac{dy}{dt}+4ty=1.")],

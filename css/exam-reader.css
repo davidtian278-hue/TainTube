@@ -103,8 +103,11 @@ html[data-exam-theme="dark"] #view-exams {
 .exam-catalog-title { display: block; font-weight: 650; }
 .exam-catalog-title:hover { text-decoration: underline; }
 .exam-catalog small { color: var(--text-muted); display: block; }
-.exam-catalog-modes { display: flex; flex-wrap: wrap; gap: 6px; }
 .exam-catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem; }
+.exam-catalog-group { margin-top: 1.35rem; }
+.exam-catalog-group h2 { margin: 0; font-size: 1.1rem; font-weight: 650; }
+.exam-catalog-group .exam-catalog { margin-top: .2rem; }
+.exam-catalog-exams .exam-catalog-title { flex: 1; }
 .exam-layout {
   --exam-toolbar-height: 0px;
   --exam-sidebar-height: 0px;

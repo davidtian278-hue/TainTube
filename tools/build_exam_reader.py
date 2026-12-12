@@ -13,7 +13,7 @@ import pymupdf as pdf
 from PIL import Image
 from exam_latex import format_inline_row, page_math, typeset
 from exam_source_repairs import apply_source_repair
-from exam_transcriptions import TRANSCRIPTIONS, choice_text, display, math
+from exam_transcriptions import TRANSCRIPTIONS, choice_text, display, format_question_math, math
 
 ARCHIVES = Path("assets/exams")
 QUESTION = re.compile(r"^(\d{1,2})[.)]\s*")
@@ -584,6 +584,9 @@ def main():
                                                 page_lines[p["page"] - 1], figures[p["page"] - 1], scanned,
                                                 math_pages[p["page"] - 1])
                                  for p in entries]
+            if args.course == "ma26600":
+                for question in questions:
+                    format_question_math(question)
             record = {
                 "id": exam["id"], "label": f'{exam["term"]} {exam["year"]} · {exam["examType"]}',
                 "type": exam["examType"], "pdf": exam["examPdf"],

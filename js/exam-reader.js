@@ -44,6 +44,11 @@
     element.setAttribute("aria-pressed", String(Boolean(value)));
   }
 
+  function pdfScale(width, height, pixelWidth) {
+    // Keep high-DPI pages within a practical canvas size.
+    return Math.min(pixelWidth / width, Math.sqrt(8_000_000 / (width * height)), 4096 / Math.max(width, height));
+  }
+
   function referenceSheet({ title, pdf, preview }) {
     const full = link("Open PDF ↗", pdf, "exam-original");
     full.target = "_blank";
@@ -169,27 +174,33 @@
     select.value = read(filterKey, subject.course === "MA26600" ? read("filter", "All exams") : "All exams");
     if (!select.value) select.value = "All exams";
     filter.append(select);
-    const list = make("ul", "exam-catalog");
-    function render() {
-      save(filterKey, select.value);
-      const filtered = exams.filter(exam => select.value === "All exams" || exam.type === select.value);
-      list.replaceChildren(...filtered.map(exam => {
+    const results = make("div", "exam-catalog-results");
+    function examList(type) {
+      const list = make("ul", "exam-catalog exam-catalog-exams");
+      list.append(...exams.filter(exam => exam.type === type).map(exam => {
         const item = make("li");
-        const url = examUrl(subject, exam);
-        const main = link(exam.label, url, "exam-catalog-title");
+        const main = link(exam.label, examUrl(subject, exam), "exam-catalog-title");
         const progress = read(exam.id, {});
         const numbers = exam.answerSheet ?? exam.questions.map(question => question.n);
         const count = numbers.filter(n => String(progress[n]?.answer || "").trim()).length;
-        const meta = make("small", "", numbers.length
+        main.append(make("small", "", numbers.length
           ? (count ? count + " of " + numbers.length + " answered" : numbers.length + " questions")
-          : "Original PDF · " + exam.pages.length + " pages");
-        const modes = make("div", "exam-catalog-modes");
-        modes.append(link("Scrollable PDF", url, "exam-button"));
-        if (exam.questions.length) modes.append(link("Question by question", url + "/question", "exam-button"));
-        const label = make("div");
-        label.append(main, meta);
-        item.append(label, modes);
+          : "Original PDF · " + exam.pages.length + " pages"));
+        item.append(main);
         return item;
+      }));
+      return list;
+    }
+    function render() {
+      save(filterKey, select.value);
+      if (select.value !== "All exams") {
+        results.replaceChildren(examList(select.value));
+        return;
+      }
+      results.replaceChildren(...types.map(type => {
+        const section = make("section", "exam-catalog-group");
+        section.append(make("h2", "", type === "Final" ? "Finals" : type), examList(type));
+        return section;
       }));
     }
     select.addEventListener("change", render);
@@ -199,7 +210,7 @@
       controls.append(link("Study by Topic", studyUrl(subject), "exam-button exam-study-link"));
     }
     controls.append(filter);
-    root.replaceChildren(header, controls, list);
+    root.replaceChildren(header, controls, results);
   }
 
   function showStudyCatalog(subject, units, unit) {
@@ -276,6 +287,7 @@
       this.life.abort();
       this.observer?.disconnect();
       this.controlsObserver?.disconnect();
+      this.pdfResizeObserver?.disconnect();
       this.loading?.destroy().catch(() => {});
     }
 
@@ -698,7 +710,8 @@
       const [x0, y0, x1, y1] = part.crop;
       if (!(x1 > x0 && y1 > y0)) return;
       const isFigure = Boolean(part.alt);
-      figure.style.setProperty("--crop-width", Math.round((x1 - x0) * (isFigure ? 1.32 : 1.6)) + "px");
+      const displayWidth = Math.round((x1 - x0) * (isFigure ? 1.32 : 1.6));
+      figure.style.setProperty("--crop-width", displayWidth + "px");
       figure.style.aspectRatio = (x1 - x0) + " / " + (y1 - y0);
       if (isFigure) parent.append(figure);
       else {
@@ -712,7 +725,7 @@
         const canvas = make("canvas", "exam-pdf-surface");
         canvas.setAttribute("role", "img");
         canvas.setAttribute("aria-label", part.alt ?? "Excerpt from the original exam");
-        const scale = 2.3;
+        const scale = pdfScale(x1 - x0, y1 - y0, Math.max((x1 - x0) * 2.3, displayWidth * devicePixelRatio));
         const viewport = page.getViewport({ scale });
         canvas.width = Math.ceil((x1 - x0) * scale);
         canvas.height = Math.ceil((y1 - y0) * scale);
@@ -756,13 +769,28 @@
     }
 
     buildPages() {
+      const nearbyPages = new Set();
       this.observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          this.observer.unobserve(entry.target);
-          this.renderPage(Number(entry.target.dataset.page), entry.target);
+          const wrapper = entry.target;
+          const number = Number(wrapper.dataset.page);
+          if (entry.isIntersecting) {
+            nearbyPages.add(wrapper);
+            this.renderPage(number, wrapper);
+          } else if (nearbyPages.delete(wrapper)) {
+            const state = this.pages.get(number);
+            state.renderRequest?.task?.cancel();
+            state.renderRequest = undefined;
+            wrapper.querySelector("canvas")?.remove();
+          }
         }
       }, { rootMargin: "650px 0px" });
+      const renderNearby = () => {
+        for (const wrapper of nearbyPages) this.renderPage(Number(wrapper.dataset.page), wrapper);
+      };
+      this.pdfResizeObserver = new ResizeObserver(renderNearby);
+      this.pdfResizeObserver.observe(this.content);
+      window.addEventListener("resize", renderNearby, { signal: this.life.signal });
       this.exam.pages.forEach(([width, height], index) => {
         const pageNumber = index + 1;
         const wrapper = make("div", "exam-pdf-page");
@@ -821,20 +849,39 @@
     }
 
     async renderPage(number, wrapper) {
+      if (this.life.signal.aborted || !wrapper.clientWidth) return;
+      const state = this.pages.get(number);
+      const pixelWidth = Math.ceil(wrapper.clientWidth * Math.max(devicePixelRatio, 1));
+      if (state.renderRequest?.pixelWidth === pixelWidth) return;
+      state.renderRequest?.task?.cancel();
+      const request = { pixelWidth };
+      state.renderRequest = request;
+      const isCurrent = () => !this.life.signal.aborted && state.renderRequest === request;
       try {
         const page = await this.page(number);
-        if (this.life.signal.aborted) return;
+        if (!isCurrent()) return;
         const canvas = make("canvas", "exam-pdf-surface");
-        const scale = Math.max(1.2, Math.min(2.2, (wrapper.clientWidth || 780) * Math.min(devicePixelRatio, 2) / page.view[2]));
+        const { width, height } = page.getViewport({ scale: 1 });
+        const scale = pdfScale(width, height, pixelWidth);
         const viewport = page.getViewport({ scale });
         canvas.width = Math.ceil(viewport.width);
         canvas.height = Math.ceil(viewport.height);
-        await page.render({ canvas, viewport }).promise;
-        if (!this.life.signal.aborted) wrapper.prepend(canvas);
+        request.task = page.render({ canvas, viewport });
+        await request.task.promise;
+        if (isCurrent()) {
+          const previous = wrapper.querySelector("canvas, .exam-pdf-fallback");
+          if (previous) previous.replaceWith(canvas);
+          else wrapper.prepend(canvas);
+        }
       } catch (error) {
-        if (this.life.signal.aborted) return;
+        if (!isCurrent()) return;
         console.error(error);
-        wrapper.prepend(link("Open page " + number + " in the original PDF", this.exam.pdf + "#page=" + number));
+        if (!wrapper.querySelector("canvas, .exam-pdf-fallback")) {
+          wrapper.prepend(link("Open page " + number + " in the original PDF",
+            this.exam.pdf + "#page=" + number, "exam-pdf-fallback"));
+        }
+      } finally {
+        request.task = undefined;
       }
     }
 
