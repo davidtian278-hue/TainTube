@@ -8,6 +8,69 @@ def diagram(bounds, alt):
 
 
 PROMPTS = {
+    ("fe-f2019", 12): [
+        r"For the system \(\mathbf{x}'=\begin{bmatrix}5&5\\-8&-7\end{bmatrix}\mathbf{x}\), the origin is",
+    ],
+    ("fe-f2019", 14): [
+        r"Let \(\begin{bmatrix}x\\y\end{bmatrix}\) be the solution of the initial value problem",
+        display(r"\begin{bmatrix}x\\y\end{bmatrix}'=\begin{bmatrix}3&-1\\1&5\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix},\qquad\begin{bmatrix}x(0)\\y(0)\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix},"),
+        r"find \(x(1)\).",
+    ],
+    ("fe-f2023", 17): [
+        r"Find the inverse Laplace transform of \(F(s)=\dfrac{4s-3}{s^2-4s+29}\).",
+    ],
+    ("fe-s2010", 14): [
+        "Find the solution of the initial value problem",
+        display(r"y''-3y'+2y=\delta(t-2);\qquad y(0)=0,\quad y'(0)=1."),
+    ],
+    ("fe-s2017", 15): [
+        "Find the Laplace transform of",
+        display(r"f(t)=\begin{cases}0,&0\le t<1\\te^t,&t\ge1.\end{cases}"),
+    ],
+    ("fe-s2017", 20): [
+        r"Let \(\Phi(t)=\begin{pmatrix}e^t&e^{3t}\\-e^t&e^{3t}\end{pmatrix}\) be a fundamental matrix of the homogeneous system",
+        display(r"\mathbf{x}'(t)=\begin{pmatrix}2&1\\1&2\end{pmatrix}\mathbf{x}(t)."),
+        "Which of the following is a particular solution to the nonhomogeneous system",
+        display(r"\mathbf{x}'(t)=\begin{pmatrix}2&1\\1&2\end{pmatrix}\mathbf{x}(t)+\begin{pmatrix}0\\4e^t\end{pmatrix}\ ?"),
+    ],
+    ("fe-s2010", 2): [
+        "Identify the differential equation that produces the given direction field.",
+        diagram([67, 464, 352, 681], "Direction field for question 2"),
+    ],
+    ("fe-s2010", 6): [
+        r"If \(y=y(x)\) is a solution of",
+        display(r"y'=\frac yx+\frac xy,\qquad x>0\quad\text{and}\quad y(1)=2,"),
+        r"then \(y(e)=\)",
+    ],
+    ("fe-s2010", 17): [
+        r"The function \(x_1(t)\) determined by the initial value problem",
+        display(r"\begin{cases}x_1'=x_2\\x_2'=-x_1\end{cases}"),
+        r"with initial conditions \(x_1(0)=1\) and \(x_2(0)=1\) is given by",
+    ],
+    ("e2-f2024", 7): [
+        r"Find the Laplace transform of the function \(f(t)=(1+\cos t)^2\).",
+        r"[Hint. You may want to use that \(\cos^2 t=(1+\cos 2t)/2\).]",
+    ],
+    ("fe-s2009", 18): [
+        r"In the phase portrait of the system \(\vec{x}'=\begin{pmatrix}-1&1\\-4&-1\end{pmatrix}\vec{x}\), the origin is a",
+    ],
+    ("fe-s2009", 20): [
+        r"The general solution of the system \(\vec{x}'=\begin{pmatrix}3&-1\\1&1\end{pmatrix}\vec{x}\) is",
+    ],
+    ("fe-s2009", 21): [
+        "Let",
+        display(r"\mathbf A=\begin{pmatrix}-2&1\\1&-2\end{pmatrix},\qquad\vec g=\begin{pmatrix}2\\0\end{pmatrix}."),
+        r"Which of the following is the general solution to the system \(\vec{x}'=\mathbf A\vec{x}+e^{-2t}\vec g\)?",
+    ],
+    ("fe-s2009", 22): [
+        r"Consider the system \(\vec{x}'=\begin{pmatrix}\alpha&1\\-1&0\end{pmatrix}\vec{x}\).",
+        r"For what values of \(\alpha\) is the origin an asymptotically unstable node?",
+    ],
+    ("fe-s2024", 2): [
+        "What is the largest open interval in which the solution of the initial value problem",
+        display(r"(t-3)y'+\frac{\sqrt{t-1}}{6}y=\frac{2}{t-10},\qquad y(5)=2"),
+        "is guaranteed to exist by the Existence and Uniqueness Theorem?",
+    ],
     ("fe-f2022", 7): [
         r"Find all values of \(k\) for which the general solution to",
         display(r"y''+2(1-k)y'+k^2y=0"),
@@ -199,6 +262,15 @@ PROMPTS = {
 }
 
 CHOICES = {
+    ("fe-s2010", 2): ["y'=" + rhs for rhs in ("1-2y", "y+2", "-(y+2)", "y-2", "1+2y")],
+    ("fe-s2010", 6): ["0", r"6\sqrt{e}", r"e\sqrt6", r"\sqrt6", r"\frac{\sqrt6}{e}"],
+    ("fe-s2010", 7): [
+        r"\frac14e^t-\frac14e^{-t}",
+        r"\frac14e^t+\frac14e^{-t}-\frac12\cos(t)",
+        r"\frac14e^t-\frac14e^{-t}-\frac12\sin(t)",
+        r"\frac14e^t+\frac14e^{-t}-\frac12\cos(t)-\frac12\sin(t)",
+        r"\frac12e^t+\frac12e^{-t}-\cos(t)",
+    ],
     ("fe-f2024", 13): [
         r"\(b=-\dfrac12\) and \(b=\dfrac12\)",
         r"-\frac12<b<0",
@@ -250,6 +322,17 @@ CHOICES = {
     ],
 }
 
+CHOICE_REPLACEMENTS = {
+    ("fe-f2019", 18): {"A": r"F(s)=\frac{4s-4}{(s^2-2s+5)^2},\qquad s>0"},
+    ("e1-s2023", 6): {"A": r"\{\cos 2t,\ t\sin 2t,\ t\cos 2t,\ \sin 2t\}"},
+    ("fe-f2009", 12): {"D": r"-t\sin t+(\ln|\sin t|)\cos t"},
+    ("fe-s2010", 1): {"D": r"r=\frac{b\pm\sqrt{b^2-4b}}{2}"},
+    ("fe-s2010", 16): {"A": r"ty''=\sin(t)y'-\frac1t y+t^2."},
+    ("fe-s2010", 17): {"C": r"x_1(t)=\frac12(e^t+e^{-t})"},
+    ("fe-f2022", 4): {"A": r"100\ln 2", "C": r"200\ln 5"},
+    ("fe-s2024", 2): {"E": r"All real numbers except \(10\)"},
+}
+
 WRITTEN = {
     ("fe-f2008", 11): [
         "Written Answer Question (a): Find the general solution to the above differential equation using the method of variation of parameters.",
@@ -282,6 +365,11 @@ def apply_source_repair(exam_id, question):
         assert [choice["label"] for choice in question["choices"]] == list("ABCDE"), key
         for choice, value in zip(question["choices"], CHOICES[key]):
             choice["blocks"] = [choice_text(value)]
+    if key in CHOICE_REPLACEMENTS:
+        for choice in question["choices"]:
+            value = CHOICE_REPLACEMENTS[key].get(choice["label"])
+            if value is not None:
+                choice["blocks"] = [choice_text(value)]
     if key in WRITTEN:
         question["written"] = WRITTEN[key]
     return question
