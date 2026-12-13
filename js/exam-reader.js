@@ -24,6 +24,7 @@
   let pdfLibrary;
   let active;
   let routeVersion = 0;
+  let examTourSeen = read("tourSeen", false);
 
   function read(key, fallback) {
     try { return JSON.parse(localStorage.getItem(storagePrefix + key)) ?? fallback; }
@@ -468,24 +469,270 @@
       Object.values(read(exam.id + ".drawings", null) ?? {}).some(strokes => strokes.length));
   }
 
-  function showExamStart(subject, exam) {
+  function examTourSteps(subject, exam, startTimerAfterTour) {
+    const hasQuestions = Boolean(exam.questions.length || exam.answerSheet?.length);
+    const hasMarkers = exam.questions.some(question => question.choices.some(choice => choice.marker));
+    const tablet = usesTabletInput();
+    const steps = [
+      {
+        title: exam.questions.length ? "Change how you take the exam" : "Read the exam PDF",
+        target: ".exam-modes",
+        text: exam.questions.length
+          ? "Choose Question by question to take the exam one question at a time. Your answers stay saved when you switch views."
+          : "Scroll through the original exam pages. Exams with a question-by-question view show a second layout button at the top."
+      },
+      {
+        title: tablet ? "Take it like a paper exam" : "Write on the PDF",
+        target: ".exam-drawing-tools, .exam-modes",
+        text: (tablet
+          ? "In Scrollable PDF, use your stylus to write and your finger to scroll when Pen only is on."
+          : "In Scrollable PDF, turn on Draw to write with a mouse or stylus.") +
+          (hasMarkers ? " Circle an answer letter with the pen to select it." : "") +
+          " Add a blank scrap page at the bottom of the PDF if you need more room."
+      }
+    ];
+    if (hasQuestions) {
+      steps.push({
+        title: "Find questions and save your place",
+        target: ".exam-actions",
+        text: "Use the question numbers to jump around. Bookmark a question you want to come back to." +
+          " On a smaller screen, open Questions & tools to find these controls."
+      });
+      if (subject.hintsManifest) {
+        steps.push({
+          title: "Get a hint",
+          target: ".exam-hints, .exam-actions",
+          text: "Where available, Hint 1 names the topic and Hint 2 helps you get started. Look below Bookmark in Questions & tools."
+        });
+      }
+      if (subject.referenceSheet) {
+        steps.push({
+          title: "Open exam materials",
+          target: ".exam-reference-toggle",
+          text: "Open the " + subject.referenceSheet.title + " from the exam controls to check it while you work. On a smaller screen it’s under Questions & tools."
+        });
+      }
+    }
+    steps.push({
+      title: "Use the exam timer",
+      target: ".exam-timer, .exam-modes",
+      text: (startTimerAfterTour ? "Your timer starts when you finish or skip the tour." : "Start the timer when you’re ready.") +
+        " You can pause and resume it from the toolbar."
+    });
+    if (hasQuestions) steps.push({
+      title: "Submit and review",
+      target: ".exam-submission-actions",
+      text: "Submit your answers when you’re done. You can see your score when an answer key is available and export your work as a PDF."
+    });
+    return steps;
+  }
+
+  function showPdfScrollCue(session) {
+    const cue = make("div", "exam-tour-scroll-cue");
+    cue.setAttribute("aria-hidden", "true");
+    cue.append(make("span", "exam-tour-scroll-arrow", "↑"), make("span", "", "Scroll through the PDF"));
+    root.append(cue);
+    session.live.textContent = "Scroll down to read the rest of the exam.";
+    const controller = new AbortController();
+    const startY = window.scrollY;
+    const dismiss = () => {
+      clearTimeout(timeout);
+      controller.abort();
+      cue.remove();
+    };
+    const timeout = setTimeout(dismiss, 4000);
+    window.addEventListener("scroll", () => {
+      if (Math.abs(window.scrollY - startY) >= 12) dismiss();
+    }, { passive: true, signal: controller.signal });
+    session.life.signal.addEventListener("abort", dismiss, { once: true, signal: controller.signal });
+    return dismiss;
+  }
+
+  function mountExamTour(header, session, autoOpen) {
+    const tour = make("dialog", "exam-tour");
+    if (typeof tour.showModal !== "function") return;
+    session.tour = tour;
+    let steps;
+    let step = 0;
+    let returnPosition;
+    let dismissScrollCue;
+    const spotlight = make("div", "exam-tour-spotlight");
+    spotlight.setAttribute("aria-hidden", "true");
+    const card = make("div", "exam-tour-card");
+    const progress = make("p", "exam-tour-progress");
+    const heading = make("h2");
+    heading.id = "exam-tour-title";
+    heading.tabIndex = -1;
+    const description = make("p");
+    description.id = "exam-tour-description";
+    tour.setAttribute("aria-labelledby", heading.id);
+    tour.setAttribute("aria-describedby", description.id);
+    const position = (reveal = false) => {
+      if (!tour.open) return;
+      const { clientWidth: width, clientHeight: height } = document.documentElement;
+      const margin = 12;
+      const selector = steps[step].target;
+      const findTarget = () => selector.split(", ").map(name => root.querySelector(name))
+        .find(el => el?.getClientRects().length);
+      if (reveal && session.mobile.matches && session.tools?.querySelector(selector) && !session.toolsOpen) {
+        session.setToolsOpen(true);
+      }
+      const target = findTarget();
+      const sidebar = target && session.sidebar?.contains(target) ? session.sidebar : null;
+      if (reveal && target) {
+        if (sidebar) {
+          const toolbarTop = session.toolbar.getBoundingClientRect().top;
+          if (sidebar.getBoundingClientRect().bottom > height && toolbarTop > 0) {
+            window.scrollBy({ top: toolbarTop, behavior: "instant" });
+          }
+          const rect = target.getBoundingClientRect();
+          const bounds = sidebar.getBoundingClientRect();
+          const mobileBar = sidebar.querySelector(".exam-mobile-bar");
+          const contentTop = session.mobile.matches ? mobileBar.getBoundingClientRect().bottom : bounds.top;
+          if (rect.top < contentTop || rect.bottom > Math.min(height, bounds.bottom)) {
+            sidebar.scrollTop += rect.top - contentTop - 8;
+          }
+        } else {
+          const rect = target.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > height) target.scrollIntoView({ block: "center", behavior: "instant" });
+        }
+      }
+      const rect = target?.getBoundingClientRect();
+      const bounds = sidebar?.getBoundingClientRect();
+      const left = Math.max(0, (rect?.left ?? 0) - 5);
+      const top = Math.max(0, bounds?.top ?? 0, (rect?.top ?? 0) - 5);
+      const right = Math.min(width, (rect?.right ?? 0) + 5);
+      const bottom = Math.min(height, bounds?.bottom ?? height, (rect?.bottom ?? 0) + 5);
+      const visible = Boolean(rect && bottom > top && right > left);
+      spotlight.hidden = !visible;
+      tour.classList.toggle("has-spotlight", visible);
+      Object.assign(spotlight.style, { left: left + "px", top: top + "px",
+        width: right - left + "px", height: bottom - top + "px" });
+      card.style.removeProperty("max-height");
+      const { offsetWidth: cardWidth, offsetHeight: cardHeight } = card;
+      const clampX = x => Math.max(margin, Math.min(x, width - cardWidth - margin));
+      const clampY = y => Math.max(margin, Math.min(y, height - cardHeight - margin));
+      const centerX = (left + right - cardWidth) / 2;
+      const centerY = (top + bottom - cardHeight) / 2;
+      const positions = [
+        [clampX(centerX), bottom + margin],
+        [clampX(centerX), top - margin - cardHeight],
+        [left - margin - cardWidth, clampY(centerY)],
+        [right + margin, clampY(centerY)]
+      ];
+      const fits = ([x, y]) => x >= margin && y >= margin &&
+        x + cardWidth <= width - margin && y + cardHeight <= height - margin;
+      let placement = visible && positions.find(fits);
+      if (!placement && visible) {
+        const above = top - 2 * margin;
+        const below = height - bottom - 2 * margin;
+        const available = Math.max(above, below);
+        if (available >= 120) {
+          card.style.maxHeight = available + "px";
+          placement = [clampX(centerX), above >= below ? margin : bottom + margin];
+        }
+      }
+      const [x, y] = placement || [clampX((width - cardWidth) / 2), clampY((height - cardHeight) / 2)];
+      card.style.left = x + "px";
+      card.style.top = y + "px";
+    };
+    const render = () => {
+      const item = steps[step];
+      progress.textContent = "Exam tour · " + (step + 1) + " of " + steps.length;
+      heading.textContent = item.title;
+      description.textContent = item.text;
+      card.scrollTop = 0;
+      previous.disabled = step === 0;
+      next.textContent = step === steps.length - 1 ? "Done" : "Next";
+      if (tour.open) {
+        position(true);
+        heading.focus({ preventScroll: true });
+      }
+    };
+    const open = () => {
+      dismissScrollCue?.();
+      steps = examTourSteps(session.subject, session.exam, session.startTimerAfterTour);
+      step = 0;
+      returnPosition = { x: window.scrollX, y: window.scrollY, toolsOpen: session.toolsOpen,
+        sidebarY: session.sidebar?.scrollTop };
+      render();
+      tour.showModal();
+      position(true);
+      heading.focus({ preventScroll: true });
+    };
+    const previous = button("Back", () => { step--; render(); }, "exam-button");
+    const next = button("Next", () => {
+      if (step === steps.length - 1) tour.close();
+      else { step++; render(); }
+    }, "exam-button exam-study-link");
+    const footer = make("div", "exam-tour-footer");
+    const paging = make("div", "exam-paging");
+    paging.append(previous, next);
+    footer.append(button("Skip tour", () => tour.close(), "exam-button"), paging);
+    card.append(progress, heading, description, footer);
+    tour.append(spotlight, card);
+    const launcher = button("Exam tour", open, "exam-button");
+    launcher.setAttribute("aria-haspopup", "dialog");
+    tour.addEventListener("close", () => {
+      if (!launcher.isConnected || tour.open) return;
+      examTourSeen = true;
+      save("tourSeen", true);
+      if (session.finishTourPreview) {
+        session.finishTourPreview();
+        return;
+      }
+      if (session.startTimerAfterTour) {
+        session.startTimerAfterTour = false;
+        session.timer = read(session.timerKey, null) ?? beginExamTimer(session.exam);
+        session.updateTimer();
+        history.replaceState(history.state, "", examUrl(session.subject, session.exam));
+      }
+      if (session.sidebar) {
+        session.setToolsOpen(returnPosition.toolsOpen);
+        session.sidebar.scrollTop = returnPosition.sidebarY;
+      }
+      session.scrollAnchorY = returnPosition.y;
+      window.scrollTo({ left: returnPosition.x, top: returnPosition.y, behavior: "instant" });
+      launcher.focus({ preventScroll: true });
+      if (session.mode === "pdf" && session.content.getBoundingClientRect().bottom > window.innerHeight) {
+        dismissScrollCue = showPdfScrollCue(session);
+      }
+    });
+    const headerActions = make("div", "exam-header-actions");
+    if (header.children[1]) headerActions.append(header.children[1]);
+    headerActions.append(launcher);
+    header.append(headerActions);
+    root.append(tour);
+    window.addEventListener("resize", () => position(true), { signal: session.life.signal });
+    if (session.finishTourPreview || session.startTimerAfterTour || (autoOpen && !hasSeenExamTour())) open();
+  }
+
+  function hasSeenExamTour() {
+    return examTourSeen || read("tourSeen", false);
+  }
+
+  function showExamStart(subject, exam, previewTour) {
     const url = examUrl(subject, exam);
     const header = archiveHeader(exam.label, subjectName(subject) + " · " + courseNumber(subject),
       { label: "← " + subjectName(subject), href: subjectUrl(subject) });
     const limit = exam.type === "Final" ? "2 hours" : "1 hour";
     const controls = make("div", "exam-catalog-controls");
     controls.append(
-      button("Start timed exam", () => {
-        if (!read(exam.id + ".timer", null)) beginExamTimer(exam);
-        location.hash = url;
-      }, "exam-button exam-study-link"),
-      link("Open without timer", url, "exam-button")
+      button("Start timed exam", () => { location.hash = url + "/timed"; }, "exam-button exam-study-link"),
+      link("Open without timer", url, "exam-button"),
+      button("Exam tour", previewTour, "exam-button")
     );
     root.replaceChildren(header, make("p", "", "Time limit · " + limit), controls);
   }
 
   function showSubjects(subjects) {
     const header = archiveHeader("Past Exams", "Purdue University");
+    const overview = make("div", "exam-archive-overview");
+    overview.append(
+      make("p", "", "Choose a subject to take a past exam or practice by topic. Take a full exam with a timer or at your own pace. You can scroll through the original PDF or go one question at a time when that view is available."),
+      make("p", "", "With a tablet and stylus, you can take the exam like you would on paper. In PDF view, write directly on the exam, circle answers, and add scrap pages for your work."),
+      make("p", "", "After submitting, you can export your work as a PDF and see your score when an answer key is available.")
+    );
     const list = make("ul", "exam-catalog exam-subjects");
     for (const subject of subjects) {
       const row = make("li");
@@ -494,7 +741,7 @@
       row.append(label);
       list.append(row);
     }
-    root.replaceChildren(header, list);
+    root.replaceChildren(header, overview, list);
   }
 
   function catalog(subject, exams) {
@@ -602,7 +849,7 @@
       this.exam = this.answerSheet && !this.hasQuestionView ? {
         ...exam,
         questions: exam.answerSheet.map(n => ({
-          n, choices: exam.answerKey[n] ? [..."ABCDE"].map(label => ({ label })) : []
+          n, choices: exam.answerKey[n] ? [...(Object.values(exam.answerKey ?? {}).includes("F") ? "ABCDEF" : "ABCDE")].map(label => ({ label })) : []
         }))
       } : exam;
       this.mode = mode;
@@ -1467,6 +1714,8 @@
         toolbar.append(this.settings);
       }
       const layout = make("div", this.mode === "question" ? "exam-layout exam-layout-question" : "exam-layout");
+      // A direct link can resume a running timer. Keep the tour available without interrupting it.
+      const autoTour = !this.timer || Boolean(this.timer.pausedAt || this.timer.stoppedAt || this.timer.deadline <= Date.now());
       if (this.isStudy) layout.classList.add("exam-layout-study");
       if (!this.exam.questions.length) {
         layout.classList.add("exam-layout-pdf-only");
@@ -1475,6 +1724,7 @@
         root.replaceChildren(header, ...controls, layout, this.live);
         this.refresh();
         this.measureControls(layout);
+        mountExamTour(header, this, autoTour);
         return;
       }
       const sidebar = make("aside", "exam-sidebar");
@@ -1597,10 +1847,11 @@
           if (!this.life.signal.aborted) console.warn("Could not load exam explanations.", error);
         });
       }
-      if (this.mode === "pdf" && this.hasQuestionView) {
+      if (this.mode === "pdf" && this.hasQuestionView && !this.finishTourPreview) {
         if (this.index !== 0) this.setIndex(this.index, { scroll: true });
         this.bindScroll();
       }
+      if (!this.isStudy) mountExamTour(header, this, autoTour);
     }
 
     setToolsOpen(open) {
@@ -1644,7 +1895,7 @@
         pending = false;
         // Ignore the exact position we scrolled to, including jumps clamped at
         // the end of an exam. A manual scroll can take over immediately.
-        if (this.life.signal.aborted || window.scrollY === this.scrollAnchorY) return;
+        if (this.life.signal.aborted || this.tour?.open || window.scrollY === this.scrollAnchorY) return;
         this.scrollAnchorY = window.scrollY;
         const questions = this.exam.questions;
         if (!questions.length) return;
@@ -2512,7 +2763,7 @@
     root.replaceChildren();
   }
 
-  async function open(path) {
+  async function open(path, previewTour = false) {
     close();
     const version = routeVersion;
     document.documentElement.dataset.examTheme = visibleTheme();
@@ -2567,10 +2818,25 @@
         return;
       }
       const exam = exams.find(item => item.id === id);
+      const fresh = exam && (mode === "start" || mode === "timed") && !hasExamAttempt(exam);
+      const start = fresh && mode === "start";
+      const supportsTour = typeof HTMLDialogElement !== "undefined" &&
+        typeof HTMLDialogElement.prototype.showModal === "function";
       if (!exam) catalog(subject, exams);
-      else if (mode === "start" && !hasExamAttempt(exam)) showExamStart(subject, exam);
+      else if (start && !(previewTour && supportsTour)) showExamStart(subject, exam, () => {
+        if (supportsTour) open(path, true);
+        else location.hash = examUrl(subject, exam);
+      });
       else {
+        const timed = mode === "timed";
+        const startTimerAfterTour = timed && fresh && supportsTour && !hasSeenExamTour();
+        if (timed && !startTimerAfterTour) {
+          if (fresh) beginExamTimer(exam);
+          history.replaceState(history.state, "", examUrl(subject, exam));
+        }
         active = new ExamSession(subject, exam, mode === "question" && exam.questions.length ? "question" : "pdf");
+        active.startTimerAfterTour = startTimerAfterTour;
+        if (start) active.finishTourPreview = () => open(path);
         active.mount();
       }
     } catch (error) {

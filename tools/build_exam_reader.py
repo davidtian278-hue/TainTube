@@ -20,8 +20,8 @@ from exam_source_repairs import apply_source_repair
 from exam_transcriptions import TRANSCRIPTIONS, choice_text, display, format_question_math, math
 
 ARCHIVES = Path("assets/exams")
-QUESTION = re.compile(r"^(\d{1,2})[.)]\s*")
-CHOICE = re.compile(r"^(?:\(([A-Ea-e])\)|([A-Ea-e])[.)])(?=\s|$|[^a-zA-Z])\s*")
+QUESTION = re.compile(r"^(?:Problem\s+)?(\d{1,2})[.:)]\s*")
+CHOICE = re.compile(r"^(?:⃝\s*([A-Fa-f])|\(([A-Fa-f])\)|([A-Fa-f])[.)])(?=\s|$|[^a-zA-Z])\s*")
 SCAN_CHOICE = re.compile(r"^[({]?([A-Ea-e])[.)}](?:\s*|$)")
 NUMBER_LIST_PROSE = re.compile(
     r"[-−]?\d+(?:\.\d+)?(?:,\s*[-−]?\d+(?:\.\d+)?)*\s+"
@@ -353,8 +353,15 @@ def choice_markers(lines, region, labels, scanned):
         if label not in labels or label in markers:
             continue
         first = spans[0]
+        if "CMMI" in first["font"]:
+            continue
         mark = pdf.Rect(first["bbox"])
-        if len(first["text"].strip()) > len(match[0].strip()):
+        if first["text"].strip() in {"⃝", "(", "√"} and len(spans) > 1:
+            second = spans[1]
+            mark |= pdf.Rect(second["bbox"])
+            if len((first["text"] + second["text"]).strip()) > len(match[0].strip()):
+                mark.x1 = second["bbox"][0] + second["size"] * 1.4
+        elif len(first["text"].strip()) > len(match[0].strip()):
             mark.x1 = mark.x0 + first["size"] * (1.65 if text.startswith("(") else 1.4)
         markers[label] = mark
     return markers
@@ -404,8 +411,12 @@ def build_question(exam_id, problem, page, lines, figures, scanned, source_math)
     region = problem["region"]
     number = problem["problemNumber"]
     choices = {c["label"]: c["text"] for c in problem.get("choices", [])}
+    has_f = any(c.get("label") == "F" for c in problem.get("choices", [])) or any(
+        (m := CHOICE.match(t)) and next(g for g in m.groups() if g).upper() == "F"
+        for r, t, _ in lines if inside(r, region) and r.x0 >= 36
+    )
     if scanned or problem.get("questionType") == "multiple-choice":
-        labels = list("ABCDE")
+        labels = list("ABCDEF" if has_f else "ABCDE")
     else:
         labels = []
     markers = choice_markers(lines, region, labels, scanned)
@@ -564,33 +575,62 @@ def choice_targets(question, ink):
 
     # Use the gaps in the actual print. Halfway between two letters can
     # land inside a fraction, a matrix, or a second line of text.
+    right = max(right, ceil(letters.x1) + 2)
     rows = ink.crop((left, 0, right, ink.height)).getprojection()[1]
     gaps = [m.span() for m in re.finditer(b"\0+", bytes(rows))]
-    centers = [(m.y0 + m.y1) / 2 for m in marks]
-    top = max((max((a + b) / 2, b - 9) for a, b in gaps if b <= centers[0] and b - a >= 4),
+    top = max((max((a + b) / 2, b - 9) for a, b in gaps if b <= letters.y0 and b - a >= 4),
               default=letters.y0 - 6)
-    bottom = min((min((a + b) / 2, a + 9) for a, b in gaps if a >= centers[-1] and b - a >= 7),
+    bottom = min((min((a + b) / 2, a + 9) for a, b in gaps if a >= letters.y1 and b - a >= 7),
                  default=letters.y1 + 6)
-    top = max(letters.y0 - 45, top, question["region"][1])
-    bottom = min(letters.y1 + 45, bottom, max(question["region"][3], letters.y1 + 2))
+    top = min(letters.y0, max(letters.y0 - 45, top, question["region"][1]))
+    bottom = max(letters.y1, top + 1, min(letters.y1 + 45, bottom, max(question["region"][3], letters.y1 + 2)))
     content = ink.crop((left, int(top), right, ceil(bottom))).getbbox()
     if content:
-        right = min(right, left + max(120, content[2] + 12))
+        right = max(ceil(letters.x1) + 2, min(right, left + max(120, content[2] + 12)))
 
-    if letters.height < 2 * marks[0].height and len(marks) > 1:
-        # Side-by-side choices, such as a row of column vectors.
-        edges = [m.x0 - 9 for m in marks] + [right]
-        return [pdf.Rect(x, top, end, bottom) for x, end in zip(edges, edges[1:])]
+    # Group marks into horizontal bands so both single-column stacks and
+    # multi-column grids (row- or column-major) get non-overlapping targets.
+    bands = []
+    for idx, mark in sorted(enumerate(marks), key=lambda item: (item[1].y0, item[1].x0)):
+        cy = (mark.y0 + mark.y1) / 2
+        if bands:
+            band_ys = [m.y0 for _, m in bands[-1]] + [m.y1 for _, m in bands[-1]]
+            band_cy = (min(band_ys) + max(band_ys)) / 2
+            band_max_x1 = max(m.x1 for _, m in bands[-1])
+            if abs(cy - band_cy) < 24 and mark.x0 >= band_max_x1 + 20:
+                bands[-1].append((idx, mark))
+                continue
+        bands.append([(idx, mark)])
+
+    band_bounds = []
+    for band in bands:
+        band.sort(key=lambda item: item[1].x0)
+        y0 = min(m.y0 for _, m in band)
+        y1 = max(m.y1 for _, m in band)
+        band_bounds.append((y0, y1, (y0 + y1) / 2))
 
     edges = [top]
-    for i, (start, end) in enumerate(zip(centers, centers[1:])):
-        middle = (start + end) / 2
-        spaces = [(a, b) for a, b in gaps if start <= a and b <= end]
+    for i, ((_, prev_y1, prev_cy), (next_y0, _, next_cy)) in enumerate(zip(band_bounds, band_bounds[1:])):
+        middle = (prev_cy + next_cy) / 2
+        spaces = [(a, b) for a, b in gaps if prev_cy <= a and b <= next_cy]
         a, b = max(spaces, key=lambda g: (g[1] - g[0], -abs(sum(g) / 2 - middle)),
                    default=(middle, middle))
-        edges.append(min(marks[i + 1].y0, max(marks[i].y1, (a + b) / 2)))
+        edges.append(min(next_y0, max(prev_y1, (a + b) / 2)))
     edges.append(bottom)
-    return [pdf.Rect(left, y, right, end) for y, end in zip(edges, edges[1:])]
+
+    targets = [None] * len(marks)
+    for band, y_top, y_bot in zip(bands, edges, edges[1:]):
+        if len(band) == 1:
+            idx, _ = band[0]
+            targets[idx] = pdf.Rect(left, y_top, right, y_bot)
+        else:
+            x_edges = [max(left, band[0][1].x0 - 9)] + [
+                min(m.x0 - 1, max(prev_m.x1 + 1, m.x0 - 9))
+                for (_, prev_m), (_, m) in zip(band, band[1:])
+            ] + [right]
+            for (idx, _), x0, x1 in zip(band, x_edges, x_edges[1:]):
+                targets[idx] = pdf.Rect(x0, y_top, x1, y_bot)
+    return targets
 
 
 def complete_answer_excerpts(page, questions):
@@ -728,7 +768,7 @@ def grading_key(exam, questions):
     source = exam.get("answerKey") or {}
     if not questions:
         return {number: answer for number, answer in source.items()
-                if number.isdecimal() and answer in {"A", "B", "C", "D", "E"}}
+                if number.isdecimal() and answer in {"A", "B", "C", "D", "E", "F"}}
     key = {}
     for question in questions:
         number = str(question["n"])
@@ -784,7 +824,7 @@ def add_responses(exam_id, questions):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--course", choices=("ma26500", "ma26600"), default="ma26600")
+    parser.add_argument("--course", choices=("ma26500", "ma26600", "ma26100", "ma16100", "ma16200"), default="ma26600")
     parser.add_argument("--tessdata")
     args = parser.parse_args()
     archive = ARCHIVES / args.course
@@ -822,7 +862,7 @@ def main():
                         source_question(p, document, page_lines) for p in problems_by_exam.get(exam["id"], [])]
                     for entry, following in zip(entries, entries[1:]):
                         if entry["page"] == following["page"]:
-                            boundary = max(entry["top"] + 1, following["top"] - 5)
+                            boundary = min(following["region"].y0, max(entry["top"] + 1, following["top"] - 5))
                             entry["region"].y1 = min(entry["region"].y1, boundary)
                     questions = [build_question(exam["id"], p, document[p["page"] - 1],
                                                 page_lines[p["page"] - 1], figures[p["page"] - 1], scanned,

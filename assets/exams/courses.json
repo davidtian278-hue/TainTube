@@ -1,5 +1,41 @@
 [
   {
+    "course": "MA16100",
+    "title": "Plane Analytic Geometry And Calculus I",
+    "readerTitle": "Calculus I",
+    "slug": "calculus-1",
+    "readerManifest": "assets/exams/ma16100/reader.json",
+    "examCount": 124,
+    "problemCount": 1115,
+    "examsManifest": "assets/exams/ma16100/exams.json",
+    "problemsManifest": "assets/exams/ma16100/problems.json",
+    "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA16100"
+  },
+  {
+    "course": "MA16200",
+    "title": "Plane Analytic Geometry And Calculus II",
+    "readerTitle": "Calculus II",
+    "slug": "calculus-2",
+    "readerManifest": "assets/exams/ma16200/reader.json",
+    "examCount": 121,
+    "problemCount": 1287,
+    "examsManifest": "assets/exams/ma16200/exams.json",
+    "problemsManifest": "assets/exams/ma16200/problems.json",
+    "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA16200"
+  },
+  {
+    "course": "MA26100",
+    "title": "Multivariate Calculus",
+    "readerTitle": "Multivariable Calculus",
+    "slug": "multivariable-calculus",
+    "readerManifest": "assets/exams/ma26100/reader.json",
+    "examCount": 107,
+    "problemCount": 1007,
+    "examsManifest": "assets/exams/ma26100/exams.json",
+    "problemsManifest": "assets/exams/ma26100/problems.json",
+    "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA26100"
+  },
+  {
     "course": "MA26500",
     "title": "Linear Algebra",
     "slug": "linear-algebra",
