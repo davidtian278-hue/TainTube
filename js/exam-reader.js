@@ -10,45 +10,20 @@
     ["arithmetic", "Arithmetic"]
   ];
   const vendor = new URL("../assets/vendor/pdfjs/", document.currentScript.src);
+  const exportModule = new URL("./exam-export.js?v=20261212", document.currentScript.src);
   const options = { white: "Site default", paper: "Engineering paper", dark: "Dark" };
   const storagePrefix = "taintube.exam.";
   const zoomLevels = [75, 90, 100, 115, 125, 150, 175, 200, 250, 300];
   const penSizes = { Fine: .8, Medium: 1.5, Thick: 2.8, Bold: 4.5 };
+  const penColors = { default: "Default", black: "Black", red: "Red", blue: "Blue", purple: "Purple", orange: "Orange" };
+  const hexPenColor = /^#[0-9a-f]{6}$/i;
   const legacyPenWidth = 2.8;
-  const scribbleHoldMs = 300;
+  const drawingHoldMs = 300;
+  const axisSnapSlope = Math.tan(2 * Math.PI / 180);
   const indexes = new Map();
   let pdfLibrary;
   let active;
   let routeVersion = 0;
-  let expandedExamId;
-  let nativeExamFullscreen = false;
-
-  function setExpandedExam(id) {
-    const update = () => {
-      expandedExamId = id;
-      document.documentElement.toggleAttribute("data-exam-expanded", Boolean(id));
-      active?.updateFullscreenButton();
-    };
-    if (active?.question) active.keepPlace(update);
-    else update();
-  }
-
-  function leaveExamFullscreen() {
-    if (!expandedExamId) return;
-    setExpandedExam(undefined);
-    if (nativeExamFullscreen && document.fullscreenElement === document.documentElement) {
-      document.exitFullscreen().catch(() => {});
-    }
-  }
-
-  document.addEventListener("fullscreenchange", () => {
-    if (expandedExamId && document.fullscreenElement === document.documentElement) {
-      nativeExamFullscreen = true;
-    } else if (nativeExamFullscreen) {
-      nativeExamFullscreen = false;
-      setExpandedExam(undefined);
-    }
-  });
 
   function read(key, fallback) {
     try { return JSON.parse(localStorage.getItem(storagePrefix + key)) ?? fallback; }
@@ -58,6 +33,25 @@
   function save(key, value) {
     try { localStorage.setItem(storagePrefix + key, JSON.stringify(value)); }
     catch { /* A private browsing session can still use the reader. */ }
+  }
+
+  function paintPenColor(element, color) {
+    element.dataset.penColor = color;
+    if (hexPenColor.test(color)) element.style.setProperty("--exam-pen-color", color);
+    else element.style.removeProperty("--exam-pen-color");
+  }
+
+  function isIPad() {
+    return /iPad/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function usesTabletInput() {
+    const { userAgent, maxTouchPoints } = navigator;
+    if (isIPad()) return true;
+    if (/Android/i.test(userAgent) && !/Mobile/i.test(userAgent)) return true;
+    return maxTouchPoints > 0 && matchMedia("(pointer: coarse)").matches &&
+      Math.min(screen.width, screen.height) >= 600;
   }
 
   function make(tag, className, text) {
@@ -118,10 +112,6 @@
     const shortSide = Math.min(width, height) * pixelsPerPoint;
     if (shortSide < 10) return null;
 
-    const [firstX, firstY] = points[0];
-    const [lastX, lastY] = points.at(-1);
-    const gap = Math.hypot(firstX - lastX, firstY - lastY) * pixelsPerPoint;
-    if (gap > Math.max(6, Math.min(18, shortSide * .4))) return null;
     let area = 0;
     for (let i = 0; i < points.length; i++) {
       const j = (i + 1) % points.length;
@@ -129,23 +119,58 @@
     }
     if (Math.abs(area) < .75 * width * height) return null;
 
-    const containsCenter = ([left, top, right, bottom]) => {
+    const loopsAroundCenter = ([left, top, right, bottom]) => {
       const x = (left + right) / 2;
       const y = (top + bottom) / 2;
       let inside = false;
+      let turn = 0;
       for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
         if ((ys[i] > y) !== (ys[j] > y) &&
             x < xs[i] + (xs[j] - xs[i]) * (y - ys[i]) / (ys[j] - ys[i])) inside = !inside;
+        if (i === 0) continue;
+        const ax = xs[j] - x;
+        const ay = ys[j] - y;
+        const bx = xs[i] - x;
+        const by = ys[i] - y;
+        turn += Math.atan2(ax * by - ay * bx, ax * bx + ay * by);
       }
-      return inside;
+      // Measure the drawn turn without the artificial closing segment.
+      // A loop can overrun its starting point or end with an inward tail.
+      return inside && Math.abs(turn) >= 7 * Math.PI / 4;
     };
-    const enclosed = page.hotspots.filter(choice => containsCenter(choice.marker) || containsCenter(choice.target));
+    const enclosed = page.hotspots.filter(choice => loopsAroundCenter(choice.marker) || loopsAroundCenter(choice.target));
     return enclosed.length === 1 ? enclosed[0] : null;
+  }
+
+  function isRoughlyStraight(points, pixelsPerPoint) {
+    const [startX, startY] = points[0];
+    const [endX, endY] = points.at(-1);
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const length = Math.hypot(dx, dy);
+    if (length * pixelsPerPoint < 30) return false;
+    const tolerance = Math.min(14 / pixelsPerPoint, Math.max(4 / pixelsPerPoint, length * .08));
+    let travel = 0;
+    for (let i = 1; i < points.length; i++) {
+      const [x, y] = points[i];
+      const offset = Math.abs((x - startX) * dy - (y - startY) * dx) / length;
+      if (offset > tolerance) return false;
+      travel += Math.hypot(x - points[i - 1][0], y - points[i - 1][1]);
+      if (travel > length * 1.2) return false;
+    }
+    return true;
+  }
+
+  function snapLineEndpoint(start, end) {
+    const dx = Math.abs(end[0] - start[0]);
+    const dy = Math.abs(end[1] - start[1]);
+    if (dy <= dx * axisSnapSlope) return [end[0], start[1]];
+    if (dx <= dy * axisSnapSlope) return [start[0], end[1]];
+    return end;
   }
 
   function scribbleSweeps(points, pixelsPerPoint) {
     if (points.length < 4) return [];
-    const span = values => (Math.max(...values) - Math.min(...values)) * pixelsPerPoint;
     let best = [];
     // A diagonal scribble can look like a square on the page's x/y axes.
     for (let degrees = 0; degrees < 180; degrees += 30) {
@@ -153,9 +178,8 @@
       const cos = Math.cos(angle);
       const sin = Math.sin(angle);
       const projected = points.map(([x, y]) => x * cos + y * sin);
-      const width = span(projected);
-      const height = span(points.map(([x, y]) => -x * sin + y * cos));
-      if (width < 11 || width > 300 || height > Math.min(88, width * .9)) continue;
+      const width = (Math.max(...projected) - Math.min(...projected)) * pixelsPerPoint;
+      if (width < 11) continue;
       const step = Math.max(5, Math.min(22, width * .25)) / pixelsPerPoint;
       const sweeps = backAndForthSweeps(points, projected, step);
       if (sweeps.length > best.length) best = sweeps;
@@ -187,19 +211,25 @@
     if (direction && Math.abs(projected[peak] - projected[start]) >= step) {
       sweeps.push([start, peak]);
     }
-    // An ordinary loop can reverse direction twice, but its opening and
-    // closing segments do not sweep back and forth across the same span.
-    const repeated = sweeps.some((_, i) => {
+    // Look for overlapping passes that reverse direction along the page.
+    // The gesture can move down several lines as long as each pass reverses.
+    const deltas = sweeps.map(([a, b]) => [points[b][0] - points[a][0], points[b][1] - points[a][1]]);
+    const reverses = ([ax, ay], [bx, by]) =>
+      ax * bx + ay * by <= -.5 * Math.hypot(ax, ay) * Math.hypot(bx, by);
+    const repeated = new Set();
+    for (let i = 0; i + 2 < sweeps.length; i++) {
+      if (!reverses(deltas[i], deltas[i + 1]) || !reverses(deltas[i + 1], deltas[i + 2])) continue;
       const adjacent = sweeps.slice(i, i + 3);
-      if (adjacent.length < 3) return false;
       const left = Math.max(...adjacent.map(([a, b]) => Math.min(projected[a], projected[b])));
       const right = Math.min(...adjacent.map(([a, b]) => Math.max(projected[a], projected[b])));
-      return right - left >= step / 2;
-    });
-    return repeated ? sweeps.map(([a, b]) => points.slice(a, b + 1)) : [];
+      if (right - left >= step / 2) {
+        repeated.add(i).add(i + 1).add(i + 2);
+      }
+    }
+    return sweeps.filter((_, i) => repeated.has(i)).map(([a, b]) => points.slice(a, b + 1));
   }
 
-  function scribbleHits(stroke, sweeps, pixelsPerPoint) {
+  function scribbleHits(stroke, sweeps, pixelsPerPoint, requiredHits) {
     const points = stroke.points ?? stroke;
     const sampleSpacing = 5 / pixelsPerPoint;
     const radius = 7 / pixelsPerPoint + (stroke.width ?? legacyPenWidth) / 2;
@@ -215,9 +245,38 @@
         }
         return false;
       });
-      if (hit && ++hits >= 2) return true;
+      if (hit && ++hits >= requiredHits) return true;
     }
     return false;
+  }
+
+  function scribbleFillRegions(sweeps) {
+    const regions = [];
+    for (let i = 1; i < sweeps.length; i++) {
+      const before = sweeps[i - 1];
+      const after = sweeps[i];
+      // Close the space between consecutive passes without bridging separate scribbles.
+      if (before.at(-1) !== after[0]) continue;
+      const outline = [...before, ...after.slice(1)];
+      const xs = outline.map(([x]) => x);
+      const ys = outline.map(([, y]) => y);
+      regions.push({ outline, left: Math.min(...xs), right: Math.max(...xs),
+        top: Math.min(...ys), bottom: Math.max(...ys) });
+    }
+    return regions;
+  }
+
+  function strokeInsideScribble(stroke, regions) {
+    return (stroke.points ?? stroke).some(([x, y]) => regions.some(({ outline, left, right, top, bottom }) => {
+      if (x < left || x > right || y < top || y > bottom) return false;
+      let inside = false;
+      for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+        const [ax, ay] = outline[j];
+        const [bx, by] = outline[i];
+        if ((ay > y) !== (by > y) && x < ax + (bx - ax) * (y - ay) / (by - ay)) inside = !inside;
+      }
+      return inside;
+    }));
   }
 
   function referenceSheet({ title, pdf, preview }) {
@@ -392,6 +451,39 @@
     return null;
   }
 
+  function examTimeLimit(exam) {
+    return (exam.type === "Final" ? 2 : 1) * 60 * 60 * 1000;
+  }
+
+  function beginExamTimer(exam) {
+    const timer = { deadline: Date.now() + examTimeLimit(exam) };
+    save(exam.id + ".timer", timer);
+    return timer;
+  }
+
+  function hasExamAttempt(exam) {
+    return Boolean(read(exam.id + ".timer", null) || read(exam.id + ".submission", null) || read(exam.id + ".scrapPages", 0) ||
+      Object.values(read(exam.id, {})).some(record =>
+        record.answer?.trim() || record.bookmark || record.strikes?.length || record.ink?.length) ||
+      Object.values(read(exam.id + ".drawings", null) ?? {}).some(strokes => strokes.length));
+  }
+
+  function showExamStart(subject, exam) {
+    const url = examUrl(subject, exam);
+    const header = archiveHeader(exam.label, subjectName(subject) + " · " + courseNumber(subject),
+      { label: "← " + subjectName(subject), href: subjectUrl(subject) });
+    const limit = exam.type === "Final" ? "2 hours" : "1 hour";
+    const controls = make("div", "exam-catalog-controls");
+    controls.append(
+      button("Start timed exam", () => {
+        if (!read(exam.id + ".timer", null)) beginExamTimer(exam);
+        location.hash = url;
+      }, "exam-button exam-study-link"),
+      link("Open without timer", url, "exam-button")
+    );
+    root.replaceChildren(header, make("p", "", "Time limit · " + limit), controls);
+  }
+
   function showSubjects(subjects) {
     const header = archiveHeader("Past Exams", "Purdue University");
     const list = make("ul", "exam-catalog exam-subjects");
@@ -420,7 +512,7 @@
       const list = make("ul", "exam-catalog exam-catalog-exams");
       list.append(...exams.filter(exam => exam.type === type).map(exam => {
         const item = make("li");
-        const main = link(exam.label, examUrl(subject, exam), "exam-catalog-title");
+        const main = link(exam.label, examUrl(subject, exam) + (hasExamAttempt(exam) ? "" : "/start"), "exam-catalog-title");
         const progress = read(exam.id, {});
         const numbers = exam.questions.length ? exam.questions.filter(q => !q.openResponse).map(q => q.n) : exam.answerSheet ?? [];
         const written = exam.questions.filter(q => q.openResponse).length;
@@ -518,6 +610,10 @@
       this.progress = read(exam.id, {});
       this.drawingsKey = exam.id + ".drawings";
       this.drawings = mode === "pdf" ? read(this.drawingsKey, {}) : {};
+      this.scrapPagesKey = exam.id + ".scrapPages";
+      this.scrapPages = read(this.scrapPagesKey, 0);
+      this.drawingHistory = [];
+      this.drawingRedo = [];
       this.questionKeys = Object.fromEntries(this.exam.questions.map(q => [q.n, q.sourceKey ?? q.n]));
       this.openResponses = new Set(this.exam.questions.filter(q => q.openResponse).map(q => q.n));
       this.answerKey = exam.answerKey ?? {};
@@ -529,11 +625,15 @@
       }
       const position = read(exam.id + ".position", 1);
       this.index = Math.max(0, this.exam.questions.findIndex(q => this.questionKeys[q.n] === position));
-      this.tool = "answer";
       this.shortcuts = read("shortcuts", true);
       this.largeButtons = read("largeButtons", false);
-      this.penOnly = read("penOnly", false);
-      this.penSize = read("penSize", "Medium");
+      this.penOnly = mode === "pdf" && read("penOnly", usesTabletInput());
+      this.tool = this.penOnly ? "draw" : "answer";
+      const penSize = read("penSize", "Medium");
+      this.penSize = Object.hasOwn(penSizes, penSize) ? penSize : "Medium";
+      const penColor = read("penColor", "default");
+      this.penColor = Object.hasOwn(penColors, penColor) || penColor === "graphite" || hexPenColor.test(penColor)
+        ? penColor : "default";
       this.scribbleErase = read("scribbleErase", true);
       this.zoom = read(exam.id + ".zoom", 100);
       if (!zoomLevels.includes(this.zoom)) this.zoom = 100;
@@ -592,7 +692,8 @@
       this.tool = "answer";
       save(this.exam.id + ".submission", this.answerSignature());
       if (this.timer?.deadline && !this.timer.stoppedAt) {
-        this.timer.stoppedAt = Date.now();
+        this.timer.stoppedAt = this.timer.pausedAt ?? Date.now();
+        delete this.timer.pausedAt;
         save(this.timerKey, this.timer);
       }
       this.updateTimer();
@@ -604,7 +705,7 @@
 
     reset() {
       const resetMessage = this.timerKey
-        ? "Reset this attempt? Your answers, bookmarks, drawings, score, and timer will be cleared."
+        ? "Reset this attempt? Your answers, bookmarks, drawings, scrap pages, score, and timer will be cleared."
         : "Reset this attempt? Your answers, bookmarks, marks, and score will be cleared.";
       if (!window.confirm(resetMessage)) return;
       this.progress = {};
@@ -614,8 +715,18 @@
       save(this.exam.id + ".submission", null);
       if (!this.isStudy) {
         this.drawings = {};
+        this.drawingHistory.length = 0;
+        this.drawingRedo.length = 0;
+        this.updateDrawingHistoryControls();
         save(this.drawingsKey, null);
-        for (const page of this.pages.values()) {
+        this.scrapPages = 0;
+        save(this.scrapPagesKey, 0);
+        for (const [number, page] of this.pages) {
+          if (page.scrap) {
+            page.wrapper.remove();
+            this.pages.delete(number);
+            continue;
+          }
           for (const { svg } of page.drawingSurfaces) svg.replaceChildren();
         }
       }
@@ -639,6 +750,10 @@
     renderResult(unsubmittedMessage = "") {
       this.submitButton.textContent = this.submitted ? "Submitted" : this.isStudy ? "Submit practice" : "Submit exam";
       this.submitButton.disabled = this.submitted;
+      if (this.exportActions) {
+        this.exportActions.hidden = !this.submitted;
+        if (!this.submitted) this.exportStatus.textContent = "";
+      }
       this.reviewTools.replaceChildren();
       this.explanationToggle = null;
       if (!this.submitted) {
@@ -680,6 +795,50 @@
           ? written + " open response" + (written === 1 ? "" : "s") + " for self-check."
           : ungraded + " question" + (ungraded === 1 ? " needs" : "s need") + " manual review.";
         this.result.append(make("span", "", message));
+      }
+    }
+
+    async downloadSubmittedExam() {
+      if (!this.submitted || this.exportButton.disabled) return;
+      this.exportButton.disabled = true;
+      this.exportButton.textContent = "Exporting…";
+      this.exportStatus.textContent = "";
+      const results = this.exam.questions.filter(q => !q.openResponse).map(({ n }) => ({
+        number: n,
+        answer: this.progressFor(n).answer,
+        correct: [this.answerKey[n]].flat().filter(Boolean).join(" / "),
+        grade: this.grade(n)
+      }));
+      const drawings = this.mode === "pdf" ? { ...this.drawings } : read(this.drawingsKey, {});
+      try {
+        const { exportExamPdf } = await import(exportModule.href);
+        const bytes = await exportExamPdf({
+          source: this.exam.pdf,
+          signal: this.life.signal,
+          title: this.exam.label,
+          drawings,
+          scrapPages: this.scrapPages,
+          scrapSize: this.exam.pages.at(-1) ?? [612, 792],
+          results,
+          keyKind: this.exam.answerKeyProvenance?.kind,
+          loadPage: number => this.page(number)
+        });
+        if (this.life.signal.aborted || !this.submitted) return;
+        const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+        const download = link("", url);
+        download.download = this.exam.id + "-submitted.pdf";
+        download.hidden = true;
+        root.append(download);
+        download.click();
+        download.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      } catch (error) {
+        if (this.life.signal.aborted) return;
+        console.error(error);
+        this.exportStatus.textContent = "Could not export the PDF. Try again.";
+      } finally {
+        this.exportButton.disabled = false;
+        this.exportButton.textContent = "Export PDF";
       }
     }
 
@@ -745,6 +904,13 @@
     }
 
     refresh() {
+      this.content.dataset.tool = this.tool;
+      this.content.toggleAttribute("data-pen-only", this.penOnly);
+      if (this.drawButton) {
+        pressed(this.drawButton, this.tool === "draw" || (this.penOnly && this.tool === "answer"));
+        pressed(this.eraseButton, this.tool === "erase");
+      }
+      if (!this.question) return;
       const record = this.record();
       if (this.mobilePosition) this.mobilePosition.textContent = this.question.n + " / " + this.exam.questions.length;
       if (this.activeNumber) this.activeNumber.textContent = "Question " + this.question.n;
@@ -774,15 +940,9 @@
         pressed(this.strikeButton, this.tool === "strike");
       }
       if (this.clearInkButton) this.clearInkButton.hidden = !record.ink?.length;
-      if (this.drawButton) {
-        pressed(this.drawButton, this.tool === "draw" || (this.penOnly && this.tool === "answer"));
-        pressed(this.eraseButton, this.tool === "erase");
-      }
       this.renderHints();
       this.renderDifficulty();
       this.renderExplanation();
-      this.content.dataset.tool = this.tool;
-      this.content.toggleAttribute("data-pen-only", this.penOnly);
       for (const el of this.previousButtons) el.disabled = this.index === 0;
       for (const el of this.nextButtons) el.disabled = this.index === this.exam.questions.length - 1;
       if (this.mode === "question") {
@@ -1072,10 +1232,6 @@
         this.toggleTool(this.tool);
         return;
       }
-      if (key === "Escape" && expandedExamId === this.exam.id && !nativeExamFullscreen) {
-        leaveExamFullscreen();
-        return;
-      }
       if (!event.shiftKey && (key === "ArrowLeft" || key === "ArrowRight") && target.matches(".exam-answer, .exam-choice")) {
         const wide = [...target.querySelectorAll(".exam-typeset, .exam-pdf-excerpt")].filter(el => el.scrollWidth > el.clientWidth);
         if (wide.length) {
@@ -1193,53 +1349,40 @@
       if (this.live) this.live.textContent = "PDF zoom " + next + "%";
     }
 
-    makeFullscreenButton() {
-      this.fullscreenButton = button("Full screen", async () => {
-        if (expandedExamId === this.exam.id) {
-          leaveExamFullscreen();
-          return;
-        }
-        setExpandedExam(this.exam.id);
-        const page = document.documentElement;
-        if (!document.fullscreenEnabled || !page.requestFullscreen) return;
-        try {
-          await page.requestFullscreen();
-          if (expandedExamId !== this.exam.id && document.fullscreenElement === page) {
-            await document.exitFullscreen();
-          }
-        } catch {
-          // Keep the expanded layout when the browser declines fullscreen.
-        }
-      }, "exam-button exam-fullscreen");
-      this.updateFullscreenButton();
-      return this.fullscreenButton;
-    }
-
-    updateFullscreenButton() {
-      if (!this.fullscreenButton) return;
-      const expanded = expandedExamId === this.exam.id;
-      this.fullscreenButton.textContent = expanded ? "Exit full screen" : "Full screen";
-      pressed(this.fullscreenButton, expanded);
-    }
-
     makeTimer() {
       this.timerPanel = make("div", "exam-timer");
-      const duration = (this.exam.type === "Final" ? 2 : 1) * 60 * 60 * 1000;
+      const duration = this.formatTime(examTimeLimit(this.exam));
       this.timerKey = this.exam.id + ".timer";
       this.timer = read(this.timerKey, null);
       this.timerDisplay = make("span", "exam-timer-display");
       this.timerDisplay.setAttribute("role", "timer");
       this.timerDisplay.tabIndex = -1;
-      this.startTimer = button("Start · " + this.formatTime(duration), () => {
-        this.timer = { deadline: Date.now() + duration };
-        save(this.timerKey, this.timer);
+      this.startTimer = button("Start · " + duration, () => {
+        this.timer = beginExamTimer(this.exam);
         this.updateTimer();
         this.timerDisplay.focus({ preventScroll: true });
       }, "exam-button");
-      this.startTimer.setAttribute("aria-label", "Start exam timer (" + this.formatTime(duration) + ")");
-      this.timerPanel.append(this.startTimer, this.timerDisplay);
+      this.startTimer.setAttribute("aria-label", "Start exam timer (" + duration + ")");
+      this.pauseTimer = button("", () => this.toggleTimerPause(), "exam-button exam-timer-toggle");
+      this.timerPanel.append(this.startTimer, this.timerDisplay, this.pauseTimer);
       this.updateTimer();
       return this.timerPanel;
+    }
+
+    toggleTimerPause() {
+      const timer = this.timer;
+      if (!timer || this.submitted || timer.stoppedAt != null) return;
+      const now = Date.now();
+      if (timer.pausedAt != null) {
+        timer.deadline += now - timer.pausedAt;
+        delete timer.pausedAt;
+        this.live.textContent = "Timer resumed.";
+      } else if (timer.deadline > now) {
+        timer.pausedAt = now;
+        this.live.textContent = "Timer paused.";
+      }
+      save(this.timerKey, timer);
+      this.updateTimer();
     }
 
     formatTime(milliseconds) {
@@ -1253,19 +1396,27 @@
     updateTimer() {
       if (!this.timerDisplay) return;
       const timer = this.timer;
-      this.startTimer.hidden = this.submitted || !this.exam.questions.length || Boolean(timer);
+      this.startTimer.hidden = this.submitted || Boolean(timer);
       this.timerDisplay.hidden = !timer;
       this.timerPanel.hidden = this.startTimer.hidden && this.timerDisplay.hidden;
-      const stopped = this.submitted || Boolean(timer?.stoppedAt);
-      const remaining = timer ? timer.deadline - (timer.stoppedAt ?? Date.now()) : 0;
-      const status = remaining <= 0 ? "Time’s up" : stopped ? "Left at submission" : "Time left";
+      const stopped = this.submitted || timer?.stoppedAt != null;
+      const paused = timer?.pausedAt != null;
+      const remaining = timer ? timer.deadline - (timer.stoppedAt ?? timer.pausedAt ?? Date.now()) : 0;
+      this.pauseTimer.hidden = stopped || remaining <= 0;
+      const action = paused ? "Resume" : "Pause";
+      if (this.pauseTimer.title !== action) {
+        this.pauseTimer.title = action;
+        this.pauseTimer.setAttribute("aria-label", action);
+        this.pauseTimer.classList.toggle("is-paused", paused);
+      }
+      const status = remaining <= 0 ? "Time’s up" : stopped ? "Left at submission" : paused ? "Paused" : "Time left";
       const display = remaining <= 0 ? status : this.formatTime(remaining);
       if (this.timerDisplay.textContent !== display || this.timerDisplay.getAttribute("aria-label") !== status) {
         this.timerDisplay.textContent = display;
         this.timerDisplay.setAttribute("aria-label", status);
         this.timerDisplay.title = status;
       }
-      const running = Boolean(timer) && !stopped && remaining > 0;
+      const running = !stopped && !paused && remaining > 0;
       if (running && !this.timerInterval) {
         this.timerInterval = setInterval(() => this.updateTimer(), 250);
       } else if (!running && this.timerInterval) {
@@ -1313,7 +1464,6 @@
           toolbar.append(this.makeDrawingTools());
         }
         toolbar.append(this.makeTimer());
-        toolbar.append(this.makeFullscreenButton());
         toolbar.append(this.settings);
       }
       const layout = make("div", this.mode === "question" ? "exam-layout exam-layout-question" : "exam-layout");
@@ -1322,7 +1472,8 @@
         layout.classList.add("exam-layout-pdf-only");
         this.buildPages();
         layout.append(this.content);
-        root.replaceChildren(header, ...controls, layout);
+        root.replaceChildren(header, ...controls, layout, this.live);
+        this.refresh();
         this.measureControls(layout);
         return;
       }
@@ -1378,7 +1529,17 @@
       this.reviewTools = make("div", "exam-review-tools");
       submissionActions.append(this.submitButton, resetButton);
       submission.append(submissionActions);
-      sidebar.append(mobileBar, this.result, this.tools);
+      sidebar.append(mobileBar, this.result);
+      if (!this.isStudy) {
+        this.exportActions = make("div", "exam-export-actions");
+        this.exportActions.hidden = true;
+        this.exportButton = button("Export PDF", () => this.downloadSubmittedExam(), "exam-button");
+        this.exportStatus = make("span", "exam-export-status");
+        this.exportStatus.setAttribute("role", "status");
+        this.exportActions.append(this.exportButton, this.exportStatus);
+        sidebar.append(this.exportActions);
+      }
+      sidebar.append(this.tools);
       this.tools.append(this.reviewTools);
       if (this.answerSheet) this.tools.append(make("h2", "", "Answer sheet"));
       if (subject.referenceSheet) this.tools.append(referenceSheet(subject.referenceSheet));
@@ -1866,10 +2027,41 @@
         this.content.append(wrapper);
         this.observer.observe(wrapper);
       });
+      this.scrapActions = make("div", "exam-scrap-actions");
+      this.scrapActions.append(button("Add scrap page", () => {
+        this.scrapPages++;
+        const wrapper = this.appendScrapPage(this.scrapPages);
+        save(this.scrapPagesKey, this.scrapPages);
+        this.tool = "draw";
+        this.refresh();
+        wrapper.focus({ preventScroll: true });
+        wrapper.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
+      }, "exam-button"));
+      this.content.append(this.scrapActions);
+      for (let i = 1; i <= this.scrapPages; i++) this.appendScrapPage(i);
       if (this.openResponses.size) this.watchWideBlocks();
       this.bindDrawing();
       // The paper changes width on zoom even when the reading column stays fixed.
       if (this.content.firstElementChild) this.pdfResizeObserver.observe(this.content.firstElementChild);
+    }
+
+    appendScrapPage(index) {
+      const number = this.exam.pages.length + index;
+      const [width, height] = this.exam.pages.at(-1) ?? [612, 792];
+      const wrapper = make("div", "exam-pdf-page exam-scrap-page");
+      wrapper.dataset.page = number;
+      wrapper.tabIndex = -1;
+      wrapper.setAttribute("role", "group");
+      const label = "Scrap page " + index;
+      wrapper.setAttribute("aria-label", label);
+      wrapper.style.aspectRatio = width + " / " + height;
+      wrapper.append(make("div", "exam-scrap-label", label));
+      const page = { anchors: new Map(), hotspots: [], wrapper, bands: [], width, height, questions: [], scrap: true };
+      page.drawingSurfaces = this.makeDrawingSurfaces(page);
+      this.pages.set(number, page);
+      this.paintDrawing(page, this.drawings[number] ?? []);
+      this.scrapActions.before(wrapper);
+      return wrapper;
     }
 
     placePdfCanvas(page, canvas) {
@@ -1954,8 +2146,20 @@
         toggle.addEventListener("touchcancel", () => { tap = null; });
         return toggle;
       };
-      this.drawButton = control("Draw", () => this.toggleTool("draw"), "Draw on the exam PDF");
+      this.drawButton = control("Draw", () => this.toggleTool("draw"), "Draw on the exam PDF. Hold the end of a line to straighten it.");
       this.eraseButton = control("Erase", () => this.toggleTool("erase"), "Erase a drawn stroke");
+      const historyButton = (symbol, label, redo) => {
+        const historyControl = control("", () => this.stepDrawingHistory(redo), label + " drawing change");
+        historyControl.classList.add("exam-drawing-history-button");
+        historyControl.setAttribute("aria-label", label);
+        const icon = make("span", "", symbol);
+        icon.setAttribute("aria-hidden", "true");
+        historyControl.append(icon);
+        return historyControl;
+      };
+      this.undoDrawingButton = historyButton("↶", "Undo", false);
+      this.redoDrawingButton = historyButton("↷", "Redo", true);
+      this.updateDrawingHistoryControls();
       const palmRejection = control("Pen only", () => {
         this.penOnly = !this.penOnly;
         save("penOnly", this.penOnly);
@@ -1974,28 +2178,50 @@
         settings.hidden = !open;
         sizeButton.setAttribute("aria-expanded", String(open));
       };
-      const sizeButton = control("", () => showSettings(settings.hidden), "Pen thickness and scribble erasing");
+      const sizeButton = control("", () => showSettings(settings.hidden), "Pen settings");
       sizeButton.setAttribute("aria-controls", settings.id);
       sizeButton.setAttribute("aria-expanded", "false");
       const dot = make("span", "exam-pen-dot");
       dot.setAttribute("aria-hidden", "true");
       sizeButton.append(dot);
-      const updateSize = () => {
-        sizeButton.setAttribute("aria-label", "Pen thickness: " + this.penSize);
-        dot.style.setProperty("--pen-dot", (4 + (penSizes[this.penSize] ?? penSizes.Medium)) + "px");
+      const updateDot = () => {
+        const colorName = this.penColor === "graphite" ? "Graphite" : penColors[this.penColor] ?? this.penColor;
+        sizeButton.setAttribute("aria-label", "Pen settings, " + this.penSize + ", " + colorName);
+        dot.style.setProperty("--pen-dot", (4 + penSizes[this.penSize]) + "px");
+        paintPenColor(dot, this.penColor);
       };
-      updateSize();
-      const sizeLabel = make("label", "", "Pen thickness");
-      const sizes = make("select");
-      sizes.setAttribute("aria-label", "Pen thickness");
-      for (const name of Object.keys(penSizes)) sizes.add(new Option(name, name));
-      sizes.value = Object.hasOwn(penSizes, this.penSize) ? this.penSize : "Medium";
-      sizes.addEventListener("change", () => {
-        this.penSize = sizes.value;
-        save("penSize", this.penSize);
-        updateSize();
+      updateDot();
+      const penOptions = (label, key, names, decorate) => {
+        const field = make("div");
+        const choices = make("div", "exam-pen-options");
+        choices.setAttribute("role", "group");
+        choices.setAttribute("aria-label", label);
+        for (const [value, name] of names) {
+          const choice = control("", () => {
+            this[key] = value;
+            save(key, value);
+            for (const item of choices.children) pressed(item, item === choice);
+            updateDot();
+          }, name);
+          choice.setAttribute("aria-label", name);
+          pressed(choice, this[key] === value);
+          const preview = make("span", "exam-pen-dot");
+          preview.setAttribute("aria-hidden", "true");
+          decorate(preview, value);
+          choice.append(preview);
+          choices.append(choice);
+        }
+        field.append(make("div", "", label), choices);
+        return field;
+      };
+      const sizes = penOptions("Pen thickness", "penSize", Object.keys(penSizes).map(name => [name, name]), (preview, name) => {
+        preview.style.setProperty("--pen-dot", (2 + penSizes[name] * 3) + "px");
+        preview.style.setProperty("--exam-pen-color", "var(--text)");
       });
-      sizeLabel.append(sizes);
+      const colors = penOptions("Pen color", "penColor", Object.entries(penColors), (preview, color) => {
+        preview.className = "exam-pen-swatch";
+        paintPenColor(preview, color);
+      });
       const scribble = make("label", "exam-scribble-toggle", "Scribble to erase");
       scribble.title = "Scribble over a stroke, then hold the pen still for 0.3 seconds.";
       const check = make("input");
@@ -2006,7 +2232,7 @@
         save("scribbleErase", check.checked);
       });
       scribble.prepend(check);
-      settings.append(sizeLabel, scribble);
+      settings.append(sizes, colors, scribble);
       drawControls.append(this.drawButton, sizeButton, settings);
       document.addEventListener("pointerdown", event => {
         if (!settings.hidden && !settings.contains(event.target) && !sizeButton.contains(event.target)) showSettings(false);
@@ -2017,7 +2243,7 @@
         showSettings(false);
         sizeButton.focus();
       }, { signal: this.life.signal });
-      group.append(drawControls, this.eraseButton, palmRejection);
+      group.append(drawControls, this.eraseButton, this.undoDrawingButton, this.redoDrawingButton, palmRejection);
       return group;
     }
 
@@ -2044,42 +2270,92 @@
       const points = stroke.points ?? stroke;
       const path = this.path(points.length === 1 ? [points[0], points[0]] : points);
       path.setAttribute("stroke-width", stroke.width ?? legacyPenWidth);
+      paintPenColor(path, stroke.color ?? "default");
       return path;
+    }
+
+    savePageDrawing(number, strokes) {
+      if (strokes.length) this.drawings[number] = strokes;
+      else delete this.drawings[number];
+      save(this.drawingsKey, this.drawings);
+    }
+
+    commitDrawing(number, strokes, added = false) {
+      const previous = this.drawings[number] ?? [];
+      if (previous === strokes || (!previous.length && !strokes.length)) return;
+      // Keep just the new stroke for additions. Erases need both versions of the page.
+      this.drawingHistory.push(added ? { number, stroke: strokes.at(-1) } : { number, previous, next: strokes });
+      this.drawingRedo.length = 0;
+      this.savePageDrawing(number, strokes);
+    }
+
+    updateDrawingHistoryControls(busy = false) {
+      if (!this.undoDrawingButton) return;
+      this.undoDrawingButton.disabled = busy || !this.drawingHistory.length;
+      this.redoDrawingButton.disabled = busy || !this.drawingRedo.length;
+    }
+
+    stepDrawingHistory(redo) {
+      const from = redo ? this.drawingRedo : this.drawingHistory;
+      const to = redo ? this.drawingHistory : this.drawingRedo;
+      const edit = from.pop();
+      if (!edit) return;
+      const { number, stroke, previous, next } = edit;
+      const current = this.drawings[number] ?? [];
+      let strokes = redo ? next : previous;
+      if (stroke) strokes = redo ? [...current, stroke] : current.slice(0, -1);
+      this.savePageDrawing(number, strokes);
+      this.paintDrawing(this.pages.get(number), strokes);
+      to.push(edit);
+      this.updateDrawingHistoryControls();
+      this.live.textContent = redo ? "Drawing change redone." : "Drawing change undone.";
     }
 
     bindDrawing() {
       let gesture;
       let holdTimer;
-      const savePageDrawing = (number, strokes) => {
-        if (strokes.length) this.drawings[number] = strokes;
-        else delete this.drawings[number];
-        save(this.drawingsKey, this.drawings);
-      };
-      const scheduleScribble = () => {
+      const scheduleDrawingHold = () => {
         const current = gesture;
-        if (!this.scribbleErase || current.tool !== "draw" || !current.strokes.length) return;
+        if (current.tool !== "draw" || current.straightened) return;
         const point = current.points.at(-1);
         const previous = current.holdPoint;
         if (previous && Math.hypot(point[0] - previous[0], point[1] - previous[1]) * current.pixelsPerPoint < 2) return;
         current.holdPoint = point;
         clearTimeout(holdTimer);
-        if (current.points.length < 4) return;
+        if (current.points.length < 3) return;
         holdTimer = setTimeout(() => {
           const drawing = current.autoPen ? this.penOnly && this.tool !== "erase" : this.tool === "draw";
-          if (gesture !== current || !this.scribbleErase || !drawing) return;
+          if (gesture !== current || !drawing) return;
           const { number, page, points, pixelsPerPoint, strokes } = current;
+          if (isRoughlyStraight(points, pixelsPerPoint)) {
+            current.points = [points[0], snapLineEndpoint(points[0], points.at(-1))];
+            current.straightened = true;
+            updatePreview();
+            return;
+          }
+          if (!this.scribbleErase || !strokes.length) return;
           if (this.drawings[number] !== strokes) return;
           if (!this.submitted && circledChoice(page, points, pixelsPerPoint)) return;
           const sweeps = scribbleSweeps(points, pixelsPerPoint);
           if (!sweeps.length) return;
-          const kept = strokes.filter(stroke => !scribbleHits(stroke, sweeps, pixelsPerPoint));
+          // Wide passes erase the ink between their paths as well as ink they touch.
+          const wide = sweeps.some(sweep => {
+            const [startX, startY] = sweep[0];
+            const [endX, endY] = sweep.at(-1);
+            return Math.hypot(endX - startX, endY - startY) * pixelsPerPoint >= 120;
+          });
+          const regions = wide ? scribbleFillRegions(sweeps) : [];
+          const requiredHits = wide ? 1 : 2;
+          const kept = strokes.filter(stroke =>
+            (!regions.length || !strokeInsideScribble(stroke, regions)) &&
+            !scribbleHits(stroke, sweeps, pixelsPerPoint, requiredHits));
           const erased = strokes.length - kept.length;
           if (!erased) return;
           current.scribbleErased = true;
-          savePageDrawing(number, kept);
+          this.commitDrawing(number, kept);
           this.paintDrawing(page, kept);
           this.live.textContent = "Scribble erased " + erased + (erased === 1 ? " stroke." : " strokes.");
-        }, scribbleHoldMs);
+        }, drawingHoldMs);
       };
       this.life.signal.addEventListener("abort", () => clearTimeout(holdTimer), { once: true });
       const pointOnPage = (event, page) => {
@@ -2102,7 +2378,9 @@
       const apply = event => {
         const { page, tool, strokes, points } = gesture;
         const { point, radius } = pointOnPage(event, page);
-        if (tool === "draw") {
+        if (gesture.straightened) {
+          points[1] = snapLineEndpoint(points[0], point);
+        } else if (tool === "draw") {
           const previous = points.at(-1);
           if (previous && Math.hypot(previous[0] - point[0], previous[1] - point[1]) < .7) return;
           points.push(point);
@@ -2129,15 +2407,18 @@
         const number = Number(surface.closest(".exam-pdf-page").dataset.page);
         const page = this.pages.get(number);
         surface.setPointerCapture(event.pointerId);
-        gesture = { id: event.pointerId, number, page, tool: this.tool === "erase" ? "erase" : "draw", autoPen,
+        this.updateDrawingHistoryControls(true);
+        const tool = this.tool === "erase" ? "erase" : "draw";
+        gesture = { id: event.pointerId, number, page, tool, autoPen,
           strokes: this.drawings[number] ?? [], points: [], paths: [],
           width: penSizes[this.penSize] ?? penSizes.Medium,
+          color: this.penColor,
           pixelsPerPoint: surface.getBoundingClientRect().width / page.width };
         apply(event);
-        if (gesture.tool === "draw") {
+        if (tool !== "erase") {
           const point = gesture.points[0];
           gesture.paths = page.drawingSurfaces.map(({ svg }) =>
-            svg.appendChild(this.drawingPath({ points: [point], width: gesture.width })));
+            svg.appendChild(this.drawingPath({ points: [point], width: gesture.width, color: gesture.color })));
         }
       });
       // Keep ordinary finger gestures native. Cancel scrolling from touches
@@ -2161,21 +2442,23 @@
         const samples = event.getCoalescedEvents?.();
         for (const sample of samples?.length ? samples : [event]) apply(sample);
         updatePreview();
-        scheduleScribble();
+        scheduleDrawingHold();
       });
       const finish = event => {
         if (gesture?.id !== event.pointerId) return;
         clearTimeout(holdTimer);
         if (gesture.scribbleErased) {
           gesture = null;
+          this.updateDrawingHistoryControls();
           return;
         }
         if (event.type === "pointerup") {
           apply(event);
           updatePreview();
         }
-        const { number, page, tool, points, strokes, width, pixelsPerPoint } = gesture;
+        const { number, page, tool, points, strokes, width, color, pixelsPerPoint } = gesture;
         gesture = null;
+        this.updateDrawingHistoryControls();
         if (event.type !== "pointerup") {
           this.paintDrawing(page, this.drawings[number] ?? []);
           return;
@@ -2188,7 +2471,9 @@
           this.live.textContent = "Question " + choice.question.n + ", " + choice.label + " selected.";
           return;
         }
-        savePageDrawing(number, tool === "draw" ? [...strokes, { points, width }] : strokes);
+        if (tool === "erase") this.commitDrawing(number, strokes);
+        else this.commitDrawing(number, [...strokes, { points, width, color }], true);
+        this.updateDrawingHistoryControls();
       };
       for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
         this.content.addEventListener(type, finish);
@@ -2219,8 +2504,7 @@
 
   }
 
-  function close(keepExpanded = false) {
-    if (!keepExpanded) leaveExamFullscreen();
+  function close() {
     routeVersion++;
     active?.close();
     active = undefined;
@@ -2229,7 +2513,7 @@
   }
 
   async function open(path) {
-    close(Boolean(expandedExamId && path?.split("/").slice(0, 2).includes(expandedExamId)));
+    close();
     const version = routeVersion;
     document.documentElement.dataset.examTheme = visibleTheme();
     if (location.protocol === "file:") {
@@ -2284,13 +2568,13 @@
       }
       const exam = exams.find(item => item.id === id);
       if (!exam) catalog(subject, exams);
+      else if (mode === "start" && !hasExamAttempt(exam)) showExamStart(subject, exam);
       else {
         active = new ExamSession(subject, exam, mode === "question" && exam.questions.length ? "question" : "pdf");
         active.mount();
       }
     } catch (error) {
       if (version !== routeVersion) return;
-      leaveExamFullscreen();
       console.error(error);
       const message = error instanceof TypeError ? "Could not connect to the exam archive." : error.message;
       root.replaceChildren(make("p", "", message),
