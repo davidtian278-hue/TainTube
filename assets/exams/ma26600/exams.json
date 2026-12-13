@@ -11,7 +11,28 @@
     "problemCount": 17,
     "examPdf": "assets/exams/ma26600/raw/26600fe-f2008.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "C",
+      "5": "C",
+      "6": "C",
+      "7": "D",
+      "8": "A",
+      "9": "D",
+      "10": [
+        "A",
+        "E"
+      ],
+      "11": "D",
+      "12": "C",
+      "13": "C",
+      "14": "A",
+      "15": "D",
+      "16": "B",
+      "17": "D"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600fe-f2008.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -270,7 +291,10 @@
         "primaryConceptId": "ode-phase-portraits",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600fe-f2008-p17.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-f2009",
@@ -284,7 +308,31 @@
     "problemCount": 23,
     "examPdf": "assets/exams/ma26600/raw/26600fe-f2009.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "A",
+      "2": "C",
+      "3": "B",
+      "4": "D",
+      "5": "B",
+      "6": "D",
+      "7": "C",
+      "8": "E",
+      "9": "D",
+      "10": "C",
+      "11": "D",
+      "12": "C",
+      "13": "E",
+      "14": "A",
+      "15": "D",
+      "16": "D",
+      "17": "D",
+      "18": "D",
+      "19": "B",
+      "20": "E",
+      "21": "A",
+      "22": "B",
+      "23": "C"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600fe-f2009.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -633,7 +681,10 @@
         "primaryConceptId": "ode-eigenvalues",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600fe-f2009-p23.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-f2010",
@@ -647,7 +698,28 @@
     "problemCount": 20,
     "examPdf": "assets/exams/ma26600/raw/26600fe-f2010.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "A",
+      "2": "E",
+      "3": "D",
+      "4": "B",
+      "5": "A",
+      "6": "B",
+      "7": "A",
+      "8": "B",
+      "9": "D",
+      "10": "C",
+      "11": "C",
+      "12": "A",
+      "13": "D",
+      "14": "E",
+      "15": "B",
+      "16": "C",
+      "17": "D",
+      "18": "D",
+      "19": "C",
+      "20": "E"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600fe-f2010.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -951,7 +1023,10 @@
         "primaryConceptId": "ode-forced-systems",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600fe-f2010-p20.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-f2015",
@@ -1982,7 +2057,28 @@
     "problemCount": 20,
     "examPdf": "assets/exams/ma26600/raw/26600fe-f2019.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "C",
+      "2": "B",
+      "3": "B",
+      "4": "E",
+      "5": "D",
+      "6": "D",
+      "7": "E",
+      "8": "A",
+      "9": "B",
+      "10": "A",
+      "11": "C",
+      "12": "D",
+      "13": "C",
+      "14": "A",
+      "15": "E",
+      "16": "B",
+      "17": "E",
+      "18": "C",
+      "19": "A",
+      "20": "D"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600fe-f2019.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -2286,7 +2382,10 @@
         "primaryConceptId": "ode-impulses",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600fe-f2019-p20.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600e1-f2022",
@@ -2479,7 +2578,15 @@
     "problemCount": 10,
     "examPdf": "assets/exams/ma26600/raw/26600e2-f2022.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "D",
+      "2": "E",
+      "3": "C",
+      "4": "D",
+      "5": "C",
+      "6": "A",
+      "7": "B"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600e2-f2022.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -2633,7 +2740,10 @@
         "primaryConceptId": "ode-matrix-exponential",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600e2-f2022-p10.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-f2022",
@@ -2986,7 +3096,15 @@
     "problemCount": 10,
     "examPdf": "assets/exams/ma26600/raw/26600e1-f2023.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "C",
+      "2": "D",
+      "3": "A",
+      "4": "B",
+      "5": "A",
+      "6": "E",
+      "7": "D"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600e1-f2023.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -3140,7 +3258,10 @@
         "primaryConceptId": "ode-vibrations",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600e1-f2023-p10.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600e2-f2023",
@@ -3154,7 +3275,15 @@
     "problemCount": 10,
     "examPdf": "assets/exams/ma26600/raw/26600e2-f2023.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "B",
+      "2": "C",
+      "3": "D",
+      "4": "A",
+      "5": "C",
+      "6": "B",
+      "7": "E"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600e2-f2023.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -3308,7 +3437,10 @@
         "primaryConceptId": "ode-characteristic-roots",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600e2-f2023-p10.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-f2023",
@@ -3661,7 +3793,15 @@
     "problemCount": 10,
     "examPdf": "assets/exams/ma26600/raw/26600e1-f2024.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "D",
+      "2": "B",
+      "3": "E",
+      "4": "A",
+      "5": "B",
+      "6": "E",
+      "7": "C"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600e1-f2024.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -3815,7 +3955,10 @@
         "primaryConceptId": "ode-vibrations",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600e1-f2024-p10.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600e2-f2024",
@@ -3829,7 +3972,15 @@
     "problemCount": 10,
     "examPdf": "assets/exams/ma26600/raw/26600e2-f2024.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "E",
+      "2": "C",
+      "3": "B",
+      "4": "D",
+      "5": "C",
+      "6": "A",
+      "7": "B"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600e2-f2024.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -3983,7 +4134,10 @@
         "primaryConceptId": "ode-forced-systems",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600e2-f2024-p10.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-f2024",
@@ -4336,7 +4490,31 @@
     "problemCount": 23,
     "examPdf": "assets/exams/ma26600/raw/26600fe-s2009.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "D",
+      "2": "B",
+      "3": "C",
+      "4": "E",
+      "5": "B",
+      "6": "B",
+      "7": "D",
+      "8": "E",
+      "9": "A",
+      "10": "C",
+      "11": "B",
+      "12": "B",
+      "13": "D",
+      "14": "B",
+      "15": "E",
+      "16": "B",
+      "17": "C",
+      "18": "D",
+      "19": "C",
+      "20": "A",
+      "21": "B",
+      "22": "D",
+      "23": "B"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600fe-s2009.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -4685,7 +4863,10 @@
         "primaryConceptId": "ode-first-order-systems",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600fe-s2009-p23.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-s2010",
@@ -4699,7 +4880,27 @@
     "problemCount": 20,
     "examPdf": "assets/exams/ma26600/raw/26600fe-s2010.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "B",
+      "2": "C",
+      "3": "E",
+      "5": "B",
+      "6": "C",
+      "7": "B",
+      "8": "C",
+      "9": "E",
+      "10": "C",
+      "11": "D",
+      "12": "A",
+      "13": "A",
+      "14": "C",
+      "15": "E",
+      "16": "D",
+      "17": "B",
+      "18": "C",
+      "19": "D",
+      "20": "A"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600fe-s2010.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -5003,7 +5204,10 @@
         "primaryConceptId": "ode-eigenvalues",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600fe-s2010-p20.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-s2015",
@@ -6308,7 +6512,15 @@
     "problemCount": 10,
     "examPdf": "assets/exams/ma26600/raw/26600e2-s2023.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "B",
+      "2": "C",
+      "3": "E",
+      "4": "A",
+      "5": "C",
+      "6": "D",
+      "7": "B"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600e2-s2023.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -6462,7 +6674,10 @@
         "primaryConceptId": "ode-nonhomogeneous",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600e2-s2023-p10.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-s2023",
@@ -6815,7 +7030,15 @@
     "problemCount": 10,
     "examPdf": "assets/exams/ma26600/raw/26600e1-s2024.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "D",
+      "2": "B",
+      "3": "E",
+      "4": "B",
+      "5": "C",
+      "6": "A",
+      "7": "C"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600e1-s2024.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -6969,7 +7192,10 @@
         "primaryConceptId": "ode-stability",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600e1-s2024-p10.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600e2-s2024",
@@ -6983,7 +7209,15 @@
     "problemCount": 10,
     "examPdf": "assets/exams/ma26600/raw/26600e2-s2024.pdf",
     "answersPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "D",
+      "2": "E",
+      "3": "C",
+      "4": "B",
+      "5": "A",
+      "6": "B",
+      "7": "E"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26600e2-s2024.pdf",
     "answersSourceUrl": null,
     "problems": [
@@ -7137,7 +7371,10 @@
         "primaryConceptId": "ode-eigenvalues",
         "problemPdf": "assets/exams/ma26600/problems-pdf/26600e2-s2024-p10.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "unofficial"
+    }
   },
   {
     "id": "26600fe-s2024",

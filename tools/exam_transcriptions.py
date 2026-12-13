@@ -336,6 +336,17 @@ SPRING_2015_FINAL = {
 TRANSCRIPTIONS["26600fe-s2015"] = SPRING_2015_FINAL
 
 
+TRANSCRIPTIONS["26600fe-s2024"] = {
+    4: problem(
+        r"A tank of total volume 200 L initially contains 100 L of pure water. A brine solution of concentration 0.2 kg/L is pumped into the tank at a rate of 10 L/s, and the well-mixed solution in the tank is pumped out at a rate of 7 L/s. Write the initial value problem for the amount of salt \(x(t)\) (in kg) at time \(t\) (in s) before the tank overflows.",
+        r"\frac{dx}{dt}=2-\frac{7x}{100};\quad x(0)=0",
+        r"\frac{dx}{dt}=0.2-\frac{x}{100+3t};\quad x(0)=0",
+        r"\frac{dx}{dt}=10-\frac{7x}{100};\quad x(0)=0",
+        r"\frac{dx}{dt}=2-\frac{7x}{100+3t};\quad x(0)=0",
+        r"\frac{dx}{dt}=2-\frac{7x}{200-3t};\quad x(0)=100",
+    ),
+}
+
 TRANSCRIPTIONS["26600e1-f2024"] = {
     5: problem(r"Consider a population of fish that is regularly harvested and has population \(x(t)\) which is modeled by the “Logistic-with-harvest” equation \(x'=x(6-x)-8\). Which of the following is true about the critical points of the system?",
                r"There is a stable point at \(x=0\) and an unstable point at \(x=6\).",
@@ -363,4 +374,87 @@ TRANSCRIPTIONS["26600e1-f2022"] = {
                r"y=e^{-2x}(C_1+C_2x)+e^{2x}(C_3+C_4x)"),
     8: problem(["Solve the initial value problem.",
                 display(r"y''+2y'-15y=0,\qquad y(0)=3,\quad y'(0)=-7.")])
+}
+
+# These two scans had only an answer sheet. Keep questions 1–7 available when
+# switching into individual view to work through the written questions 8–10.
+TRANSCRIPTIONS["26500e1-f2022"] = {
+    1: problem(r"(10 points) Let \(A=\begin{bmatrix}1&2\\3&5\end{bmatrix}\), "
+               r"\(B=\begin{bmatrix}3&1\\4&1\end{bmatrix}\), and "
+               r"\(C=AB^{-1}=\begin{bmatrix}a&b\\c&d\end{bmatrix}\), then \(a+b+c+d=\)",
+               "-7", "8", "7", "-8", "0"),
+    2: problem(r"(10 points) Let \(L\) be a linear transformation from \(\mathbb R^3\) to \(\mathbb R^3\) "
+               r"whose standard matrix is \(\begin{bmatrix}1&2&3\\0&1&1\\2&3&k\end{bmatrix}\) "
+               r"where \(k\) is a real number. Find all values of \(k\) such that \(L\) is one-to-one.",
+               *(rf"k\ne {k}" for k in range(1, 6))),
+    3: problem([
+        "(10 points) Which of the following statements is/are always TRUE?",
+        r"(i) If \(A\) is a singular \(8\times 8\) matrix, then its last column must be a linear combination of the first seven columns.",
+        r"(ii) Let \(A\) be a \(5\times 7\) matrix such that \(A\cdot\mathbf x=\mathbf b\) is consistent for any \(\mathbf b\in\mathbb R^5\), and let \(B\) be a \(7\times 11\) matrix such that \(B\cdot\mathbf x=\mathbf c\) is consistent for any \(\mathbf c\in\mathbb R^7\). Then, the matrix equation \(AB\cdot\mathbf x=\mathbf b\) is consistent for any \(\mathbf b\in\mathbb R^5\).",
+        r"(iii) For any \(m\times n\) matrix \(A\), the dimension of the null space of \(A\) equals the dimension of the null space of its transpose \(A^T\).",
+        r"(iv) If \(A\) is an \(m\times n\) matrix, then the set \(\{A\cdot\mathbf x\mid\mathbf x\in\mathbb R^n\}\) is a subspace of \(\mathbb R^m\).",
+    ], r"\text{(i) only}", r"\text{(i) and (ii) only}", r"\text{(iv) only}",
+       r"\text{(ii) and (iv) only}", r"\text{(iii) and (iv) only}"),
+    4: problem(r"(10 points) Compute the determinant of the given matrix "
+               r"\(\begin{bmatrix}5&-7&2&2\\0&3&0&-4\\-5&-8&0&3\\0&5&0&-6\end{bmatrix}\).",
+               "-20", "20", "18", "2", "0"),
+    5: problem("(10 points) Which of the following statements is always TRUE?",
+               r"If \(A\) is an \(n\times n\) matrix with all entries being positive, then \(\det(A)>0\).",
+               r"If \(A\) and \(B\) are two \(n\times n\) matrices with \(\det(A)>0\) and \(\det(B)>0\), then also \(\det(A+B)>0\).",
+               r"If \(A\) and \(B\) are two \(n\times n\) matrices such that \(AB=0\), then both \(A\) and \(B\) are singular.",
+               r"If rows of an \(n\times n\) matrix \(A\) are linearly independent, then \(\det(A^TA)>0\).",
+               r"If \(A\) is an \(n\times n\) matrix with \(A^2=I_n\), then \(\det(A)=1\)."),
+    6: problem(r"(10 points) Let \(A=\begin{bmatrix}1&2&6\\2&6&3\\3&8&10\end{bmatrix}\) and let its inverse \(A^{-1}=[b_{ij}]\). Find \(b_{12}\).",
+               "14", "-14", "1", "-1", "6"),
+    7: problem(r"(10 points) Let \(\mathbf v_1=\begin{bmatrix}1\\2\\5\end{bmatrix}\), "
+               r"\(\mathbf v_2=\begin{bmatrix}-2\\-3\\1\end{bmatrix}\) and "
+               r"\(\mathbf x=\begin{bmatrix}-4\\-5\\13\end{bmatrix}\), and \(\mathcal B=\{\mathbf v_1,\mathbf v_2\}\). "
+               r"Then \(\mathcal B\) is a basis for \(H=\operatorname{span}\{\mathbf v_1,\mathbf v_2\}\). "
+               r"Determine if \(\mathbf x\) is in \(H\), and if it is, find the coordinate vector of \(\mathbf x\) relative to \(\mathcal B\).",
+               *(rf"[\mathbf x]_{{\mathcal B}}=\begin{{bmatrix}}{x}\\{y}\end{{bmatrix}}"
+                 for x, y in [(1, 2), (2, 1), (2, 2), (3, 2), (2, 3)])),
+}
+
+TRANSCRIPTIONS["26500e2-f2022"] = {
+    1: problem(["(10 points) Let",
+                display(r"A=\begin{bmatrix}1&0&2&0&-1\\1&2&4&-2&-1\\2&3&7&-3&-2\end{bmatrix}"),
+                r"Let \(a\) be the rank of \(A\) and \(b\) be the nullity of \(A\), find \(5b-3a\)."],
+               "25", "17", "9", "1", "0"),
+    2: problem(r"(10 points) Let \(\mathbf u=\begin{bmatrix}2\\0\\1\end{bmatrix}\), "
+               r"\(\mathbf v=\begin{bmatrix}3\\1\\0\end{bmatrix}\), and "
+               r"\(\mathbf w=\begin{bmatrix}1\\-1\\c\end{bmatrix}\) where \(c\) is a real number. "
+               r"The set \(\{\mathbf u,\mathbf v,\mathbf w\}\) is a basis for \(\mathbb R^3\) provided that \(c\) is not equal",
+               "-2", "2", "-3", "3", "-1"),
+    3: problem("(10 points) Which of the following statements is always TRUE?",
+               r"If \(A\mathbf x=\lambda\mathbf x\) for some vector \(\mathbf x\), then \(\lambda\) is an eigenvalue of \(A\).",
+               r"If \(\mathbf v\) is an eigenvector corresponding to eigenvalue \(2\), then \(-\mathbf v\) is an eigenvector corresponding to eigenvalue \(-2\).",
+               r"If \(B\) is invertible, then matrices \(A\) and \(B^{-1}AB\) could have different sets of eigenvalues.",
+               r"If \(\lambda\) is an eigenvalue of matrix \(A\), then \(\lambda^2\) is an eigenvalue of matrix \(A^2\).",
+               r"If \(-5\) is an eigenvalue of matrix \(B\), then matrix \(B-5I\) is not invertible."),
+    4: problem([
+        r"(10 points) Let \(\mathbb P_3\) be the vector space of all polynomials of degree at most 3. Which of the following subsets are subspaces of \(\mathbb P_3\)?",
+        r"(i) A set of polynomials in \(\mathbb P_3\) satisfying \(p(0)=p(1)\).",
+        r"(ii) A set of polynomials in \(\mathbb P_3\) satisfying \(p(0)p(1)=0\).",
+        r"(iii) A set of polynomials in \(\mathbb P_3\) with integer coefficients.",
+    ], r"\text{(i) only}", r"\text{(i) and (ii) only}", r"\text{(i) and (iii) only}",
+       r"\text{(ii) only}", r"\text{(ii) and (iii) only}"),
+    5: problem(["(10 points) Consider the differential equation",
+                display(r"\begin{bmatrix}x'(t)\\y'(t)\end{bmatrix}=\begin{bmatrix}1&3\\-2&2\end{bmatrix}\begin{bmatrix}x(t)\\y(t)\end{bmatrix}."),
+                "Then the origin is"],
+               r"\text{an attractor}", r"\text{a repeller}", r"\text{a saddle point}",
+               r"\text{a spiral point}", r"\text{none of the above}"),
+    6: problem([
+        "Which of the following matrices are diagonalizable over the real numbers?",
+        r"(i) \(\begin{bmatrix}2&-5\\3&-6\end{bmatrix}\)  (ii) \(\begin{bmatrix}4&1\\0&4\end{bmatrix}\)  "
+        r"(iii) \(\begin{bmatrix}1&-1&3\\0&5&-2\\0&0&7\end{bmatrix}\)  (iv) \(\begin{bmatrix}7&1&1\\0&2&2\\0&1&3\end{bmatrix}\)",
+    ], r"\text{(i) and (iii) only}", r"\text{(iii) and (iv) only}", r"\text{(i), (iii) and (iv) only}",
+       r"\text{(i), (ii) and (iii) only}", r"\text{(i), (ii) and (iv) only}"),
+    7: problem(r"(10 points) A real \(2\times 2\) matrix \(A\) has an eigenvalue \(\lambda_1=2+i\) with corresponding eigenvector "
+               r"\(\mathbf v_1=\begin{bmatrix}3-i\\4+i\end{bmatrix}\). Which of the following is the general REAL solution "
+               r"to the system of differential equations \(\mathbf x'(t)=A\mathbf x(t)\)?",
+               r"c_1e^{2t}\begin{bmatrix}3\cos t-\sin t\\4\cos t+\sin t\end{bmatrix}+c_2e^{2t}\begin{bmatrix}3\sin t+\cos t\\4\sin t-\cos t\end{bmatrix}",
+               r"c_1e^{2t}\begin{bmatrix}-3\cos t+\sin t\\4\cos t-\sin t\end{bmatrix}+c_2e^{2t}\begin{bmatrix}3\sin t-\cos t\\4\sin t-\cos t\end{bmatrix}",
+               r"c_1e^{2t}\begin{bmatrix}3\cos t-\sin t\\4\cos t+\sin t\end{bmatrix}+c_2e^{2t}\begin{bmatrix}3\sin t-\cos t\\4\sin t-\cos t\end{bmatrix}",
+               r"c_1e^{2t}\begin{bmatrix}3\cos t+\sin t\\4\cos t-\sin t\end{bmatrix}+c_2e^{2t}\begin{bmatrix}3\sin t+\cos t\\4\sin t-\cos t\end{bmatrix}",
+               r"c_1e^{2t}\begin{bmatrix}3\cos t+\sin t\\4\cos t-\sin t\end{bmatrix}+c_2e^{2t}\begin{bmatrix}3\sin t-\cos t\\4\sin t+\cos t\end{bmatrix}"),
 }

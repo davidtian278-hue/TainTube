@@ -7,11 +7,15 @@ import argparse
 import json
 import re
 import unicodedata
+from itertools import groupby
+from math import ceil
 from pathlib import Path
 
 import pymupdf as pdf
 from PIL import Image
+from exam_graphs import describe_graphs
 from exam_latex import format_inline_row, page_math, typeset
+from exam_responses import OPEN_RESPONSES
 from exam_source_repairs import apply_source_repair
 from exam_transcriptions import TRANSCRIPTIONS, choice_text, display, format_question_math, math
 
@@ -29,13 +33,13 @@ LIGATURES = str.maketrans({"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", 
 SCAN_MARKERS = {
     "26600fe-s2015": {
         1: (421, {"A": 143}), 3: (352, {"A": 118, "E": 197}),
-        5: (280, {"B": 90}), 12: (314, {"D": 567}), 14: (314, {"E": 595}),
+        5: (280, {"B": 90}), 10: (350, {"B": 481}), 12: (314, {"D": 567}), 14: (314, {"E": 595}),
         15: (421, {"B": 139}), 19: (136, {"A": 125, "C": 193, "D": 228, "E": 264}),
         20: (136, {"A": 136, "C": 207, "E": 279}),
     },
     "26600fe-s2019": {
-        2: (109, {"C": 431}), 5: (109, {"C": 144}),
-        12: (110, {"C": 484, "E": 539}), 17: (109, {"E": 243}),
+        2: (110, {"A": 387, "B": 406, "C": 426, "E": 476}), 5: (109, {"C": 144}), 6: (111, {"A": 433}),
+        12: (110, {"A": 428, "B": 456, "C": 484, "D": 512, "E": 540}), 17: (109, {"E": 243}),
         18: (109, {"A": 428, "B": 461, "C": 489, "E": 546}),
     },
 }
@@ -45,6 +49,8 @@ SOURCE_REGIONS = {
     "26500fe-s2019-p03": (3, (0, 55, 595.28, 298)),
 }
 SOURCE_MARKERS = {
+    # The line "A. Then, ..." refers to the matrix in the prompt.
+    "26500fe-s2007-p12": {"A": (101.68, 295.83, 113.69, 307.79)},
     "26500fe-f2012-p19": {"D": (104.7, 282.6, 115.1, 294.6)},
     "26500fe-s2015-p19": {"B": (281.3, 159.9, 292.9, 172.0)},
 }
@@ -459,7 +465,7 @@ def build_question(exam_id, problem, page, lines, figures, scanned, source_math)
                         body = [entry for entry in body if inside(entry[0], area)]
                         break
                 has_figure = any(inside(figure, area) for figure in figures if figure not in shared_figures)
-                label_pattern = re.compile(rf"^{label}\s+") if label in manual_markers else CHOICE
+                label_pattern = re.compile(rf"^{label}[.)]?\s+") if label in manual_markers else CHOICE
                 sentence = label_pattern.sub("", body[0][1], count=1) if len(body) == 1 else ""
                 plain_prose = bool(NUMBER_LIST_PROSE.fullmatch(sentence))
                 latex = typeset(source_math, area, marker) if source_math and not has_figure and not plain_prose else None
@@ -500,6 +506,8 @@ def build_question(exam_id, problem, page, lines, figures, scanned, source_math)
         assert len(crops) == len(output) == 5, key
         for option, crop in zip(output, crops):
             option["blocks"] = [{"crop": crop, "alt": f"Graph for choice {option['label']}"}]
+    if problem.get("id") == "26500fe-s2007-p12":
+        prompt[0] = r"Suppose that a \(4 \times 4\) matrix \(A\) has its reduced row echelon form"
     if problem.get("id") == "26600e2-s2022-p07":
         figure = next(r for r in figures if inside(r, prompt_region))
         prompt = [r"Given the phase portrait of \(\mathbf{x}'=A\mathbf{x}\) below, where \(\mathbf{x}=\begin{bmatrix}x_1\\x_2\end{bmatrix}\), identify what type of eigenvalues the matrix \(A\) has.",
@@ -528,14 +536,250 @@ def build_question(exam_id, problem, page, lines, figures, scanned, source_math)
             **({"source": True} if fallback else {})})
 
 
+def choice_targets(question, ink):
+    """Find a non-overlapping click area for each printed answer, in PDF points."""
+    choices = question["choices"]
+    marks = [pdf.Rect(c["marker"]) for c in choices]
+    figures = [[pdf.Rect(b["crop"]) for b in c["blocks"] if isinstance(b, dict) and b.get("alt")]
+               for c in choices]
+    if all(figures):
+        # Graph labels can be above, beside, or inside the graph. Remove any
+        # overlap caused by the extra white margin on adjacent figure crops.
+        areas = [union([mark, *plots]) for mark, plots in zip(marks, figures)]
+        for i, area in enumerate(areas):
+            for other in areas[i + 1:]:
+                if area.intersects(other):
+                    area.y1 = other.y0 = (area.y1 + other.y0) / 2
+        return areas
+
+    letters = union(marks)
+    left = max(0, int(letters.x0) - 9)
+    right = ink.width - 10
+    # A shared diagram beside the choices belongs to the prompt.
+    for part in question["prompt"]:
+        if isinstance(part, dict) and part.get("alt"):
+            plot = pdf.Rect(part["crop"])
+            if plot.x0 > letters.x1 and plot.y1 > letters.y0 and plot.y0 < letters.y1:
+                right = min(right, int(plot.x0))
+
+    # Use the gaps in the actual print. Halfway between two letters can
+    # land inside a fraction, a matrix, or a second line of text.
+    rows = ink.crop((left, 0, right, ink.height)).getprojection()[1]
+    gaps = [m.span() for m in re.finditer(b"\0+", bytes(rows))]
+    centers = [(m.y0 + m.y1) / 2 for m in marks]
+    top = max((max((a + b) / 2, b - 9) for a, b in gaps if b <= centers[0] and b - a >= 4),
+              default=letters.y0 - 6)
+    bottom = min((min((a + b) / 2, a + 9) for a, b in gaps if a >= centers[-1] and b - a >= 7),
+                 default=letters.y1 + 6)
+    top = max(letters.y0 - 45, top, question["region"][1])
+    bottom = min(letters.y1 + 45, bottom, max(question["region"][3], letters.y1 + 2))
+    content = ink.crop((left, int(top), right, ceil(bottom))).getbbox()
+    if content:
+        right = min(right, left + max(120, content[2] + 12))
+
+    if letters.height < 2 * marks[0].height and len(marks) > 1:
+        # Side-by-side choices, such as a row of column vectors.
+        edges = [m.x0 - 9 for m in marks] + [right]
+        return [pdf.Rect(x, top, end, bottom) for x, end in zip(edges, edges[1:])]
+
+    edges = [top]
+    for i, (start, end) in enumerate(zip(centers, centers[1:])):
+        middle = (start + end) / 2
+        spaces = [(a, b) for a, b in gaps if start <= a and b <= end]
+        a, b = max(spaces, key=lambda g: (g[1] - g[0], -abs(sum(g) / 2 - middle)),
+                   default=(middle, middle))
+        edges.append(min(marks[i + 1].y0, max(marks[i].y1, (a + b) / 2)))
+    edges.append(bottom)
+    return [pdf.Rect(left, y, right, end) for y, end in zip(edges, edges[1:])]
+
+
+def complete_answer_excerpts(page, questions):
+    """Recover print left outside a text excerpt using its ink-based answer area."""
+    excerpts = [
+        (choice, choice["blocks"][0]) for question in questions for choice in question["choices"]
+        if "target" in choice and len(choice["blocks"]) == 1
+        and isinstance(choice["blocks"][0], dict) and not choice["blocks"][0].get("alt")
+    ]
+    if not excerpts:
+        return
+    scale = 2
+    pix = page.get_pixmap(matrix=pdf.Matrix(scale, scale), colorspace=pdf.csGRAY, alpha=False)
+    ink = Image.frombytes("L", (pix.width, pix.height), pix.samples).point(lambda value: 255 if value < 175 else 0)
+
+    def ink_bounds(bounds):
+        left, top = ceil(bounds.x0 * scale), ceil(bounds.y0 * scale)
+        right, bottom = int(bounds.x1 * scale), int(bounds.y1 * scale)
+        if left >= right or top >= bottom:
+            return None
+        enclosed = ink.crop((left, top, right, bottom)).getbbox()
+        if enclosed:
+            x0, y0, x1, y1 = enclosed
+            return pdf.Rect((left + x0) / scale, (top + y0) / scale,
+                            (left + x1) / scale, (top + y1) / scale)
+        return None
+
+    for choice, excerpt in excerpts:
+        crop = pdf.Rect(excerpt["crop"])
+        target = pdf.Rect(choice["target"])
+        mark = pdf.Rect(choice["marker"])
+        # Restrict the vertical sweep to the excerpt's column, outside the
+        # choice letter. The click area's edges already follow gaps in the ink.
+        left = max(crop.x0, mark.x1 + .2, target.x0)
+        right = min(crop.x1, target.x1)
+        content = ink_bounds(pdf.Rect(left, target.y0, right, target.y1))
+        if not content:
+            continue
+
+        # If the click boundary itself touches print, continue through that
+        # connected run, then stop before the next line or choice.
+        start = round(content.y0 * scale)
+        stop = round(content.y1 * scale)
+        if content.y0 - target.y0 < 1 or target.y1 - content.y1 < 1:
+            column = ink.crop((ceil(left * scale), 0, int(right * scale), ink.height))
+            occupied = column.getprojection()[1]
+            lower = max(0, start - 12 * scale)
+            upper = min(ink.height, stop + 12 * scale)
+            while start > lower and occupied[start - 1]:
+                start -= 1
+            while stop < upper and occupied[stop]:
+                stop += 1
+
+        top = min(target.y0, start / scale)
+        bottom = max(target.y1, stop / scale)
+        crop.y0 = max(top, min(crop.y0, start / scale - 1.5))
+        crop.y1 = min(bottom, max(crop.y1, stop / scale + 1.5))
+
+        # Recover a cut-off right edge only when print reaches the old edge.
+        # A wider span can otherwise include a diagram beside the answers.
+        top, bottom = max(crop.y0, target.y0), min(crop.y1, target.y1)
+        edge = ink_bounds(pdf.Rect(max(left, crop.x1 - 1.5), top, crop.x1 + 1, bottom) & target)
+        if edge and edge.x1 > crop.x1:
+            nearby = ink_bounds(pdf.Rect(crop.x1, top, min(target.x1, crop.x1 + 14), bottom))
+            if nearby:
+                crop.x1 = min(target.x1, nearby.x1 + 1.5)
+        excerpt["crop"] = box(crop & page.rect)
+
+    for question in questions:
+        prompt = question["prompt"]
+        if question.get("source") or len(prompt) < 2 or not question["choices"]:
+            continue
+        tail = prompt[-1]
+        first_choice = question["choices"][0]["blocks"]
+        if (not isinstance(tail, dict) or tail.get("alt") or len(first_choice) != 1
+                or not isinstance(first_choice[0], dict) or first_choice[0].get("alt")):
+            continue
+        # A tall first choice sometimes starts in the prompt's old crop.
+        # Drop that trailing excerpt only if all its print is now in choice A.
+        fragment = pdf.Rect(tail["crop"])
+        first = pdf.Rect(first_choice[0]["crop"])
+        if first.intersects(fragment):
+            printed = ink_bounds(fragment)
+            if printed and expand(first, .5, .5).contains(printed):
+                prompt.pop()
+
+
+def add_page_layout(document, questions, *, include_review):
+    """Measure the printed answers and, where available, space for explanations."""
+    for number, items in groupby(questions, key=lambda q: q["page"]):
+        group = list(items)
+        pix = document[number - 1].get_pixmap(colorspace=pdf.csGRAY, alpha=False)
+        image = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+        ink = image.point(lambda v: 255 if v < 175 else 0)
+        targets = []
+        for q in group:
+            choices = q["choices"]
+            if choices and all("marker" in c for c in choices):
+                for choice, target in zip(choices, choice_targets(q, ink), strict=True):
+                    choice["target"] = box(target)
+                    area = pdf.Rect(choice["target"])
+                    if not area.contains(pdf.Rect(choice["marker"])) or any(area.intersects(t) for t in targets):
+                        raise ValueError(f"Check answer targets on page {number}, question {q['n']}")
+                    targets.append(area)
+        complete_answer_excerpts(document[number - 1], group)
+        if not include_review and not any("openResponse" in q for q in group):
+            continue
+        # Ignore the gutter on scans. Diagrams can extend well past the final
+        # answer letter, and a written question may have no letters at all.
+        left = int(pix.width * .04)
+        right = pix.width - left
+        # Split just before the centered page number. Looking only for a blank
+        # row near the bottom can separate an axis label from its graph.
+        footer = pix.height
+        page_box = ink.crop((left, 0, right, pix.height)).getbbox()
+        if page_box and page_box[3] > .86 * pix.height:
+            baseline = page_box[3]
+            x0, y0, x1, _ = ink.crop((left, baseline - 14, right, baseline)).getbbox()
+            if x1 - x0 <= 24 and abs(left + (x0 + x1) / 2 - pix.width / 2) < 28:
+                footer = baseline - 14 + y0 - 5
+        for i, q in enumerate(group):
+            top = int(q["region"][1])
+            last_label = ceil(max((c["marker"][3] for c in q["choices"] if "marker" in c), default=top))
+            stop = int(group[i + 1]["region"][1]) if i + 1 < len(group) else footer
+            content = ink.crop((left, top, right, stop)).getbbox()
+            if not content or stop <= last_label:
+                raise ValueError(f"Check the review area on page {number}, question {q['n']}")
+            prefix = ink.crop((left, top, right, top + 42)).getbbox()
+            x = left + (prefix or content)[0]
+            bottom = max(last_label, top + content[3])
+            q["reviewSpace"] = [x, bottom, stop]
+
+
 def grading_key(exam, questions):
     source = exam.get("answerKey") or {}
     if not questions:
         return {number: answer for number, answer in source.items()
                 if number.isdecimal() and answer in {"A", "B", "C", "D", "E"}}
-    return {str(question["n"]): source[str(question["n"])]
-            for question in questions
-            if any(choice["label"] == source.get(str(question["n"])) for choice in question["choices"])}
+    key = {}
+    for question in questions:
+        number = str(question["n"])
+        answer = source.get(number)
+        labels = {choice["label"] for choice in question["choices"]}
+        accepted = answer if isinstance(answer, list) else [answer]
+        if answer and all(label in labels for label in accepted):
+            key[number] = answer
+    return key
+
+
+def sheet_anchors(exam_id):
+    """Map the two scanned midterms to the same question layout as text PDFs."""
+    starts = {
+        "26500e1-f2022": [(2, 117), (2, 420), (3, 90), (3, 413), (4, 90), (4, 373), (5, 90)],
+        "26500e2-f2022": [(2, 117), (2, 400), (3, 90), (3, 360), (4, 90), (4, 368), (5, 90)],
+    }
+    if exam_id not in starts:
+        return []
+    # These written pages are absent from the concept PDF index for the scans.
+    topics = {
+        "26500e1-f2022": ("transformation-matrix", "row-reduction", "null-column-spaces"),
+        "26500e2-f2022": ("null-column-spaces", "diagonalization", "linear-ode-systems"),
+    }
+    positions = starts[exam_id] + [(6, 90), (7, 90), (8, 90)]
+    questions = []
+    for n, (page, top) in enumerate(positions, 1):
+        bottom = positions[n][1] if n < len(positions) and positions[n][0] == page else 677
+        item = {"n": n, "page": page, "region": [0, top, 612, bottom], "choices": []}
+        if n <= 7:
+            prompt, answers = TRANSCRIPTIONS[exam_id][n]
+            item["prompt"] = prompt
+            item["choices"] = [{"label": label, "blocks": [choice_text(text)]}
+                               for label, text in zip("ABCDE", answers, strict=True)]
+        else:
+            item["studyTopic"] = "linalg-" + topics[exam_id][n - 8]
+        questions.append(item)
+    return questions
+
+
+def add_responses(exam_id, questions):
+    for question in questions:
+        entry = OPEN_RESPONSES.get(f"{exam_id}-{question['n']}")
+        if not entry:
+            continue
+        if question["choices"] or not entry["answer"] or not entry["solution"]:
+            raise ValueError(f"Invalid open response for {exam_id}, question {question['n']}")
+        if "prompt" in entry:
+            question["prompt"] = list(entry["prompt"])
+            question.pop("source", None)
+        question["openResponse"] = {key: entry[key] for key in ("answer", "solution")}
 
 
 def main():
@@ -587,6 +831,12 @@ def main():
             if args.course == "ma26600":
                 for question in questions:
                     format_question_math(question)
+                    describe_graphs(exam["id"], question)
+            use_sheet = not questions
+            if use_sheet:
+                questions = sheet_anchors(exam["id"])
+            add_responses(exam["id"], questions)
+            add_page_layout(document, questions, include_review=args.course == "ma26600")
             record = {
                 "id": exam["id"], "label": f'{exam["term"]} {exam["year"]} · {exam["examType"]}',
                 "type": exam["examType"], "pdf": exam["examPdf"],
@@ -594,7 +844,9 @@ def main():
                 "pages": [[page.rect.width, page.rect.height] for page in document],
                 "questions": questions, "answerKey": grading_key(exam, questions)
             }
-            if not questions and record["answerKey"]:
+            if exam.get("answerKeyProvenance"):
+                record["answerKeyProvenance"] = exam["answerKeyProvenance"]
+            if use_sheet and record["answerKey"]:
                 record["answerSheet"] = sorted(int(number) for number in exam["answerKey"] if number.isdecimal())
             catalog.append(record)
             print(exam["id"], len(questions), sum(bool(q.get("source")) for q in questions))

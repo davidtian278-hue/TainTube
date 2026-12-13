@@ -7349,7 +7349,33 @@
     "examPdf": "assets/exams/ma26500/raw/26500fe-s2023.pdf",
     "answersPdf": "assets/exams/ma26500/answers/ans-26500fe-s2023.pdf",
     "solutionsPdf": null,
-    "answerKey": {},
+    "answerKey": {
+      "1": "B",
+      "2": "A",
+      "3": "E",
+      "4": "B",
+      "5": "D",
+      "6": "B",
+      "7": "D",
+      "8": "D",
+      "9": "C",
+      "10": "E",
+      "11": "B",
+      "12": "D",
+      "13": "C",
+      "14": "E",
+      "15": "B",
+      "16": "A",
+      "17": "A",
+      "18": "D",
+      "19": "C",
+      "20": "E",
+      "21": "A",
+      "22": "A",
+      "23": "E",
+      "24": "C",
+      "25": "C"
+    },
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/26500fe-s2023.pdf",
     "answersSourceUrl": "https://www.math.purdue.edu/academic/courses/past-exams/ans-26500fe-s2023.pdf",
     "problems": [
@@ -7728,7 +7754,11 @@
         "primaryConceptId": "linalg-gram-schmidt",
         "problemPdf": "assets/exams/ma26500/problems-pdf/26500fe-s2023-p25.pdf"
       }
-    ]
+    ],
+    "answerKeyProvenance": {
+      "kind": "transcribed",
+      "pdf": "assets/exams/ma26500/answers/ans-26500fe-s2023.pdf"
+    }
   },
   {
     "id": "26500e1-s2024",
