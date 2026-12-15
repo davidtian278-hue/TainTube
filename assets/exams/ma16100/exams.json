@@ -103,7 +103,7 @@
           612.0,
           723.16
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -116,7 +116,7 @@
           612.0,
           255.28
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -129,7 +129,7 @@
           612.0,
           719.32
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -142,7 +142,7 @@
           612.0,
           449.81
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -155,7 +155,7 @@
           612.0,
           723.16
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -168,7 +168,7 @@
           612.0,
           358.12
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -181,7 +181,7 @@
           612.0,
           723.16
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -194,7 +194,7 @@
           612.0,
           309.53
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -207,7 +207,7 @@
           612.0,
           723.17
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -220,7 +220,7 @@
           612.0,
           347.57
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -233,7 +233,7 @@
           612.0,
           723.5
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -246,7 +246,7 @@
           612.0,
           418.85
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -259,7 +259,7 @@
           612.0,
           730.01
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -272,7 +272,7 @@
           612.0,
           537.16
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -285,7 +285,7 @@
           612.0,
           314.18
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       }
     ]
@@ -318,7 +318,7 @@
           612.0,
           734.42
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -331,7 +331,7 @@
           612.0,
           409.01
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -344,7 +344,7 @@
           612.0,
           723.16
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -357,7 +357,7 @@
           612.0,
           377.44
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -370,7 +370,7 @@
           612.0,
           735.02
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -383,7 +383,7 @@
           612.0,
           354.16
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -396,7 +396,7 @@
           612.0,
           716.21
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -409,7 +409,7 @@
           612.0,
           391.61
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -422,7 +422,7 @@
           612.0,
           718.72
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -435,7 +435,7 @@
           612.0,
           424.13
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -448,7 +448,7 @@
           612.0,
           726.89
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -461,7 +461,7 @@
           612.0,
           403.85
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -474,7 +474,7 @@
           612.0,
           723.16
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       },
       {
@@ -487,7 +487,7 @@
           612.0,
           369.04
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       }
     ]
@@ -5665,7 +5665,7 @@
           612.0,
           722.53
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": "D"
       },
       {

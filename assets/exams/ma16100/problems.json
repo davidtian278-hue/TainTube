@@ -7,7 +7,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 1,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 2,
     "pageWidth": 612.0,
@@ -20,8 +20,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "x→1 f(x) = 2?\n1. For which functions is it true that lim\nI. f(x) = 4x −4\nx̸ = ±1.\nx2 −1\nx + 1\nx > 1,\nII. f(x) =\nx ≤1.\nx-1\nIII. f(x) = x2 + 1.\na. Just I and III\nb. Just II and III\nc. Just I and II\nd. Just III\ne. All three\n2 If −x2 + 1 −x ≤g(x) ≤x2 −x + 1 for all x, then lim\nx→0 g(x)\na. equals 0\nb. equals 1\nc. does not exist\nd. cannot be determined\ne. equals 2\nr",
-    "choices": [],
+    "promptText": "x→1 f(x) = 2?\n1. For which functions is it true that lim\nI. f(x) = 4x −4\nx̸ = ±1.\nx2 −1\nx + 1\nx > 1,\nII. f(x) =\nx ≤1.\nx-1\nIII. f(x) = x2 + 1.\n2 If −x2 + 1 −x ≤g(x) ≤x2 −x + 1 for all x, then lim\nx→0 g(x)\nr",
+    "choices": [
+      {
+        "label": "A",
+        "text": "Just I and III"
+      },
+      {
+        "label": "B",
+        "text": "Just II and III"
+      },
+      {
+        "label": "C",
+        "text": "Just I and II"
+      },
+      {
+        "label": "D",
+        "text": "Just III"
+      },
+      {
+        "label": "E",
+        "text": "All three"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -32,7 +53,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 3,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 2,
     "pageWidth": 612.0,
@@ -45,8 +66,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "x2 + 2x −3\n3. lim\nx −1\nx→1\na. = 4\nb. = 1\nc. = 3\nd. = 2\ne. does not exist",
-    "choices": [],
+    "promptText": "x2 + 2x −3\n3. lim\nx −1\nx→1",
+    "choices": [
+      {
+        "label": "A",
+        "text": "= 4"
+      },
+      {
+        "label": "B",
+        "text": "= 1"
+      },
+      {
+        "label": "C",
+        "text": "= 3"
+      },
+      {
+        "label": "D",
+        "text": "= 2"
+      },
+      {
+        "label": "E",
+        "text": "does not exist"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -57,7 +99,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 4,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 3,
     "pageWidth": 612.0,
@@ -70,8 +112,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "x −3\n√\n4. lim\n√\nx −\n3\nx→3\n√\na. = 2\n3\n√\n3\nb. =\n3\n√\nc. = 2\n3\n3\n√\nd. =\n3\ne. does not exist\n\n1\n\nx,\n0 < x < 1,\n",
-    "choices": [],
+    "promptText": "x −3\n√\n4. lim\n√\nx −\n3\nx→3\n√\n3\n√\n3\n3\n√\n3\n3\n√\n3\n\n1\n\nx,\n0 < x < 1,\n",
+    "choices": [
+      {
+        "label": "A",
+        "text": "= 2"
+      },
+      {
+        "label": "B",
+        "text": "="
+      },
+      {
+        "label": "C",
+        "text": "= 2"
+      },
+      {
+        "label": "D",
+        "text": "="
+      },
+      {
+        "label": "E",
+        "text": "does not exist"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -82,7 +145,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 5,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 3,
     "pageWidth": 612.0,
@@ -95,8 +158,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "x,\n5. Let h(x) =\n\n\n1 < x.\nx,\nWhich of the following are true?\nx→1+ h(x) exists\nI.\nlim\nx→1−h(x) exists\nII.\nlim\nx→1 h(x) exists\nIII. lim\nIV. h is continuous at x = 1\na. only I\nb. only I and II\nc. only I, II, and III\nd. only IV\ne. all four",
-    "choices": [],
+    "promptText": "x,\n5. Let h(x) =\n\n\n1 < x.\nx,\nWhich of the following are true?\nx→1+ h(x) exists\nI.\nlim\nx→1−h(x) exists\nII.\nlim\nx→1 h(x) exists\nIII. lim\nIV. h is continuous at x = 1",
+    "choices": [
+      {
+        "label": "A",
+        "text": "only I"
+      },
+      {
+        "label": "B",
+        "text": "only I and II"
+      },
+      {
+        "label": "C",
+        "text": "only I, II, and III"
+      },
+      {
+        "label": "D",
+        "text": "only IV"
+      },
+      {
+        "label": "E",
+        "text": "all four"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -107,7 +191,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 6,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 4,
     "pageWidth": 612.0,
@@ -120,8 +204,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "6. Determine the total number of vertical and horizontal asymptotes for\n2+4x+4\nf(x)=x\nx2+3x+2.\na. none\nb. 1\nc. 2\nd. 3\ne. 4",
-    "choices": [],
+    "promptText": "6. Determine the total number of vertical and horizontal asymptotes for\n2+4x+4\nf(x)=x\nx2+3x+2.",
+    "choices": [
+      {
+        "label": "A",
+        "text": "none"
+      },
+      {
+        "label": "B",
+        "text": "1"
+      },
+      {
+        "label": "C",
+        "text": "2"
+      },
+      {
+        "label": "D",
+        "text": "3"
+      },
+      {
+        "label": "E",
+        "text": "4"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -132,7 +237,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 7,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 4,
     "pageWidth": 612.0,
@@ -145,8 +250,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "7. Let f(x) = x2 + cx.\nDetermine c so that f ′(1) = 0.\na. −1\nb. −2\nc. 0\nd. 1\ne. 2",
-    "choices": [],
+    "promptText": "7. Let f(x) = x2 + cx.\nDetermine c so that f ′(1) = 0.",
+    "choices": [
+      {
+        "label": "A",
+        "text": "−1"
+      },
+      {
+        "label": "B",
+        "text": "−2"
+      },
+      {
+        "label": "C",
+        "text": "0"
+      },
+      {
+        "label": "D",
+        "text": "1"
+      },
+      {
+        "label": "E",
+        "text": "2"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -157,7 +283,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 8,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 5,
     "pageWidth": 612.0,
@@ -170,8 +296,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "8.\nThe equation of the tangent line T to the graph of f(x) at x = 1 is\na. y = x −2\nb. y = x + 2\nc. y = 2x + 2\nd. y = 2x + 4\ne. y = 2x",
-    "choices": [],
+    "promptText": "8.\nThe equation of the tangent line T to the graph of f(x) at x = 1 is",
+    "choices": [
+      {
+        "label": "A",
+        "text": "y = x −2"
+      },
+      {
+        "label": "B",
+        "text": "y = x + 2"
+      },
+      {
+        "label": "C",
+        "text": "y = 2x + 2"
+      },
+      {
+        "label": "D",
+        "text": "y = 2x + 4"
+      },
+      {
+        "label": "E",
+        "text": "y = 2x"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -182,7 +329,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 9,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 5,
     "pageWidth": 612.0,
@@ -195,8 +342,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "9. A function y = f(x) is both even and odd.\nThen,\na. Its graph is symmetric with respect to the line y = 1.\nb. It cannot be a linear function.\nc. It must be a logarithmic function.\nd. It must be constant.\ne. Its domain must be {0}.",
-    "choices": [],
+    "promptText": "9. A function y = f(x) is both even and odd.\nThen,",
+    "choices": [
+      {
+        "label": "A",
+        "text": "Its graph is symmetric with respect to the line y = 1."
+      },
+      {
+        "label": "B",
+        "text": "It cannot be a linear function."
+      },
+      {
+        "label": "C",
+        "text": "It must be a logarithmic function."
+      },
+      {
+        "label": "D",
+        "text": "It must be constant."
+      },
+      {
+        "label": "E",
+        "text": "Its domain must be {0}."
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -207,7 +375,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 10,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 6,
     "pageWidth": 612.0,
@@ -220,8 +388,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "10. Given the graphs of f and g below, we conclude that g(x) =\na. g(x) = −f(3 −x)\nb. −f(x −7)\nc. f(3 −x)\nd. 3 −f(x)\ne. f(−x) −4",
-    "choices": [],
+    "promptText": "10. Given the graphs of f and g below, we conclude that g(x) =",
+    "choices": [
+      {
+        "label": "A",
+        "text": "g(x) = −f(3 −x)"
+      },
+      {
+        "label": "B",
+        "text": "−f(x −7)"
+      },
+      {
+        "label": "C",
+        "text": "f(3 −x)"
+      },
+      {
+        "label": "D",
+        "text": "3 −f(x)"
+      },
+      {
+        "label": "E",
+        "text": "f(−x) −4"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -232,7 +421,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 11,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 6,
     "pageWidth": 612.0,
@@ -245,8 +434,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "11. Under certain conditions a population of certain bacteria doubles every 4 hours.\nIf there are initially 100 bacteria, how many will there be after 6 hours?\nAssume exponential growth.\na. 200\n√\nb. 200\n2\nc. 300\n√\nd. 300\n3\ne. none of the above",
-    "choices": [],
+    "promptText": "11. Under certain conditions a population of certain bacteria doubles every 4 hours.\nIf there are initially 100 bacteria, how many will there be after 6 hours?\nAssume exponential growth.\n√\n2\n√\n3",
+    "choices": [
+      {
+        "label": "A",
+        "text": "200"
+      },
+      {
+        "label": "B",
+        "text": "200"
+      },
+      {
+        "label": "C",
+        "text": "300"
+      },
+      {
+        "label": "D",
+        "text": "300"
+      },
+      {
+        "label": "E",
+        "text": "none of the above"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -257,7 +467,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 12,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 7,
     "pageWidth": 612.0,
@@ -270,8 +480,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "12. The solution of ln(5 −2x) = −3 is\na. e−3 −5\n2\nb. e4\nc. e−3/2 −5\nd. 5 −e−3\n2\ne. 5 −e−3/2",
-    "choices": [],
+    "promptText": "12. The solution of ln(5 −2x) = −3 is\n2\n2",
+    "choices": [
+      {
+        "label": "A",
+        "text": "e−3 −5"
+      },
+      {
+        "label": "B",
+        "text": "e4"
+      },
+      {
+        "label": "C",
+        "text": "e−3/2 −5"
+      },
+      {
+        "label": "D",
+        "text": "5 −e−3"
+      },
+      {
+        "label": "E",
+        "text": "5 −e−3/2"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -282,7 +513,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 13,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 7,
     "pageWidth": 612.0,
@@ -295,8 +526,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "13. cos(csc−1 t), for |t| ≥1, equals\np\nt2 −1\na.\n1\n√\nb.\nt2 −1\nt\n√\nc.\nt2 −1\nd. 1\nt\n√\nt2 −1\ne.\nt",
-    "choices": [],
+    "promptText": "13. cos(csc−1 t), for |t| ≥1, equals\np\nt2 −1\n1\n√\nt2 −1\nt\n√\nt2 −1\nt\n√\nt2 −1\nt",
+    "choices": [
+      {
+        "label": "A",
+        "text": ""
+      },
+      {
+        "label": "B",
+        "text": ""
+      },
+      {
+        "label": "C",
+        "text": ""
+      },
+      {
+        "label": "D",
+        "text": "1"
+      },
+      {
+        "label": "E",
+        "text": ""
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -307,7 +559,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 14,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 8,
     "pageWidth": 612.0,
@@ -320,8 +572,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "14. Given the 1–to–1 function f(x) = −7+3x3 +tan πx\n2 , |x| < 1, the value of f(f −1(2π))\nis\na. undeﬁned\nb. −7\nc. 2π\nd. −7 + (2π2)\ne. 0",
-    "choices": [],
+    "promptText": "14. Given the 1–to–1 function f(x) = −7+3x3 +tan πx\n2 , |x| < 1, the value of f(f −1(2π))\nis",
+    "choices": [
+      {
+        "label": "A",
+        "text": "undeﬁned"
+      },
+      {
+        "label": "B",
+        "text": "−7"
+      },
+      {
+        "label": "C",
+        "text": "2π"
+      },
+      {
+        "label": "D",
+        "text": "−7 + (2π2)"
+      },
+      {
+        "label": "E",
+        "text": "0"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -332,7 +605,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 15,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 8,
     "pageWidth": 612.0,
@@ -345,8 +618,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "4, 3π\n15. If sec θ = 5\n< θ < 2π, then cot θ =\n2\na. 4\n3\nb. −4\n3\nc. 3\n4\nd. −3\n4\ne. none of the above",
-    "choices": [],
+    "promptText": "4, 3π\n15. If sec θ = 5\n< θ < 2π, then cot θ =\n2\n3\n3\n4\n4",
+    "choices": [
+      {
+        "label": "A",
+        "text": "4"
+      },
+      {
+        "label": "B",
+        "text": "−4"
+      },
+      {
+        "label": "C",
+        "text": "3"
+      },
+      {
+        "label": "D",
+        "text": "−3"
+      },
+      {
+        "label": "E",
+        "text": "none of the above"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -357,7 +651,7 @@
     "year": 2005,
     "examType": "Exam 1",
     "problemNumber": 16,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 8,
     "pageWidth": 612.0,
@@ -370,8 +664,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2005.pdf",
-    "promptText": "16. Find the center and radius of the circle represented by the equation 16x2 −16x +\n16y2 + 24y = 19.\n√\na. (1, −3\n2), r =\n19\n√\nb. (1\n2, −3\n4), r =\n2\n√\n19\nc. (−1, 3\n2), r =\n4\n√\nd. (−1\n2, 3\n4), r =\n7\n√\ne. (−8, 12), r =\n3",
-    "choices": [],
+    "promptText": "16. Find the center and radius of the circle represented by the equation 16x2 −16x +\n16y2 + 24y = 19.\n√\n2), r =\n19\n√\n2, −3\n4), r =\n2\n√\n19\n2), r =\n4\n√\n2, 3\n4), r =\n7\n√\n3",
+    "choices": [
+      {
+        "label": "A",
+        "text": "(1, −3"
+      },
+      {
+        "label": "B",
+        "text": "(1"
+      },
+      {
+        "label": "C",
+        "text": "(−1, 3"
+      },
+      {
+        "label": "D",
+        "text": "(−1"
+      },
+      {
+        "label": "E",
+        "text": "(−8, 12), r ="
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -382,7 +697,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 1,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 2,
     "pageWidth": 612.0,
@@ -395,8 +710,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "1. If f(x) = x2 −2√\nx\nthen f ′(4) =\nx\na. 9\n8\nb. 5\n4\nc. 7\n8\nd. −5\n8\ne. −3\n4",
-    "choices": [],
+    "promptText": "1. If f(x) = x2 −2√\nx\nthen f ′(4) =\nx\n8\n4\n8\n8\n4",
+    "choices": [
+      {
+        "label": "A",
+        "text": "9"
+      },
+      {
+        "label": "B",
+        "text": "5"
+      },
+      {
+        "label": "C",
+        "text": "7"
+      },
+      {
+        "label": "D",
+        "text": "−5"
+      },
+      {
+        "label": "E",
+        "text": "−3"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -407,7 +743,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 2,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 2,
     "pageWidth": 612.0,
@@ -420,8 +756,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "2. If g(x) = ax + b\ncx + d then g′(1) =\na. a + b −c −d\nc + d\nb. ad −bc\n(c + d)2\nc. a + b −c −d\n(c + d)2\nd. ad + bc\nc + d\ne. ad + bc\n(c + d)2",
-    "choices": [],
+    "promptText": "2. If g(x) = ax + b\ncx + d then g′(1) =\nc + d\n(c + d)2\n(c + d)2\nc + d\n(c + d)2",
+    "choices": [
+      {
+        "label": "A",
+        "text": "a + b −c −d"
+      },
+      {
+        "label": "B",
+        "text": "ad −bc"
+      },
+      {
+        "label": "C",
+        "text": "a + b −c −d"
+      },
+      {
+        "label": "D",
+        "text": "ad + bc"
+      },
+      {
+        "label": "E",
+        "text": "ad + bc"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -432,7 +789,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 3,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 3,
     "pageWidth": 612.0,
@@ -445,8 +802,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "3. A box with no top has width twice its height and length four times its height.\nThe material for the sides costs $6/in2 and for the base $4/in2.\nIf its height is s in. ﬁnd the rate of change of the cost of the box with respect to s in\n$/in.\na. 52s $\nin\nb. 62s $\nin\nc. 104s $\nin\nd. 208s $\nin\ne. 86s $\nin",
-    "choices": [],
+    "promptText": "3. A box with no top has width twice its height and length four times its height.\nThe material for the sides costs $6/in2 and for the base $4/in2.\nIf its height is s in. ﬁnd the rate of change of the cost of the box with respect to s in\n$/in.\nin\nin\nin\nin\nin",
+    "choices": [
+      {
+        "label": "A",
+        "text": "52s $"
+      },
+      {
+        "label": "B",
+        "text": "62s $"
+      },
+      {
+        "label": "C",
+        "text": "104s $"
+      },
+      {
+        "label": "D",
+        "text": "208s $"
+      },
+      {
+        "label": "E",
+        "text": "86s $"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -457,7 +835,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 4,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 3,
     "pageWidth": 612.0,
@@ -470,8 +848,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "4. If f(x) = sec x + tan x then f ′(x) =\na. sin x + cos x\nb. cos x + 1\nsin2 x\nc. tan2 x sec x\nd. tan x sec x\ne. sin x + 1\ncos2 x",
-    "choices": [],
+    "promptText": "4. If f(x) = sec x + tan x then f ′(x) =\nsin2 x\ncos2 x",
+    "choices": [
+      {
+        "label": "A",
+        "text": "sin x + cos x"
+      },
+      {
+        "label": "B",
+        "text": "cos x + 1"
+      },
+      {
+        "label": "C",
+        "text": "tan2 x sec x"
+      },
+      {
+        "label": "D",
+        "text": "tan x sec x"
+      },
+      {
+        "label": "E",
+        "text": "sin x + 1"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -482,7 +881,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 5,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 4,
     "pageWidth": 612.0,
@@ -495,8 +894,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "5. If f(x) = (1 + cos2 x)6 then f ′  π\n=\n4\n3\n6\na. −\n2\n3\n5\nb. −2\n2\n3\n6\nc. −4\n2\n3\n6\nd. 4\n2\n3\n5\ne. −4\n2",
-    "choices": [],
+    "promptText": "5. If f(x) = (1 + cos2 x)6 then f ′  π\n=\n4\n3\n6\n2\n3\n5\n2\n3\n6\n2\n3\n6\n2\n3\n5\n2",
+    "choices": [
+      {
+        "label": "A",
+        "text": "−"
+      },
+      {
+        "label": "B",
+        "text": "−2"
+      },
+      {
+        "label": "C",
+        "text": "−4"
+      },
+      {
+        "label": "D",
+        "text": "4"
+      },
+      {
+        "label": "E",
+        "text": "−4"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -507,7 +927,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 6,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 4,
     "pageWidth": 612.0,
@@ -520,8 +940,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "6. D125xe−x =\na. −(x −124)e−x\nb. −(x −125)e−x\nc. (x −125)e−x\nd. (x −124)e−x\ne. none of the above",
-    "choices": [],
+    "promptText": "6. D125xe−x =",
+    "choices": [
+      {
+        "label": "A",
+        "text": "−(x −124)e−x"
+      },
+      {
+        "label": "B",
+        "text": "−(x −125)e−x"
+      },
+      {
+        "label": "C",
+        "text": "(x −125)e−x"
+      },
+      {
+        "label": "D",
+        "text": "(x −124)e−x"
+      },
+      {
+        "label": "E",
+        "text": "none of the above"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -532,7 +973,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 7,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 5,
     "pageWidth": 612.0,
@@ -545,8 +986,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "3\n7. Find the tangent line to y = arcsin(x) at x =\n2 .\na. y = π\n6 + x −2\n√\nb. y = π\n6 + 2\n3\nx −2\n3\n√\nc. y = π\n3 + 2x −\n3\n√\nd. y = π\n6 + 2x −\n3\n√\ne. y = π\n3\n3 + 2\nx −2\n3",
-    "choices": [],
+    "promptText": "3\n7. Find the tangent line to y = arcsin(x) at x =\n2 .\n6 + x −2\n√\n6 + 2\n3\nx −2\n3\n√\n3 + 2x −\n3\n√\n6 + 2x −\n3\n√\n3\n3 + 2\nx −2\n3",
+    "choices": [
+      {
+        "label": "A",
+        "text": "y = π"
+      },
+      {
+        "label": "B",
+        "text": "y = π"
+      },
+      {
+        "label": "C",
+        "text": "y = π"
+      },
+      {
+        "label": "D",
+        "text": "y = π"
+      },
+      {
+        "label": "E",
+        "text": "y = π"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -557,7 +1019,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 8,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 5,
     "pageWidth": 612.0,
@@ -570,8 +1032,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "e2u\neu + e−u then g′(u) =\n8. If g(u) =\n2e2u\na.\ne2u + 2 + e−2u\n2e2u\nb.\neu + e−u + 1\ne3u + 3eu\nc.\ne2u + 2 + e−2u\ne2u + e−2u\nd.\ne2u + 2 + e−2u\ne. none of the above",
-    "choices": [],
+    "promptText": "e2u\neu + e−u then g′(u) =\n8. If g(u) =\n2e2u\ne2u + 2 + e−2u\n2e2u\neu + e−u + 1\ne3u + 3eu\ne2u + 2 + e−2u\ne2u + e−2u\ne2u + 2 + e−2u",
+    "choices": [
+      {
+        "label": "A",
+        "text": ""
+      },
+      {
+        "label": "B",
+        "text": ""
+      },
+      {
+        "label": "C",
+        "text": ""
+      },
+      {
+        "label": "D",
+        "text": ""
+      },
+      {
+        "label": "E",
+        "text": "none of the above"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -582,7 +1065,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 9,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 6,
     "pageWidth": 612.0,
@@ -595,8 +1078,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "d\ndx(xcos x) =\n9.\na. x1+cos x(cos x −sin x ln x)\nb. (−sin x)xcos x\nc. (cos x)x(cos x−1)\nd. x(cos x−1)(cos x −x sin x ln x)\ne. xcos x ln cos x",
-    "choices": [],
+    "promptText": "d\ndx(xcos x) =\n9.",
+    "choices": [
+      {
+        "label": "A",
+        "text": "x1+cos x(cos x −sin x ln x)"
+      },
+      {
+        "label": "B",
+        "text": "(−sin x)xcos x"
+      },
+      {
+        "label": "C",
+        "text": "(cos x)x(cos x−1)"
+      },
+      {
+        "label": "D",
+        "text": "x(cos x−1)(cos x −x sin x ln x)"
+      },
+      {
+        "label": "E",
+        "text": "xcos x ln cos x"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -607,7 +1111,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 10,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 6,
     "pageWidth": 612.0,
@@ -620,8 +1124,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "10. Given xy = yx, then dy\ndx =\na. 1 −ln x\n1 −ln y\nb. xy−x ln x\nc. (1 −ln x)y\nx\nd. (1 −ln y)y\nx\ny\n2 1 −ln x\ne.\n1 −ln y\nx",
-    "choices": [],
+    "promptText": "10. Given xy = yx, then dy\ndx =\n1 −ln y\nx\nx\ny\n2 1 −ln x\n1 −ln y\nx",
+    "choices": [
+      {
+        "label": "A",
+        "text": "1 −ln x"
+      },
+      {
+        "label": "B",
+        "text": "xy−x ln x"
+      },
+      {
+        "label": "C",
+        "text": "(1 −ln x)y"
+      },
+      {
+        "label": "D",
+        "text": "(1 −ln y)y"
+      },
+      {
+        "label": "E",
+        "text": ""
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -632,7 +1157,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 11,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 7,
     "pageWidth": 612.0,
@@ -645,8 +1170,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "11. Given f(x) = ln x\nx2 , then f ′′(x) =\na. −1\n2x2\nb. 6 ln x\nx4\nc. 1 −6 ln x\nx4\nd. 1 −2 ln x\nx3\ne. none of the above",
-    "choices": [],
+    "promptText": "11. Given f(x) = ln x\nx2 , then f ′′(x) =\n2x2\nx4\nx4\nx3",
+    "choices": [
+      {
+        "label": "A",
+        "text": "−1"
+      },
+      {
+        "label": "B",
+        "text": "6 ln x"
+      },
+      {
+        "label": "C",
+        "text": "1 −6 ln x"
+      },
+      {
+        "label": "D",
+        "text": "1 −2 ln x"
+      },
+      {
+        "label": "E",
+        "text": "none of the above"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -657,7 +1203,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 12,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 7,
     "pageWidth": 612.0,
@@ -670,8 +1216,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "3√\n11 + x4.\n12. A particle moves along the curve y =\nAs it reaches the point (2, 3), the y–coordinate is increasing at a rate of\n32 cm\ns .\nThen, the x–coordinate at that instant is increasing at a rate of\na. 27 cm\ns\nb. 9 cm\ns\nc. 13.5 cm\ns\nd. 6.75 cm\ns\ne. None of the above",
-    "choices": [],
+    "promptText": "3√\n11 + x4.\n12. A particle moves along the curve y =\nAs it reaches the point (2, 3), the y–coordinate is increasing at a rate of\n32 cm\ns .\nThen, the x–coordinate at that instant is increasing at a rate of\ns\ns\ns\ns",
+    "choices": [
+      {
+        "label": "A",
+        "text": "27 cm"
+      },
+      {
+        "label": "B",
+        "text": "9 cm"
+      },
+      {
+        "label": "C",
+        "text": "13.5 cm"
+      },
+      {
+        "label": "D",
+        "text": "6.75 cm"
+      },
+      {
+        "label": "E",
+        "text": "None of the above"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -682,7 +1249,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 13,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 8,
     "pageWidth": 612.0,
@@ -695,8 +1262,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "13. The minute hand on a watch is 9 cm long and the hour hand is 4 cm long.\nHow fast, in cm\nh , is the distance between the tips of the hands\nincreasing at ten o’clock?\n√\na. 1 −8\n3\n√\n61π\n11\n√\n3π\nb. 33\n√\n61\n√\nc.\n61\n√\n61π\nd. 11\n6\n√\ne. 6\n61\n11π",
-    "choices": [],
+    "promptText": "13. The minute hand on a watch is 9 cm long and the hour hand is 4 cm long.\nHow fast, in cm\nh , is the distance between the tips of the hands\nincreasing at ten o’clock?\n√\n3\n√\n61π\n11\n√\n3π\n√\n61\n√\n61\n√\n61π\n6\n√\n61\n11π",
+    "choices": [
+      {
+        "label": "A",
+        "text": "1 −8"
+      },
+      {
+        "label": "B",
+        "text": "33"
+      },
+      {
+        "label": "C",
+        "text": ""
+      },
+      {
+        "label": "D",
+        "text": "11"
+      },
+      {
+        "label": "E",
+        "text": "6"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -707,7 +1295,7 @@
     "year": 2005,
     "examType": "Exam 2",
     "problemNumber": 14,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 8,
     "pageWidth": 612.0,
@@ -720,8 +1308,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-f2005.pdf",
-    "promptText": "14. The edge of a cube was found to be 20 cm with a possible error in\nmeasurement of 0.1 cm.\nUsing diﬀerentials, the percentage error in the surface area of the cube is\na. 1%\nb. 2%\nc. 0.5%\nd. 5%\ne. 2.5%",
-    "choices": [],
+    "promptText": "14. The edge of a cube was found to be 20 cm with a possible error in\nmeasurement of 0.1 cm.\nUsing diﬀerentials, the percentage error in the surface area of the cube is",
+    "choices": [
+      {
+        "label": "A",
+        "text": "1%"
+      },
+      {
+        "label": "B",
+        "text": "2%"
+      },
+      {
+        "label": "C",
+        "text": "0.5%"
+      },
+      {
+        "label": "D",
+        "text": "5%"
+      },
+      {
+        "label": "E",
+        "text": "2.5%"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -15322,7 +15931,7 @@
     "year": 2017,
     "examType": "Exam 1",
     "problemNumber": 11,
-    "questionType": "free-response",
+    "questionType": "multiple-choice",
     "hasGraphic": false,
     "page": 8,
     "pageWidth": 612.0,
@@ -15335,8 +15944,29 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2017.pdf",
-    "promptText": "11. If the tangent line to the graph of y = f(x) at x = 4 goes through the points (5, 3) and\n(7, 7), what is f(4)?\n(a) −2\n(b) −1\n(c) 0\n(d) 1\n(e) 2",
-    "choices": [],
+    "promptText": "11. If the tangent line to the graph of y = f(x) at x = 4 goes through the points (5, 3) and\n(7, 7), what is f(4)?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "−2"
+      },
+      {
+        "label": "B",
+        "text": "−1"
+      },
+      {
+        "label": "C",
+        "text": "0"
+      },
+      {
+        "label": "D",
+        "text": "1"
+      },
+      {
+        "label": "E",
+        "text": "2"
+      }
+    ],
     "correctAnswer": "D"
   },
   {
@@ -21759,19 +22389,19 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-f2020.pdf",
-    "promptText": "9 e x + 4 e −x\n11.\nConsider the function\nf(x) =\n. Use various limits to find the asymptotes.\ne x −4 e −x\na) Compute lim\nf(x) =\nx→∞\nb) Compute\nlim\nf(x) =\nx→−∞\nc) Determine the vertical asymptote(s). Select the correct choice below and, if necessary, fill in the answer box(es) to\ncomplete your choice.\nThe function has one vertical asymptote,\nx =\n.\nThe function has two vertical asymptotes. The leftmost asymptote is\nx =\n, and\nthe rightmost asymptote is\nx =\n.\nThe function has no vertical asymptotes.",
+    "promptText": "9 e x + 4 e −x\n11.\nConsider the function\nf(x) =\n. Use various limits to find the asymptotes.\ne x −4 e −x\nf(x) =\nx→∞\nlim\nf(x) =\nx→−∞\ncomplete your choice.\nThe function has one vertical asymptote,\nx =\n.\nThe function has two vertical asymptotes. The leftmost asymptote is\nx =\n, and\nthe rightmost asymptote is\nx =\n.\nThe function has no vertical asymptotes.",
     "choices": [
       {
         "label": "A",
-        "text": ""
+        "text": "Compute lim"
       },
       {
         "label": "B",
-        "text": ""
+        "text": "Compute"
       },
       {
         "label": "C",
-        "text": ""
+        "text": "Determine the vertical asymptote(s). Select the correct choice below and, if necessary, fill in the answer box(es) to"
       }
     ],
     "correctAnswer": null
@@ -46074,8 +46704,21 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-s2023.pdf",
-    "promptText": "1. Use the graph of y = f(x) to determine the value of each limit below.\nWork will not be considered; only your ﬁnal answer will be evaluated for credit.\nIf a limit does not exist, then write “D.N.E.”\n(a) (4 points)\nx→2 f(x)=\nlim\n(b) (4 points)\nx→−1+ f(x)=\nlim\n(c) (4 points)\nx→3 f(x)=\nlim",
-    "choices": [],
+    "promptText": "1. Use the graph of y = f(x) to determine the value of each limit below.\nWork will not be considered; only your ﬁnal answer will be evaluated for credit.\nIf a limit does not exist, then write “D.N.E.”\nx→2 f(x)=\nlim\nx→−1+ f(x)=\nlim\nx→3 f(x)=\nlim",
+    "choices": [
+      {
+        "label": "A",
+        "text": "(4 points)"
+      },
+      {
+        "label": "B",
+        "text": "(4 points)"
+      },
+      {
+        "label": "C",
+        "text": "(4 points)"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -46099,8 +46742,21 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-s2023.pdf",
-    "promptText": "2. Compute the following limits.\nIf the limit is ∞or −∞then write that symbol as your ﬁnal answer.\nIf the limit does not exist, and is neither ∞nor −∞, then write “D.N.E.”\nWork will not be considered; only your ﬁnal answer will be evaluated for credit.\n(a) (5 points)\nx −1\n√3x + 6 −3\nlim\nx→1\n(b) (5 points)\nx2\nlim\nx2 −25\nx→−5+\n(c) (5 points)\n(2x + 2)(1 + x)2\nlim\n(x2 + 1)(1 −3x)\nx→∞",
-    "choices": [],
+    "promptText": "2. Compute the following limits.\nIf the limit is ∞or −∞then write that symbol as your ﬁnal answer.\nIf the limit does not exist, and is neither ∞nor −∞, then write “D.N.E.”\nWork will not be considered; only your ﬁnal answer will be evaluated for credit.\nx −1\n√3x + 6 −3\nlim\nx→1\nx2\nlim\nx2 −25\nx→−5+\n(2x + 2)(1 + x)2\nlim\n(x2 + 1)(1 −3x)\nx→∞",
+    "choices": [
+      {
+        "label": "A",
+        "text": "(5 points)"
+      },
+      {
+        "label": "B",
+        "text": "(5 points)"
+      },
+      {
+        "label": "C",
+        "text": "(5 points)"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -46124,8 +46780,17 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e1-s2023.pdf",
-    "promptText": "3. Consider the graph of y = cos x sin x\n.\nex\n(a) (4 points) List all the vertical asymptotes. If there are none, write “none.”\nWork will not be considered; only your ﬁnal answer will be evaluated for credit.\n(b) (4 points) List all the horizontal asymptotes. If there are none, write “none.”\nWork will not be considered; only your ﬁnal answer will be evaluated for credit.",
-    "choices": [],
+    "promptText": "3. Consider the graph of y = cos x sin x\n.\nex\nWork will not be considered; only your ﬁnal answer will be evaluated for credit.\nWork will not be considered; only your ﬁnal answer will be evaluated for credit.",
+    "choices": [
+      {
+        "label": "A",
+        "text": "(4 points) List all the vertical asymptotes. If there are none, write “none.”"
+      },
+      {
+        "label": "B",
+        "text": "(4 points) List all the horizontal asymptotes. If there are none, write “none.”"
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -46549,8 +47214,21 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e2-s2023.pdf",
-    "promptText": "f ′(0) = 2\n9. (4 points each) Assume that\nf(0) = 4\nand\nfor each question below.\nNo partial credit. Simplify your answer completely.\n(a) Find g′(0), if g(x) = f(x)ex.\ng′(0) =\n1\n(b) Find h′(0), if h(x) =\n.\np\nf(x)\nh′(0) =\n(c) Find k′(4), if k(x) = f −1(x).\nk′(4) =",
-    "choices": [],
+    "promptText": "f ′(0) = 2\n9. (4 points each) Assume that\nf(0) = 4\nand\nfor each question below.\nNo partial credit. Simplify your answer completely.\ng′(0) =\n1\n.\np\nf(x)\nh′(0) =\nk′(4) =",
+    "choices": [
+      {
+        "label": "A",
+        "text": "Find g′(0), if g(x) = f(x)ex."
+      },
+      {
+        "label": "B",
+        "text": "Find h′(0), if h(x) ="
+      },
+      {
+        "label": "C",
+        "text": "Find k′(4), if k(x) = f −1(x)."
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -46774,8 +47452,21 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e3-s2023.pdf",
-    "promptText": "4. (4 points each) Compute the following limits.\nIf the limit is ∞or −∞then write that symbol as your final answer.\nIf the limit does not exist, and is neither ∞nor −∞, then write “D.N.E.”\nWork will not be considered; only your final answer will be evaluated for credit.\n1 −cos(4x)\na.\nlim\nx2\nx→0\nln(3x + 1)\nb.\nlim\nln(x −1)\nx→∞\nx→0+(1 + x)cot x\nc.\nlim",
-    "choices": [],
+    "promptText": "4. (4 points each) Compute the following limits.\nIf the limit is ∞or −∞then write that symbol as your final answer.\nIf the limit does not exist, and is neither ∞nor −∞, then write “D.N.E.”\nWork will not be considered; only your final answer will be evaluated for credit.\n1 −cos(4x)\nlim\nx2\nx→0\nln(3x + 1)\nlim\nln(x −1)\nx→∞\nx→0+(1 + x)cot x\nlim",
+    "choices": [
+      {
+        "label": "A",
+        "text": ""
+      },
+      {
+        "label": "B",
+        "text": ""
+      },
+      {
+        "label": "C",
+        "text": ""
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -46799,8 +47490,17 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma16100/raw/16100e3-s2023.pdf",
-    "promptText": "Z 5\nZ 5\nZ 3\nZ 3\n5. (4 points each)\nf(x) dx = 7,\ng(x) dx = 10,\nf(x) dx = 4, and\ng(x) dx = 2.\n0\n0\n0\n0\nEvaluate the following definite integrals.\nNo partial credit. Simplify your answers completely.\nZ 5\n(3f(x) −2g(x)) dx\na.\n0\nZ 5\nb.\n(f(x) + g(x)) dx\n3",
-    "choices": [],
+    "promptText": "Z 5\nZ 5\nZ 3\nZ 3\n5. (4 points each)\nf(x) dx = 7,\ng(x) dx = 10,\nf(x) dx = 4, and\ng(x) dx = 2.\n0\n0\n0\n0\nEvaluate the following definite integrals.\nNo partial credit. Simplify your answers completely.\nZ 5\n(3f(x) −2g(x)) dx\n0\nZ 5\n(f(x) + g(x)) dx\n3",
+    "choices": [
+      {
+        "label": "A",
+        "text": ""
+      },
+      {
+        "label": "B",
+        "text": ""
+      }
+    ],
     "correctAnswer": null
   },
   {

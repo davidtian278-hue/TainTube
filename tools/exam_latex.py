@@ -42,6 +42,10 @@ class Glyph:
     text: str
 
 
+def _norm_font(font):
+    return font.upper() if re.match(r"^cm(?:r|mi|sy|ex|bx|b|ss|ti)\d*$", font) else font
+
+
 def page_math(page):
     glyphs = []
     for block in page.get_text("rawdict", flags=pdf.TEXTFLAGS_TEXT)["blocks"]:
@@ -49,12 +53,14 @@ def page_math(page):
             if abs(line["dir"][1]) > .05:
                 continue
             for span in line["spans"]:
+                font = _norm_font(span["font"])
                 for char in span["chars"]:
                     if char["c"].isspace():
                         continue
                     x0, y0, x1, y1 = char["bbox"]
+                    ch_font = "CMEX10" if (char["c"] == "Z" and y1 - y0 >= span["size"] * 1.9) else font
                     glyphs.append(Glyph(x0, x1, char["origin"][1], (y0 + y1) / 2,
-                                       span["size"], span["font"], char["c"]))
+                                       span["size"], ch_font, char["c"]))
     bars = []
     for drawing in page.get_drawings():
         if len(drawing["items"]) != 1:
@@ -64,6 +70,10 @@ def page_math(page):
             a, b = sorted((item[1].x, item[2].x))
             if 3 < b - a < 210:
                 bars.append((a, b, item[1].y))
+    for info in page.get_image_info():
+        x0, y0, x1, y1 = info["bbox"]
+        if 0 < y1 - y0 <= 2.5 and 3 < x1 - x0 < 210:
+            bars.append((x0, x1, (y0 + y1) / 2))
     return glyphs, bars
 
 
@@ -480,7 +490,7 @@ def format_inline_row(spans):
     space_pending = True
     for span in valid_spans:
         text = span["text"]
-        font = span["font"]
+        font = _norm_font(span["font"])
         size = span["size"]
         origin_y = span["origin"][1]
         x0 = span["bbox"][0]

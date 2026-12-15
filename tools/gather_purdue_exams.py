@@ -37,7 +37,8 @@ COURSE_INFO = {
 }
 
 Q_START = re.compile(r"^(?:Problem\s+)?(\d{1,2})[.:)](?:\s+|$)")
-CHOICE_LINE = re.compile(r"^(?:⃝\s*([A-F])|\(([A-F])\)|([A-F])[.)])(?=\s|$|[^a-zA-Z])")
+CHOICE_LINE = re.compile(r"^(?:⃝\s*([A-Fa-e])|\(([A-Fa-e])\)|([A-Fa-e])[.)])(?=\s|$|[^a-zA-Z])")
+INLINE_CHOICE = re.compile(r"(?:^|\s{2,})(?:⃝\s*([A-Fa-e])|\(([A-Fa-e])\)|([A-Fa-e])[.)])(?=\s|$|[^a-zA-Z])")
 COLOR_VER = re.compile(r"\b(?:GREEN|ORANGE|YELLOW|BLUE|GOLD|PINK|WHITE)\b", re.I)
 
 
@@ -122,7 +123,7 @@ def _parse_checkmark_exam_key(pages_text: list[str]) -> dict[str, str]:
                 n = int(qm.group(1))
                 if 1 <= n <= 45:
                     current_q = n
-            cm = re.match(r"^√\s*([A-F])\b", line)
+            cm = re.match(r"^√\s*([A-J])\b", line)
             if cm and current_q is not None and str(current_q) not in key:
                 key[str(current_q)] = cm.group(1)
     return dict(sorted(key.items(), key=lambda kv: int(kv[0])))
@@ -157,10 +158,10 @@ def _parse_horizontal_table_key(text: str, exam_version: str | None) -> dict[str
                 k = j
                 while k < len(tokens):
                     ver = None
-                    if re.fullmatch(r"\d{2,4}|[A-Z]\d*", tokens[k]) and not (len(tokens[k]) == 1 and tokens[k] in "ABCDEF" and k + len(nums) <= len(tokens) and all(re.fullmatch(r"[A-F]", tokens[k + m]) for m in range(len(nums)))):
+                    if re.fullmatch(r"\d{2,4}|[A-Z]\d*", tokens[k]) and not (len(tokens[k]) == 1 and tokens[k] in "ABCDEFGHIJ" and k + len(nums) <= len(tokens) and all(re.fullmatch(r"[A-J]", tokens[k + m]) for m in range(len(nums)))):
                         ver = tokens[k]
                         k += 1
-                    if k + len(nums) <= len(tokens) and all(re.fullmatch(r"[A-F]{1,6}", tokens[k + m]) for m in range(len(nums))):
+                    if k + len(nums) <= len(tokens) and all(re.fullmatch(r"[A-J]{1,10}", tokens[k + m]) for m in range(len(nums))):
                         ans_list = tokens[k:k + len(nums)]
                         rows_by_ver.append((ver, {str(n): a for n, a in zip(nums, ans_list) if len(a) == 1}))
                         k += len(nums)
@@ -189,7 +190,7 @@ def _parse_key_text(text: str, exam_version: str | None = None) -> dict[str, str
     lines = [ln for ln in lines if ln]
 
     key = {}
-    pair_re = re.compile(r"(?:^|[\s|;,])(\d{1,2})(?:\s*[.):\-]\s*([A-Fa-f])|\s*([A-F]))(?=$|[\s.,;)|])")
+    pair_re = re.compile(r"(?:^|[\s|;,])(\d{1,2})(?:\s*[.):\-]\s*([A-Ja-j])|\s*([A-J]))(?=$|[\s.,;)|])")
     seen_color = None
     i = 0
     while i < len(lines):
@@ -229,7 +230,7 @@ def _parse_key_text(text: str, exam_version: str | None = None) -> dict[str, str
             continue
 
         qm = re.match(r"^(\d{1,2})\s*[.):]", line)
-        am = re.search(r"\banswer\s+is\s+([A-F])\b", line, re.I)
+        am = re.search(r"\banswer\s+is\s+([A-J])\b", line, re.I)
         if qm and am:
             q_n = int(qm.group(1))
             if 1 <= q_n <= 45:
@@ -240,7 +241,7 @@ def _parse_key_text(text: str, exam_version: str | None = None) -> dict[str, str
         # Pair across adjacent lines ("1" then "A")
         if i + 1 < len(lines):
             m1 = re.fullmatch(r"(\d{1,2})[.)]?", line)
-            m2 = re.fullmatch(r"([A-F])[.)]?", lines[i + 1])
+            m2 = re.fullmatch(r"([A-J])[.)]?", lines[i + 1])
             if m1 and m2:
                 q_n = int(m1.group(1))
                 if 1 <= q_n <= 45:
@@ -390,12 +391,18 @@ def extract_problems(doc, exam: dict, answer_key: dict[str, str], slug: str) -> 
         seen_c = set()
         for r, t in lines:
             if r.x0 >= 36:
-                cm = CHOICE_LINE.match(t)
-                if cm:
-                    lbl = next(g for g in cm.groups() if g)
+                matches = list(INLINE_CHOICE.finditer(t))
+                if not matches:
+                    continue
+                if matches[0].start() != 0 and not t[:matches[0].start()].isspace():
+                    continue
+                for idx_m, cm in enumerate(matches):
+                    lbl = next(g for g in cm.groups() if g).upper()
+                    end_pos = matches[idx_m + 1].start() if idx_m + 1 < len(matches) else len(t)
+                    opt_txt = t[cm.end():end_pos].strip()
                     if lbl not in seen_c:
                         seen_c.add(lbl)
-                        choices.append({"label": lbl, "text": CHOICE_LINE.sub("", t, count=1).strip()})
+                        choices.append({"label": lbl, "text": opt_txt})
 
         q_type = "multiple-choice" if len(choices) >= 4 else "free-response"
         prompt_text = "\n".join(t for r, t in lines if not (r.x0 >= 36 and CHOICE_LINE.match(t)))

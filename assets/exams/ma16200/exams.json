@@ -7943,7 +7943,7 @@
           612.0,
           741.39
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": null
       }
     ]
@@ -8701,6 +8701,7 @@
     "answerKey": {
       "1": "A",
       "2": "C",
+      "3": "G",
       "4": "A",
       "5": "B",
       "6": "A",
@@ -8753,7 +8754,7 @@
           741.39
         ],
         "questionType": "multiple-choice",
-        "correctAnswer": null
+        "correctAnswer": "G"
       },
       {
         "id": "16200e2-f2025-p04",
@@ -9080,6 +9081,7 @@
     "answerKey": {
       "1": "B",
       "2": "E",
+      "3": "H",
       "4": "A",
       "5": "E",
       "6": "D",
@@ -9091,6 +9093,7 @@
       "12": "B",
       "13": "D",
       "14": "B",
+      "15": "H",
       "16": "A",
       "17": "D",
       "18": "A",
@@ -9143,7 +9146,7 @@
           741.39
         ],
         "questionType": "multiple-choice",
-        "correctAnswer": null
+        "correctAnswer": "H"
       },
       {
         "id": "16200fe-f2025-p04",
@@ -9299,7 +9302,7 @@
           741.39
         ],
         "questionType": "multiple-choice",
-        "correctAnswer": null
+        "correctAnswer": "H"
       },
       {
         "id": "16200fe-f2025-p16",
@@ -13293,7 +13296,7 @@
           612.0,
           718.21
         ],
-        "questionType": "free-response",
+        "questionType": "multiple-choice",
         "correctAnswer": "C"
       },
       {

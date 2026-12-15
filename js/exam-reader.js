@@ -10,12 +10,12 @@
     ["arithmetic", "Arithmetic"]
   ];
   const vendor = new URL("../assets/vendor/pdfjs/", document.currentScript.src);
-  const exportModule = new URL("./exam-export.js?v=20261212", document.currentScript.src);
-  const options = { white: "Site default", paper: "Engineering paper", dark: "Dark" };
+  const exportModule = new URL("./exam-export.js?v=20261215", document.currentScript.src);
+  const options = { white: "White", paper: "Engineering paper", blueprint: "Blueprint paper", dark: "Black" };
   const storagePrefix = "taintube.exam.";
   const zoomLevels = [75, 90, 100, 115, 125, 150, 175, 200, 250, 300];
   const penSizes = { Fine: .8, Medium: 1.5, Thick: 2.8, Bold: 4.5 };
-  const penColors = { default: "Default", black: "Black", red: "Red", blue: "Blue", purple: "Purple", orange: "Orange" };
+  const penColors = { default: "Default", black: "Black", red: "Red", blue: "Blue", purple: "Purple", orange: "Orange", white: "White" };
   const hexPenColor = /^#[0-9a-f]{6}$/i;
   const legacyPenWidth = 2.8;
   const drawingHoldMs = 300;
@@ -143,13 +143,13 @@
     return enclosed.length === 1 ? enclosed[0] : null;
   }
 
-  function isRoughlyStraight(points, pixelsPerPoint) {
+  function isRoughlyStraight(points, pixelsPerPoint, minLength = 30) {
     const [startX, startY] = points[0];
     const [endX, endY] = points.at(-1);
     const dx = endX - startX;
     const dy = endY - startY;
     const length = Math.hypot(dx, dy);
-    if (length * pixelsPerPoint < 30) return false;
+    if (length * pixelsPerPoint < minLength) return false;
     const tolerance = Math.min(14 / pixelsPerPoint, Math.max(4 / pixelsPerPoint, length * .08));
     let travel = 0;
     for (let i = 1; i < points.length; i++) {
@@ -160,6 +160,25 @@
       if (travel > length * 1.2) return false;
     }
     return true;
+  }
+
+  function answerSlash(page, points, pixelsPerPoint) {
+    if (points.length < 2 || !page.hotspots.length || !isRoughlyStraight(points, pixelsPerPoint, 12)) return null;
+    const [startX, startY] = points[0];
+    const [endX, endY] = points.at(-1);
+    const dx = endX - startX;
+    const dy = endY - startY;
+    if (Math.abs(dx) < Math.abs(dy) * .4 || Math.abs(dy) < Math.abs(dx) * .32) return null;
+    const crossed = page.hotspots.filter(({ marker: [left, top, right, bottom] }) => {
+      const centerX = (left + right) / 2;
+      const centerY = (top + bottom) / 2;
+      const inset = (right - left) * .27;
+      return Math.min(startX, endX) <= centerX - inset && Math.max(startX, endX) >= centerX + inset &&
+        strokeTouches(points, [centerX, centerY], Math.min(right - left, bottom - top) * .42);
+    });
+    return crossed.length === 1
+      ? { choice: crossed[0], start: points[0], end: points.at(-1), slope: Math.sign(dx * dy) }
+      : null;
   }
 
   function snapLineEndpoint(start, end) {
@@ -251,33 +270,98 @@
     return false;
   }
 
-  function scribbleFillRegions(sweeps) {
-    const regions = [];
-    for (let i = 1; i < sweeps.length; i++) {
-      const before = sweeps[i - 1];
-      const after = sweeps[i];
-      // Close the space between consecutive passes without bridging separate scribbles.
-      if (before.at(-1) !== after[0]) continue;
-      const outline = [...before, ...after.slice(1)];
-      const xs = outline.map(([x]) => x);
-      const ys = outline.map(([, y]) => y);
-      regions.push({ outline, left: Math.min(...xs), right: Math.max(...xs),
-        top: Math.min(...ys), bottom: Math.max(...ys) });
-    }
-    return regions;
+  function scribbleOutline(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const half = ordered => {
+      const boundary = [];
+      for (const point of ordered) {
+        while (boundary.length >= 2) {
+          const [ax, ay] = boundary.at(-2);
+          const [bx, by] = boundary.at(-1);
+          if ((bx - ax) * (point[1] - ay) > (by - ay) * (point[0] - ax)) break;
+          boundary.pop();
+        }
+        boundary.push(point);
+      }
+      return boundary.slice(0, -1);
+    };
+    return [...half(sorted), ...half(sorted.reverse())];
   }
 
-  function strokeInsideScribble(stroke, regions) {
-    return (stroke.points ?? stroke).some(([x, y]) => regions.some(({ outline, left, right, top, bottom }) => {
-      if (x < left || x > right || y < top || y > bottom) return false;
-      let inside = false;
-      for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
-        const [ax, ay] = outline[j];
-        const [bx, by] = outline[i];
-        if ((ay > y) !== (by > y) && x < ax + (bx - ax) * (y - ay) / (by - ay)) inside = !inside;
-      }
-      return inside;
-    }));
+  function scribbleFillRegions(sweeps) {
+    // Fill the outer outline of a back-and-forth gesture, including gaps
+    // left by uneven passes. Keep separate runs from bridging empty space.
+    const runs = [];
+    for (let i = 0; i < sweeps.length; i++) {
+      const sweep = sweeps[i];
+      if (i && sweeps[i - 1].at(-1) === sweep[0]) runs.at(-1).push(...sweep.slice(1));
+      else runs.push([...sweep]);
+    }
+    return runs.map(scribbleOutline).filter(outline => outline.length >= 3).map(outline =>
+      outline.map(([x, y], i) => {
+        const [nextX, nextY] = outline[(i + 1) % outline.length];
+        const length = Math.hypot(nextX - x, nextY - y);
+        return { x, y, nx: (y - nextY) / length, ny: (nextX - x) / length };
+      }));
+  }
+
+  function segmentTouchesScribble(start, end, region, padding) {
+    // Clip the segment to the padded outline. Both ends can be outside
+    // while the middle crosses the eraser area.
+    let enter = 0;
+    let exit = 1;
+    for (const { x, y, nx, ny } of region) {
+      const from = (start[0] - x) * nx + (start[1] - y) * ny + padding;
+      const to = (end[0] - x) * nx + (end[1] - y) * ny + padding;
+      if (from < 0 && to < 0) return false;
+      if (from < 0) enter = Math.max(enter, from / (from - to));
+      else if (to < 0) exit = Math.min(exit, from / (from - to));
+      if (enter > exit) return false;
+    }
+    return true;
+  }
+
+  function strokeInsideScribble(stroke, regions, pixelsPerPoint) {
+    const points = stroke.points ?? stroke;
+    const padding = 9 / pixelsPerPoint + (stroke.width ?? legacyPenWidth) / 2;
+    return regions.some(region => points.some((end, i) =>
+      segmentTouchesScribble(points[i - 1] ?? end, end, region, padding)));
+  }
+
+  function inkBounds(points) {
+    return points.reduce(({ left, right, top, bottom }, [x, y]) => ({
+      left: Math.min(left, x), right: Math.max(right, x), top: Math.min(top, y), bottom: Math.max(bottom, y)
+    }), { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity });
+  }
+
+  function enclosedByLasso([x, y], outline) {
+    let inside = false;
+    for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+      const [ax, ay] = outline[j];
+      const [bx, by] = outline[i];
+      if ((ay > y) !== (by > y) && x < ax + (bx - ax) * (y - ay) / (by - ay)) inside = !inside;
+    }
+    return inside;
+  }
+
+  function segmentsCross(start, end, a, b) {
+    const side = ([ax, ay], [bx, by], [x, y]) => (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+    return side(start, end, a) * side(start, end, b) < 0 && side(a, b, start) * side(a, b, end) < 0;
+  }
+
+  function lassoTouchesStroke(stroke, outline, bounds) {
+    const points = stroke.points ?? stroke;
+    const ink = inkBounds(points);
+    if (ink.right < bounds.left || ink.left > bounds.right || ink.bottom < bounds.top || ink.top > bounds.bottom) return false;
+    return points.some((end, i) => {
+      if (enclosedByLasso(end, outline)) return true;
+      if (!i) return false;
+      const start = points[i - 1];
+      return outline.some((b, j) => {
+        const a = outline[(j + outline.length - 1) % outline.length];
+        return segmentsCross(start, end, a, b);
+      });
+    });
   }
 
   function referenceSheet({ title, pdf, preview }) {
@@ -320,16 +404,26 @@
   }
 
   function themeField() {
-    const field = make("label", "exam-theme", "Screen color");
-    const select = make("select");
-    for (const [id, name] of Object.entries(options)) select.add(new Option(name, id));
-    select.value = visibleTheme();
-    select.addEventListener("change", () => {
-      document.documentElement.dataset.examTheme = select.value;
-      save("theme", select.value);
-    });
-    field.append(select);
-    return field;
+    const swatches = make("div", "exam-color-options");
+    swatches.setAttribute("role", "group");
+    swatches.setAttribute("aria-label", "Site color");
+    const label = make("span", "exam-color-label", "Site color");
+    label.setAttribute("aria-hidden", "true");
+    swatches.append(label);
+    const selected = visibleTheme();
+    for (const [id, name] of Object.entries(options)) {
+      const choice = button("", () => {
+        document.documentElement.dataset.examTheme = id;
+        save("theme", id);
+        for (const item of swatches.querySelectorAll("button")) pressed(item, item === choice);
+      }, "exam-color-option");
+      choice.dataset.color = id;
+      choice.title = name;
+      choice.setAttribute("aria-label", name);
+      pressed(choice, id === selected);
+      swatches.append(choice);
+    }
+    return swatches;
   }
 
   function pdfjs() {
@@ -469,15 +563,16 @@
       Object.values(read(exam.id + ".drawings", null) ?? {}).some(strokes => strokes.length));
   }
 
-  function examTourSteps(subject, exam, startTimerAfterTour) {
+  function examTourSteps(session) {
+    const { subject, exam, startTimerAfterTour, hasQuestionView, manualAnswerSheet } = session;
     const hasQuestions = Boolean(exam.questions.length || exam.answerSheet?.length);
     const hasMarkers = exam.questions.some(question => question.choices.some(choice => choice.marker));
     const tablet = usesTabletInput();
     const steps = [
       {
-        title: exam.questions.length ? "Change how you take the exam" : "Read the exam PDF",
+        title: hasQuestionView ? "Change how you take the exam" : "Read the exam PDF",
         target: ".exam-modes",
-        text: exam.questions.length
+        text: hasQuestionView
           ? "Choose Question by question to take the exam one question at a time. Your answers stay saved when you switch views."
           : "Scroll through the original exam pages. Exams with a question-by-question view show a second layout button at the top."
       },
@@ -485,18 +580,20 @@
         title: tablet ? "Take it like a paper exam" : "Write on the PDF",
         target: ".exam-drawing-tools, .exam-modes",
         text: (tablet
-          ? "In Scrollable PDF, use your stylus to write and your finger to scroll when Pen only is on."
+          ? "Open the dot beside Draw for Pen only. Use your stylus to write and your finger to scroll."
           : "In Scrollable PDF, turn on Draw to write with a mouse or stylus.") +
-          (hasMarkers ? " Circle an answer letter with the pen to select it." : "") +
+          (hasMarkers ? " Circle an answer letter to select it, or draw an X over it to cross it out." : "") +
           " Add a blank scrap page at the bottom of the PDF if you need more room."
       }
     ];
     if (hasQuestions) {
       steps.push({
-        title: "Find questions and save your place",
-        target: ".exam-actions",
-        text: "Use the question numbers to jump around. Bookmark a question you want to come back to." +
-          " On a smaller screen, open Questions & tools to find these controls."
+        title: manualAnswerSheet ? "Record your answers" : "Find questions and save your place",
+        target: manualAnswerSheet ? ".exam-manual-answer-sheet" : ".exam-actions",
+        text: manualAnswerSheet
+          ? "Use the answer sheet to record your choices for this scan. Open Questions & tools on a smaller screen to add more questions."
+          : "Use the question numbers to jump around. Bookmark a question you want to come back to." +
+            " On a smaller screen, open Questions & tools to find these controls."
       });
       if (subject.hintsManifest) {
         steps.push({
@@ -651,7 +748,7 @@
     };
     const open = () => {
       dismissScrollCue?.();
-      steps = examTourSteps(session.subject, session.exam, session.startTimerAfterTour);
+      steps = examTourSteps(session);
       step = 0;
       returnPosition = { x: window.scrollX, y: window.scrollY, toolsOpen: session.toolsOpen,
         sidebarY: session.sidebar?.scrollTop };
@@ -764,7 +861,8 @@
         const numbers = exam.questions.length ? exam.questions.filter(q => !q.openResponse).map(q => q.n) : exam.answerSheet ?? [];
         const written = exam.questions.filter(q => q.openResponse).length;
         const count = numbers.filter(n => String(progress[n]?.answer || "").trim()).length;
-        let description = numbers.length ? numbers.length + " questions" : "Original PDF · " + exam.pages.length + " pages";
+        let description = numbers.length ? numbers.length + " questions" : "PDF · " + exam.pages.length + " pages";
+        if (!exam.questions.length && !exam.answerSheet?.length) description += " · Manual answer sheet";
         if (written) description = numbers.length + " multiple choice";
         if (count) description = count + " of " + numbers.length + " answered";
         if (written) description += " · " + written + " open response";
@@ -844,12 +942,20 @@
   class ExamSession {
     constructor(subject, exam, mode) {
       this.subject = subject;
-      this.answerSheet = mode === "pdf" && Boolean(exam.answerSheet?.length);
       this.hasQuestionView = Boolean(exam.questions.length);
-      this.exam = this.answerSheet && !this.hasQuestionView ? {
+      const letters = "ABCDEFGHIJ";
+      this.manualAnswerSheet = mode === "pdf" && !this.hasQuestionView && !exam.answerSheet?.length;
+      this.answerSheet = mode === "pdf" && Boolean(this.manualAnswerSheet || exam.answerSheet?.length);
+      const lastAnswer = Math.max(4, ...Object.values(exam.answerKey ?? {}).flat().map(label => letters.indexOf(label)));
+      const sheetChoices = [...letters.slice(0, lastAnswer + 1)];
+      this.manualSheetKey = exam.id + ".manualQuestions";
+      this.exam = this.manualAnswerSheet ? {
+        ...exam,
+        questions: Array.from({ length: Math.max(1, read(this.manualSheetKey, 1)) }, (_, i) => this.manualQuestion(i + 1))
+      } : this.answerSheet && !this.hasQuestionView ? {
         ...exam,
         questions: exam.answerSheet.map(n => ({
-          n, choices: exam.answerKey[n] ? [...(Object.values(exam.answerKey ?? {}).includes("F") ? "ABCDEF" : "ABCDE")].map(label => ({ label })) : []
+          n, choices: exam.answerKey[n] ? sheetChoices.map(label => ({ label })) : []
         }))
       } : exam;
       this.mode = mode;
@@ -902,6 +1008,23 @@
     }
 
     get question() { return this.exam.questions[this.index]; }
+
+    manualQuestion(number) {
+      return { n: number, choices: [..."ABCDEFGHIJ"].map(label => ({ label })) };
+    }
+
+    addManualQuestion() {
+      if (this.submitted) return;
+      const index = this.exam.questions.length;
+      const number = index + 1;
+      this.exam.questions.push(this.manualQuestion(number));
+      this.questionKeys[number] = number;
+      const jump = button(number, () => this.goTo(index), "exam-jump");
+      this.jumpButtons.set(number, jump);
+      this.questionNav.append(jump);
+      save(this.manualSheetKey, number);
+      this.setIndex(index, { focus: true });
+    }
 
     progressFor(number) { return this.progress[this.questionKeys[number]] ?? {}; }
 
@@ -961,6 +1084,7 @@
       save(this.exam.id, this.progress);
       save(this.exam.id + ".submission", null);
       if (!this.isStudy) {
+        this.setLassoSelection(null);
         this.drawings = {};
         this.drawingHistory.length = 0;
         this.drawingRedo.length = 0;
@@ -997,6 +1121,7 @@
     renderResult(unsubmittedMessage = "") {
       this.submitButton.textContent = this.submitted ? "Submitted" : this.isStudy ? "Submit practice" : "Submit exam";
       this.submitButton.disabled = this.submitted;
+      if (this.addManualQuestionButton) this.addManualQuestionButton.disabled = this.submitted;
       if (this.exportActions) {
         this.exportActions.hidden = !this.submitted;
         if (!this.submitted) this.exportStatus.textContent = "";
@@ -1006,6 +1131,14 @@
       if (!this.submitted) {
         this.result.textContent = unsubmittedMessage;
         return;
+      }
+      const archivedAnswers = this.exam.archivedKey ?? this.exam.archivedSolutions;
+      if (archivedAnswers) {
+        const label = this.exam.archivedKey ? "Open archived answer key ↗" : "Open archived solutions ↗";
+        const key = link(label, archivedAnswers, "exam-original");
+        key.target = "_blank";
+        key.rel = "noopener";
+        this.reviewTools.append(key);
       }
       const results = this.exam.questions.map(q => this.grade(q.n)).filter(Boolean);
       if (this.mode === "pdf" && this.subject.explanationsManifest) {
@@ -1122,6 +1255,10 @@
     }
 
     goTo(index) {
+      if (this.manualAnswerSheet && !this.submitted && index === this.exam.questions.length) {
+        this.addManualQuestion();
+        return;
+      }
       if (index < 0 || index >= this.exam.questions.length) return;
       if (this.mobile.matches && this.toolsOpen) this.setToolsOpen(false);
       this.setIndex(index, { scroll: true, focus: true });
@@ -1154,8 +1291,10 @@
       this.content.dataset.tool = this.tool;
       this.content.toggleAttribute("data-pen-only", this.penOnly);
       if (this.drawButton) {
+        if (this.tool !== "lasso") this.setLassoSelection(null);
         pressed(this.drawButton, this.tool === "draw" || (this.penOnly && this.tool === "answer"));
         pressed(this.eraseButton, this.tool === "erase");
+        pressed(this.lassoButton, this.tool === "lasso");
       }
       if (!this.question) return;
       const record = this.record();
@@ -1191,7 +1330,8 @@
       this.renderDifficulty();
       this.renderExplanation();
       for (const el of this.previousButtons) el.disabled = this.index === 0;
-      for (const el of this.nextButtons) el.disabled = this.index === this.exam.questions.length - 1;
+      const canAddQuestion = this.manualAnswerSheet && !this.submitted;
+      for (const el of this.nextButtons) el.disabled = !canAddQuestion && this.index === this.exam.questions.length - 1;
       if (this.mode === "question") {
         for (const row of this.choiceControls ?? []) this.choiceState(row, this.question.n);
       } else {
@@ -1200,11 +1340,15 @@
             area.classList.toggle("is-current", n === this.question.n);
           }
           for (const row of page.hotspots) this.choiceState(row, row.question.n);
+          for (const { question, controls } of page.inlineAnswers ?? []) {
+            for (const row of controls) this.choiceState(row, question.n);
+          }
         }
         if (this.dockQuestion !== this.question) {
           this.dockQuestion = this.question;
           const needsDock = !this.question.openResponse && (this.answerSheet || this.largeButtons ||
-            !this.question.choices.length || this.question.choices.some(choice => !choice.marker));
+            !this.question.choices.length ||
+            (!this.question.pdfAnswerRow && this.question.choices.some(choice => !choice.marker)));
           this.dock.hidden = !needsDock;
           if (needsDock) {
             this.dockChoices = this.renderChoices(this.dock, this.question, true);
@@ -1456,7 +1600,9 @@
       });
       option("shortcuts", "Enable shortcuts");
       const list = make("dl");
-      const keys = [["A–E", "Choose an answer"], ["←  →", "Previous or next"], ["Shift+B", "Bookmark"]];
+      const lastLabel = this.exam.questions.reduce((last, question) =>
+        question.choices.reduce((max, choice) => choice.label > max ? choice.label : max, last), "E");
+      const keys = [["A–" + lastLabel, "Choose an answer"], ["←  →", "Previous or next"], ["Shift+B", "Bookmark"]];
       if (this.mode === "pdf") keys.push(["−  +  0", "Zoom out, in, fit"]);
       for (const [key, action] of keys) list.append(make("dt", "", key), make("dd", "", action));
       help.append(list);
@@ -1501,7 +1647,9 @@
       } else if (!event.shiftKey && !this.submitted && this.question.choices.some(c => c.label === letter)) {
         if (this.mode === "pdf" && !this.answerSheet) {
           const page = this.pages.get(this.question.page);
-          const choice = page?.hotspots.find(row => row.question === this.question && row.label === letter);
+          const inline = page?.inlineAnswers?.find(row => row.question === this.question);
+          const choice = page?.hotspots.find(row => row.question === this.question && row.label === letter) ??
+            inline?.controls.find(row => row.label === letter);
           choice?.select.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
           this.scrollAnchorY = window.scrollY;
         }
@@ -1682,6 +1830,13 @@
         this.exam.back ?? { label: "← " + subjectName(subject), href: subjectUrl(subject) }, this.isStudy);
       const keyNote = answerKeyNote(this.exam.answerKeyProvenance);
       if (keyNote) header.firstElementChild.append(keyNote);
+      if (this.exam.missingQuestions?.length) {
+        const numbers = this.exam.missingQuestions;
+        const label = numbers.length === 1 ? "Question " : "Questions ";
+        const verb = numbers.length === 1 ? " is" : " are";
+        header.firstElementChild.append(make("p", "exam-key-note",
+          label + numbers.join(", ") + verb + " missing from the archived PDF."));
+      }
 
       const toolbar = this.isStudy ? null : make("div", "exam-toolbar");
       this.toolbar = toolbar;
@@ -1704,14 +1859,13 @@
         original.target = "_blank";
         original.rel = "noopener";
         this.settings = make("div", "exam-settings");
-        this.settings.append(original, themeField());
+        this.settings.append(original);
         toolbar.append(modes);
         if (this.mode === "pdf") {
           toolbar.append(this.makeZoom());
           toolbar.append(this.makeDrawingTools());
         }
-        toolbar.append(this.makeTimer());
-        toolbar.append(this.settings);
+        toolbar.append(this.makeTimer(), themeField(), this.settings);
       }
       const layout = make("div", this.mode === "question" ? "exam-layout exam-layout-question" : "exam-layout");
       // A direct link can resume a running timer. Keep the tour available without interrupting it.
@@ -1733,6 +1887,7 @@
       this.tools = make("div", "exam-tools");
       this.tools.id = "exam-tools";
       const nav = make("nav", "exam-question-nav");
+      this.questionNav = nav;
       nav.setAttribute("aria-label", this.answerSheet ? "Choose a question on the answer sheet" : "Jump to a question");
       this.jumpButtons = new Map(this.exam.questions.map((question, index) => [
         question.n, button(question.n, () => this.goTo(index), "exam-jump")
@@ -1794,6 +1949,12 @@
       if (this.answerSheet) this.tools.append(make("h2", "", "Answer sheet"));
       if (subject.referenceSheet) this.tools.append(referenceSheet(subject.referenceSheet));
       this.tools.append(nav, this.makePaging());
+      if (this.manualAnswerSheet) {
+        const sheetActions = make("div", "exam-manual-answer-sheet");
+        this.addManualQuestionButton = button("Add question", () => this.addManualQuestion(), "exam-button");
+        sheetActions.append(this.addManualQuestionButton, make("p", "", "Match the printed question numbers. Next adds a question when you reach the end."));
+        this.tools.append(sheetActions);
+      }
       if (this.mode === "question" && subject.explanationsManifest) {
         this.explanationPanel = make("details", "exam-explanation");
         this.explanationPanel.hidden = true;
@@ -2044,9 +2205,11 @@
         return [];
       }
       const list = make("div", compact ? "exam-bubbles" : "exam-answer-list");
+      if (compact) list.style.setProperty("--answer-columns", Math.max(1, Math.min(6, question.choices.length)));
       const controls = question.choices.map(({ label, blocks }) => {
         const row = make("div", "exam-choice");
         const select = button("", () => {
+          if (compact && this.question !== question) this.setIndex(this.exam.questions.indexOf(question));
           if (compact && this.tool === "strike") this.strike(question, label);
           else this.choose(question, label);
         }, "exam-answer");
@@ -2181,6 +2344,7 @@
         wrapper.setAttribute("aria-label", "PDF page " + pageNumber);
         const anchors = new Map();
         const hotspots = [];
+        const inlineAnswers = [];
         const questions = this.exam.questions.filter(question => question.page === pageNumber);
         const bands = [];
         const canExpand = questions.length && questions.every(q => q.reviewSpace);
@@ -2202,6 +2366,16 @@
             rect.style.setProperty("--note-top", (bottom - y0) / width * 100 + "%");
             rect.style.setProperty("--note-indent", left / width * 100 + "%");
             band.append(print, rect);
+            if (question.pdfAnswerRow) {
+              const answers = make("div", "exam-inline-answers");
+              answers.setAttribute("role", "group");
+              answers.setAttribute("aria-label", "Answers for question " + question.n);
+              answers.append(make("span", "", "Question " + question.n));
+              const controls = make("div");
+              answers.append(controls);
+              inlineAnswers.push({ question, controls: this.renderChoices(controls, question, true) });
+              band.append(answers);
+            }
             wrapper.append(band);
             bands.push({ print, start, end, question });
           } else {
@@ -2270,7 +2444,7 @@
           wrapper.append(footer);
           bands.push({ print: footer, start, end: height });
         }
-        const page = { anchors, hotspots, wrapper, bands, width, height, questions };
+        const page = { anchors, hotspots, inlineAnswers, wrapper, bands, width, height, questions };
         page.drawingSurfaces = this.makeDrawingSurfaces(page);
         this.pages.set(pageNumber, page);
         this.paintDrawing(page, this.drawings[pageNumber] ?? []);
@@ -2399,6 +2573,12 @@
       };
       this.drawButton = control("Draw", () => this.toggleTool("draw"), "Draw on the exam PDF. Hold the end of a line to straighten it.");
       this.eraseButton = control("Erase", () => this.toggleTool("erase"), "Erase a drawn stroke");
+      this.lassoButton = control("Lasso", () => this.toggleTool("lasso"), "Loop around ink to select it, then drag to move it");
+      this.deleteLassoButton = control("Delete ink", () => this.deleteLassoSelection(), "Delete selected ink");
+      this.deleteLassoButton.classList.add("exam-lasso-delete");
+      this.deleteLassoButton.hidden = true;
+      const lassoControls = make("div", "exam-lasso-controls");
+      lassoControls.append(this.lassoButton, this.deleteLassoButton);
       const historyButton = (symbol, label, redo) => {
         const historyControl = control("", () => this.stepDrawingHistory(redo), label + " drawing change");
         historyControl.classList.add("exam-drawing-history-button");
@@ -2483,7 +2663,7 @@
         save("scribbleErase", check.checked);
       });
       scribble.prepend(check);
-      settings.append(sizes, colors, scribble);
+      settings.append(sizes, colors, palmRejection, scribble);
       drawControls.append(this.drawButton, sizeButton, settings);
       document.addEventListener("pointerdown", event => {
         if (!settings.hidden && !settings.contains(event.target) && !sizeButton.contains(event.target)) showSettings(false);
@@ -2494,7 +2674,7 @@
         showSettings(false);
         sizeButton.focus();
       }, { signal: this.life.signal });
-      group.append(drawControls, this.eraseButton, this.undoDrawingButton, this.redoDrawingButton, palmRejection);
+      group.append(drawControls, this.eraseButton, lassoControls, this.undoDrawingButton, this.redoDrawingButton);
       return group;
     }
 
@@ -2512,9 +2692,118 @@
     }
 
     paintDrawing(page, strokes) {
+      const selection = this.lassoSelection?.page === page ? this.lassoSelection : null;
       for (const { svg } of page.drawingSurfaces) {
-        svg.replaceChildren(...strokes.map(stroke => this.drawingPath(stroke)));
+        svg.replaceChildren(...strokes.map((stroke, index) => {
+          const path = this.drawingPath(stroke);
+          if (selection?.indices.has(index)) path.classList.add("exam-lasso-selected");
+          return path;
+        }));
+        if (selection) {
+          const { left, top, right, bottom } = selection.bounds;
+          const outline = document.createElementNS(svg.namespaceURI, "rect");
+          outline.setAttribute("class", "exam-lasso-boundary");
+          outline.setAttribute("x", left - 4);
+          outline.setAttribute("y", top - 4);
+          outline.setAttribute("width", right - left + 8);
+          outline.setAttribute("height", bottom - top + 8);
+          svg.append(outline);
+        }
       }
+    }
+
+    setLassoSelection(selection) {
+      const previous = this.lassoSelection;
+      if (!previous && !selection) return;
+      this.lassoSelection = selection;
+      this.deleteLassoButton.hidden = !selection;
+      if (previous && previous.page !== selection?.page) {
+        this.paintDrawing(previous.page, this.drawings[previous.number] ?? []);
+      }
+      if (selection) this.paintDrawing(selection.page, this.drawings[selection.number] ?? []);
+    }
+
+    deleteLassoSelection() {
+      const selection = this.lassoSelection;
+      if (!selection) return;
+      const { number, page, indices } = selection;
+      const kept = this.drawings[number].filter((_, index) => !indices.has(index));
+      this.setLassoSelection(null);
+      this.commitDrawing(number, kept);
+      this.paintDrawing(page, kept);
+      this.updateDrawingHistoryControls();
+      this.lassoButton.focus({ preventScroll: true });
+      this.live.textContent = "Selected ink deleted.";
+    }
+
+    beginLasso(gesture, point) {
+      const selection = this.lassoSelection;
+      if (selection?.page === gesture.page) {
+        const { left, right, top, bottom } = selection.bounds;
+        const [x, y] = point;
+        const margin = 8 / gesture.pixelsPerPoint;
+        if (x >= left - margin && x <= right + margin && y >= top - margin && y <= bottom + margin) {
+          const elements = gesture.page.drawingSurfaces.flatMap(({ svg }) =>
+            [...svg.querySelectorAll(".exam-lasso-selected, .exam-lasso-boundary")]);
+          gesture.lassoMove = { selection, start: point, elements, dx: 0, dy: 0 };
+          return;
+        }
+      }
+      this.setLassoSelection(null);
+      gesture.points.push(point);
+      gesture.paths = gesture.page.drawingSurfaces.map(({ svg }) => {
+        const path = this.path([point, point]);
+        path.setAttribute("class", "exam-lasso-trace");
+        return svg.appendChild(path);
+      });
+    }
+
+    updateLasso(gesture, point) {
+      const move = gesture.lassoMove;
+      if (!move) {
+        gesture.points.push(point);
+        return;
+      }
+      const { left, right, top, bottom } = move.selection.bounds;
+      const { width, height } = gesture.page;
+      move.dx = Math.max(-left, Math.min(width - right, point[0] - move.start[0]));
+      move.dy = Math.max(-top, Math.min(height - bottom, point[1] - move.start[1]));
+      for (const element of move.elements) element.setAttribute("transform", "translate(" + move.dx + " " + move.dy + ")");
+    }
+
+    finishLasso(gesture) {
+      const { number, page, points, strokes, pixelsPerPoint, lassoMove } = gesture;
+      if (lassoMove) {
+        const { selection, dx, dy } = lassoMove;
+        const { bounds, indices } = selection;
+        if (Math.hypot(dx, dy) * pixelsPerPoint < 2) {
+          this.paintDrawing(page, strokes);
+          return;
+        }
+        const moved = strokes.map((stroke, index) => indices.has(index)
+          ? { width: stroke.width, color: stroke.color, points: (stroke.points ?? stroke).map(([x, y]) => [x + dx, y + dy]) }
+          : stroke);
+        this.commitDrawing(number, moved);
+        this.setLassoSelection({ number, page, indices,
+          bounds: { left: bounds.left + dx, right: bounds.right + dx, top: bounds.top + dy, bottom: bounds.bottom + dy } });
+        this.live.textContent = "Selected ink moved.";
+        return;
+      }
+      const bounds = inkBounds(points);
+      const largeEnough = points.length >= 3 &&
+        Math.min(bounds.right - bounds.left, bounds.bottom - bounds.top) * pixelsPerPoint >= 6;
+      const indices = new Set();
+      if (largeEnough) {
+        strokes.forEach((stroke, i) => { if (lassoTouchesStroke(stroke, points, bounds)) indices.add(i); });
+      }
+      if (!indices.size) {
+        this.paintDrawing(page, strokes);
+        if (largeEnough) this.live.textContent = "No ink selected.";
+        return;
+      }
+      const selectedPoints = [...indices].flatMap(i => strokes[i].points ?? strokes[i]);
+      this.setLassoSelection({ number, page, indices, bounds: inkBounds(selectedPoints) });
+      this.live.textContent = "Ink selected. Drag to move it or use Delete ink.";
     }
 
     drawingPath(stroke) {
@@ -2551,6 +2840,7 @@
       const to = redo ? this.drawingHistory : this.drawingRedo;
       const edit = from.pop();
       if (!edit) return;
+      this.setLassoSelection(null);
       const { number, stroke, previous, next } = edit;
       const current = this.drawings[number] ?? [];
       let strokes = redo ? next : previous;
@@ -2565,6 +2855,7 @@
     bindDrawing() {
       let gesture;
       let holdTimer;
+      let previousSlash;
       const scheduleDrawingHold = () => {
         const current = gesture;
         if (current.tool !== "draw" || current.straightened) return;
@@ -2575,7 +2866,7 @@
         clearTimeout(holdTimer);
         if (current.points.length < 3) return;
         holdTimer = setTimeout(() => {
-          const drawing = current.autoPen ? this.penOnly && this.tool !== "erase" : this.tool === "draw";
+          const drawing = current.autoPen ? this.penOnly && !["erase", "lasso"].includes(this.tool) : this.tool === "draw";
           if (gesture !== current || !drawing) return;
           const { number, page, points, pixelsPerPoint, strokes } = current;
           if (isRoughlyStraight(points, pixelsPerPoint)) {
@@ -2593,12 +2884,12 @@
           const wide = sweeps.some(sweep => {
             const [startX, startY] = sweep[0];
             const [endX, endY] = sweep.at(-1);
-            return Math.hypot(endX - startX, endY - startY) * pixelsPerPoint >= 120;
+            return Math.hypot(endX - startX, endY - startY) * pixelsPerPoint >= 76;
           });
           const regions = wide ? scribbleFillRegions(sweeps) : [];
           const requiredHits = wide ? 1 : 2;
           const kept = strokes.filter(stroke =>
-            (!regions.length || !strokeInsideScribble(stroke, regions)) &&
+            !strokeInsideScribble(stroke, regions, pixelsPerPoint) &&
             !scribbleHits(stroke, sweeps, pixelsPerPoint, requiredHits));
           const erased = strokes.length - kept.length;
           if (!erased) return;
@@ -2629,7 +2920,9 @@
       const apply = event => {
         const { page, tool, strokes, points } = gesture;
         const { point, radius } = pointOnPage(event, page);
-        if (gesture.straightened) {
+        if (tool === "lasso") {
+          this.updateLasso(gesture, point);
+        } else if (gesture.straightened) {
           points[1] = snapLineEndpoint(points[0], point);
         } else if (tool === "draw") {
           const previous = points.at(-1);
@@ -2647,10 +2940,10 @@
         const autoPen = this.penOnly && event.pointerType === "pen";
         let surface;
         if (autoPen) {
-          if (event.target.closest(".exam-response, .exam-pdf-explanation, a")) return;
+          if (event.target.closest(".exam-response, .exam-pdf-explanation, .exam-inline-answers, a")) return;
           const paper = event.target.closest(".exam-pdf-print, .exam-pdf-page");
           surface = paper?.querySelector(":scope > .exam-drawing-surface");
-        } else if (!this.penOnly && (this.tool === "draw" || this.tool === "erase")) {
+        } else if (!this.penOnly && ["draw", "erase", "lasso"].includes(this.tool)) {
           surface = event.target.closest(".exam-drawing-surface");
         }
         if (!surface) return;
@@ -2659,12 +2952,17 @@
         const page = this.pages.get(number);
         surface.setPointerCapture(event.pointerId);
         this.updateDrawingHistoryControls(true);
-        const tool = this.tool === "erase" ? "erase" : "draw";
-        gesture = { id: event.pointerId, number, page, tool, autoPen,
+        this.deleteLassoButton.disabled = true;
+        const tool = ["erase", "lasso"].includes(this.tool) ? this.tool : "draw";
+        gesture = { id: event.pointerId, number, page, tool, autoPen, started: performance.now(),
           strokes: this.drawings[number] ?? [], points: [], paths: [],
           width: penSizes[this.penSize] ?? penSizes.Medium,
           color: this.penColor,
           pixelsPerPoint: surface.getBoundingClientRect().width / page.width };
+        if (tool === "lasso") {
+          this.beginLasso(gesture, pointOnPage(event, page).point);
+          return;
+        }
         apply(event);
         if (tool !== "erase") {
           const point = gesture.points[0];
@@ -2697,7 +2995,10 @@
       });
       const finish = event => {
         if (gesture?.id !== event.pointerId) return;
+        const preceding = previousSlash;
+        previousSlash = null;
         clearTimeout(holdTimer);
+        this.deleteLassoButton.disabled = false;
         if (gesture.scribbleErased) {
           gesture = null;
           this.updateDrawingHistoryControls();
@@ -2707,28 +3008,62 @@
           apply(event);
           updatePreview();
         }
-        const { number, page, tool, points, strokes, width, color, pixelsPerPoint } = gesture;
+        const finished = gesture;
+        const { number, page, tool, points, strokes, width, color, pixelsPerPoint } = finished;
         gesture = null;
         this.updateDrawingHistoryControls();
-        if (event.type !== "pointerup") {
+        if (event.type !== "pointerup" || (tool === "lasso" && this.tool !== "lasso")) {
           this.paintDrawing(page, this.drawings[number] ?? []);
           return;
         }
-        const choice = tool === "draw" && !this.submitted && circledChoice(page, points, pixelsPerPoint);
+        if (tool === "lasso") {
+          this.finishLasso(finished);
+          this.updateDrawingHistoryControls();
+          return;
+        }
+        const canMark = tool === "draw" && !this.submitted;
+        const circled = canMark && circledChoice(page, points, pixelsPerPoint);
+        const slash = canMark && !circled ? answerSlash(page, points, pixelsPerPoint) : null;
+        const crossed = slash && preceding?.choice === slash.choice && preceding.slope !== slash.slope &&
+          finished.started - preceding.finished <= 1800 && strokes.at(-1) === preceding.ink &&
+          this.drawingHistory.at(-1)?.stroke === preceding.ink &&
+          segmentsCross(preceding.start, preceding.end, slash.start, slash.end);
+        const choice = circled || (crossed && slash.choice);
         if (choice) {
-          this.paintDrawing(page, strokes);
+          const kept = crossed ? strokes.slice(0, -1) : strokes;
+          if (crossed) {
+            this.drawingHistory.pop();
+            this.savePageDrawing(number, kept);
+            this.updateDrawingHistoryControls();
+          }
+          this.paintDrawing(page, kept);
           this.setIndex(this.exam.questions.indexOf(choice.question));
-          if (this.progressFor(choice.question.n).answer !== choice.label) this.choose(choice.question, choice.label);
-          this.live.textContent = "Question " + choice.question.n + ", " + choice.label + " selected.";
+          const record = this.progressFor(choice.question.n);
+          if (circled) {
+            if (record.answer !== choice.label) this.choose(choice.question, choice.label);
+          } else if (!record.strikes?.includes(choice.label)) this.strike(choice.question, choice.label);
+          this.live.textContent = "Question " + choice.question.n + ", " + choice.label +
+            (circled ? " selected." : " crossed out.");
           return;
         }
         if (tool === "erase") this.commitDrawing(number, strokes);
-        else this.commitDrawing(number, [...strokes, { points, width, color }], true);
+        else {
+          const ink = { points, width, color };
+          this.commitDrawing(number, [...strokes, ink], true);
+          if (slash) previousSlash = { ...slash, ink, finished: performance.now() };
+        }
         this.updateDrawingHistoryControls();
       };
       for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
         this.content.addEventListener(type, finish);
       }
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || event.defaultPrevented || this.tool !== "lasso" ||
+            root.querySelector("dialog[open]") || event.target.closest?.("input, textarea, select")) return;
+        event.preventDefault();
+        if (this.lassoSelection) this.setLassoSelection(null);
+        else this.toggleTool("lasso");
+      }, { signal: this.life.signal });
     }
 
     path(points) {

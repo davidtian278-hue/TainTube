@@ -10,7 +10,9 @@ const inkColors = {
   blue: "#215db4",
   red: "#b3323b",
   purple: "#7037a6",
-  orange: "#af520a"
+  orange: "#af520a",
+  // White ink needs contrast on the original paper in the downloaded PDF.
+  white: "#102e55"
 };
 
 function drawInk(page, strokes, toPdfPoint) {

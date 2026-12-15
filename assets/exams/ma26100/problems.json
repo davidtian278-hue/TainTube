@@ -2361,8 +2361,13 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma26100/raw/26100e1-f1999.pdf",
-    "promptText": "11. (a) Complete the following deﬁnition of fy at (0, 0):\nfy(0, 0) = lim\nh→0\n(\nx+y3\n(x, y)̸ = (0, 0)\n3x2+4y2 ,\n, compute fy(0, 0) by evaluating the\n(b) If f(x, y) =\n0,\n(x, y) = (0, 0)\nabove limit.\nfy(0, 0) =",
-    "choices": [],
+    "promptText": "11. (a) Complete the following deﬁnition of fy at (0, 0):\nfy(0, 0) = lim\nh→0\n(\nx+y3\n(x, y)̸ = (0, 0)\n3x2+4y2 ,\n, compute fy(0, 0) by evaluating the\n0,\n(x, y) = (0, 0)\nabove limit.\nfy(0, 0) =",
+    "choices": [
+      {
+        "label": "B",
+        "text": "If f(x, y) ="
+      }
+    ],
     "correctAnswer": null
   },
   {
@@ -7407,11 +7412,15 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma26100/raw/26100e2-f2015.pdf",
-    "promptText": "Problem 4: Evaluate\nZZ\ne−x2−y2dA\nD\nwhere D is the region inside the disk x2+y2 ≤1, to the right of y = −x,\nand above the x axis.\n2 (1 −1\ne)\n8 (1 −1\ne)\n8 (1 −1\ne)\n8 (1 −e)\n2 (1 −e)",
+    "promptText": "Problem 4: Evaluate\nZZ\ne−x2−y2dA\nD\nwhere D is the region inside the disk x2+y2 ≤1, to the right of y = −x,\nand above the x axis.\n2 (1 −1\n8 (1 −1\n8 (1 −1\n8 (1 −e)\n2 (1 −e)",
     "choices": [
       {
         "label": "A",
         "text": "π"
+      },
+      {
+        "label": "E",
+        "text": ""
       },
       {
         "label": "B",
@@ -7424,10 +7433,6 @@
       {
         "label": "D",
         "text": "3π"
-      },
-      {
-        "label": "E",
-        "text": "π"
       }
     ],
     "correctAnswer": "C"
@@ -26876,8 +26881,21 @@
     ],
     "problemPdf": null,
     "examPdf": "assets/exams/ma26100/raw/26100e2-s2001.pdf",
-    "promptText": "9. Let D be the solid region above the upper nappe of the cone z2 = x2 + y2 and below\n(30)\nthe sphere x2 + y2 + z2 = 18. If⃗F(x, y, z) = 3x2⃗i +⃗j + 1\n2 z2⃗k, express the triple\nZZZ\ndiv⃗F dV as an iterated triple integral in (a) rectangular coordinates,\nintegral\nD\n(b) cylindrical coordinates, and (c) spherical coordinates. (Include the limits of inte-\ngration.)\n(a) Rectangular coordinates\n(b) Cylindrical coordinates\n(c) Spherical coordinates",
-    "choices": [],
+    "promptText": "9. Let D be the solid region above the upper nappe of the cone z2 = x2 + y2 and below\n(30)\nthe sphere x2 + y2 + z2 = 18. If⃗F(x, y, z) = 3x2⃗i +⃗j + 1\n2 z2⃗k, express the triple\nZZZ\ndiv⃗F dV as an iterated triple integral in (a) rectangular coordinates,\nintegral\nD\ngration.)",
+    "choices": [
+      {
+        "label": "B",
+        "text": "cylindrical coordinates, and (c) spherical coordinates. (Include the limits of inte-"
+      },
+      {
+        "label": "A",
+        "text": "Rectangular coordinates"
+      },
+      {
+        "label": "C",
+        "text": "Spherical coordinates"
+      }
+    ],
     "correctAnswer": null
   },
   {

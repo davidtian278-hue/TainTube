@@ -8,20 +8,23 @@ import json
 import re
 import unicodedata
 from itertools import groupby
-from math import ceil
+from math import ceil, floor
 from pathlib import Path
 
 import pymupdf as pdf
 from PIL import Image
 from exam_graphs import describe_graphs
 from exam_latex import format_inline_row, page_math, typeset
+from exam_printed_choices import CHOICE_ROWS, repair_printed_choices
 from exam_responses import OPEN_RESPONSES
+from exam_scan_16200fe_f2007 import EXAM_ID as CALCULUS_II_SCAN, KEY as CALCULUS_II_KEY, scan_questions
 from exam_source_repairs import apply_source_repair
 from exam_transcriptions import TRANSCRIPTIONS, choice_text, display, format_question_math, math
 
 ARCHIVES = Path("assets/exams")
 QUESTION = re.compile(r"^(?:Problem\s+)?(\d{1,2})[.:)]\s*")
-CHOICE = re.compile(r"^(?:⃝\s*([A-Fa-f])|\(([A-Fa-f])\)|([A-Fa-f])[.)])(?=\s|$|[^a-zA-Z])\s*")
+ANSWER_LABELS = "ABCDEFGHIJ"
+CHOICE = re.compile(r"^(?:⃝\s*([A-Ja-f])|\(([A-Ja-f])\)|([A-Ja-f])[.)])(?=\s|$|[^a-zA-Z])\s*")
 SCAN_CHOICE = re.compile(r"^[({]?([A-Ea-e])[.)}](?:\s*|$)")
 NUMBER_LIST_PROSE = re.compile(
     r"[-−]?\d+(?:\.\d+)?(?:,\s*[-−]?\d+(?:\.\d+)?)*\s+"
@@ -111,9 +114,15 @@ def inside(rect, region):
     return region.contains((rect.tl + rect.br) / 2)
 
 
+def _has_cmex(span):
+    return "CMEX" in span["font"].upper() or (
+        span["text"].strip() == "Z" and (span["bbox"][3] - span["bbox"][1]) >= span["size"] * 1.9
+    )
+
+
 def simple_line(line):
     rect, text, spans = line
-    if INVALID.search(text) or any("CMEX" in s["font"] for s in spans):
+    if INVALID.search(text) or any(_has_cmex(s) for s in spans):
         return False
     # A row with small, vertically shifted glyphs needs the original equation.
     return max(s["origin"][1] for s in spans) - min(s["origin"][1] for s in spans) < 1.25
@@ -122,11 +131,11 @@ def simple_line(line):
 def figure_boxes(page):
     images = [pdf.Rect(info["bbox"]) for info in page.get_image_info()
               if info["width"] > 32 and info["height"] > 32]
-    paths = [r for r in page.cluster_drawings(x_tolerance=6, y_tolerance=6)
+    paths = [r for r in page.cluster_drawings(x_tolerance=3, y_tolerance=3)
              if r.width >= 35 and r.height >= 17]
     boxes = []
     for candidate in paths:
-        overlaps = [r for r in boxes if r.intersects(expand(candidate, 3, 4))]
+        overlaps = [r for r in boxes if r.intersects(expand(candidate, 3, 1.5))]
         boxes = [r for r in boxes if r not in overlaps] + [union(overlaps + [candidate])]
     return images + boxes
 
@@ -136,12 +145,22 @@ def _normalize_span_text(text):
 
 
 def _strip_prefix_spans(spans, strip_pattern, glyphs=None, row_rect=None):
-    raw = "".join(_normalize_span_text(s["text"]) for s in spans)
+    pieces = []
+    is_gap_space = []
+    for idx_s, s in enumerate(spans):
+        if idx_s > 0 and s["bbox"][0] - spans[idx_s - 1]["bbox"][2] > 1.4:
+            pieces.append(" ")
+            is_gap_space.append(True)
+        norm = _normalize_span_text(s["text"])
+        pieces.append(norm)
+        is_gap_space.extend([False] * len(norm))
+    raw = "".join(pieces)
     stripped_leading = len(raw) - len(raw.lstrip())
     match = strip_pattern.match(raw[stripped_leading:])
     if not match:
         return spans, None
-    drop_chars = stripped_leading + len(match.group(0))
+    drop_raw = stripped_leading + len(match.group(0))
+    drop_chars = sum(1 for k in range(drop_raw) if not is_gap_space[k])
     remaining = []
     consumed = 0
     strip_x1 = None
@@ -191,7 +210,7 @@ def _row_is_pure_math_display(spans, row_rect, region):
     max_size = max((s["size"] for s in spans), default=0)
     plain_upright = " ".join(
         _normalize_span_text(s["text"]) for s in spans
-        if s["size"] >= max_size * .88 and "CMMI" not in s["font"] and "CMSY" not in s["font"] and "CMEX" not in s["font"]
+        if s["size"] >= max_size * .88 and "CMMI" not in s["font"].upper() and "CMSY" not in s["font"].upper() and not _has_cmex(s)
     ).strip()
     words = [w for w in re.findall(r"[A-Za-z]{2,}", plain_upright) if w not in {"sin", "cos", "tan", "cot", "sec", "csc",
              "sinh", "cosh", "tanh", "log", "ln", "exp", "lim", "arctan", "arcsin", "arccos", "det"}]
@@ -240,7 +259,7 @@ def reading_blocks(lines, figures, region, strip=None, source_math=None):
             and row_rect.y0 - 5 <= bar[2] <= row_rect.y1 + 5
             for bar in bars
         )
-        has_invalid = bool(INVALID.search(clean) or any("CMEX" in s["font"] for s in row_spans))
+        has_invalid = bool(INVALID.search(clean) or any(_has_cmex(s) for s in row_spans) or "√" in clean)
         if has_bar or has_invalid or _row_is_pure_math_display(row_spans, row_rect, region):
             expanded = expand(row_rect, 3, 4) & region
             if strip_x1 is not None:
@@ -367,7 +386,7 @@ def choice_markers(lines, region, labels, scanned):
     return markers
 
 
-def choice_regions(markers, region, figures):
+def choice_regions(markers, region, figures, lines=None):
     bands = []
     for label, rect in sorted(markers.items(), key=lambda entry: (entry[1].y0, entry[1].x0)):
         if bands and abs(rect.y0 - bands[-1][0][1].y0) < 8:
@@ -379,31 +398,112 @@ def choice_regions(markers, region, figures):
         if not inside(figure, region):
             continue
         hit_bands = [b for b in bands if figure.y0 < max(r.y1 for _, r in b) + 2 and figure.y1 > min(r.y0 for _, r in b) - 2]
-        if len(hit_bands) >= 2 and all(figure.x0 > max(r.x1 for _, r in b) for b in hit_bands):
+        if (len(hit_bands) >= 2
+                and all(len(b) == 1 and figure.x0 > b[0][1].x1 for b in hit_bands)
+                and max(b[0][1].x0 for b in hit_bands) - min(b[0][1].x0 for b in hit_bands) <= 40):
             shared_figures.append(figure)
     areas = {}
+    prev_bottom = None
     for index, band in enumerate(bands):
         band.sort(key=lambda entry: entry[1].x0)
         raw_top = min(r.y0 for _, r in band)
+        curr_y1 = max(r.y1 for _, r in band)
         if index:
             prev_y1 = max(r.y1 for _, r in bands[index - 1])
-            top = prev_y1 + (raw_top - prev_y1) * .22 if raw_top > prev_y1 else (prev_y1 + raw_top) / 2
+            default_top = prev_y1 + (raw_top - prev_y1) * .22 if raw_top > prev_y1 else (prev_y1 + raw_top) / 2
+            top = prev_bottom if prev_bottom is not None else default_top
         else:
             top = raw_top - 9
+            if lines:
+                band_x0 = min(r.x0 for _, r in band)
+                # Expand top upward for tall integrals/fractions on the first choice band
+                # without crossing back into prompt text above.
+                above_prompt_y1 = max(
+                    (r.y1 for r, _, _ in lines
+                     if region.y0 <= r.y0 and r.y1 < raw_top - 12 and r.x0 < band_x0 + 40),
+                    default=region.y0,
+                )
+                tall_upper = [
+                    r.y0 for r, _, spans in lines
+                    if r.x0 >= band_x0 - 3 and r.y0 < top and r.y1 >= raw_top - 5
+                    and r.y0 >= above_prompt_y1 + 6
+                    and (_has_cmex_list := any(_has_cmex(s) for s in spans)
+                         or max((s["size"] for s in spans), default=0) < 9.5)
+                ]
+                if tall_upper:
+                    top = min(top, min(tall_upper) - 2.0)
         bottom = region.y1
         if index + 1 < len(bands):
-            curr_y1 = max(r.y1 for _, r in band)
             next_y0 = min(r.y0 for _, r in bands[index + 1])
             bottom = curr_y1 + (next_y0 - curr_y1) * .22 if next_y0 > curr_y1 else (curr_y1 + next_y0) / 2
+            if lines and next_y0 > curr_y1 + 6:
+                band_last_y1 = curr_y1
+                for col, (_, mark) in enumerate(band):
+                    col_left = max(region.x0, mark.x0 - 3)
+                    col_right = band[col + 1][1].x0 - 5 if col + 1 < len(band) else region.x1
+                    for sf in shared_figures:
+                        if sf.y0 < next_y0 and sf.y1 > raw_top and sf.x0 > mark.x1:
+                            col_right = min(col_right, sf.x0 - 6)
+                    col_lines = sorted(
+                        ((r, spans) for r, _, spans in lines
+                         if col_left - 2 <= r.x0 < col_right and r.y0 >= raw_top - 2 and r.y1 < next_y0 - 1
+                         and not any(inside(r, sf) for sf in shared_figures)),
+                        key=lambda item: (item[0].y0, item[0].x0),
+                    )
+                    last_y1 = max([curr_y1] + [r.y1 for r, _ in col_lines if r.y0 <= curr_y1 + 1.5])
+                    for r, spans in col_lines:
+                        if r.y0 <= curr_y1 - 2:
+                            continue
+                        gap_prev = r.y0 - last_y1
+                        gap_next = next_y0 - r.y1
+                        tall_next = (
+                            (any(_has_cmex(s) for s in spans)
+                             or max((s["size"] for s in spans), default=0) < 9.5)
+                            and gap_next <= 5.5
+                        )
+                        if not tall_next and gap_prev <= 6.5 and gap_prev <= gap_next + 2.5:
+                            last_y1 = max(last_y1, r.y1)
+                    band_last_y1 = max(band_last_y1, last_y1)
+                if band_last_y1 > curr_y1 + 1:
+                    bottom = max(bottom, min(next_y0 - 1.5, band_last_y1 + 2.0))
+        prev_bottom = bottom
         for column, (label, mark) in enumerate(band):
             right = band[column + 1][1].x0 - 5 if column + 1 < len(band) else region.x1
             for sf in shared_figures:
                 if sf.y0 < bottom and sf.y1 > top and sf.x0 > mark.x1:
                     right = min(right, sf.x0 - 6)
-            area = pdf.Rect(max(region.x0, mark.x0 - 3), max(region.y0, top), max(mark.x1 + 1, right), bottom)
-            near = [figure for figure in figures if figure not in shared_figures and mark.x0 < figure.x0 < right
-                    and figure.y0 < mark.y1 and figure.y1 > mark.y0]
-            areas[label] = union([area, *(expand(r, 5, 5) for r in near)]) & region
+            areas[label] = pdf.Rect(max(region.x0, mark.x0 - 3), max(region.y0, top), max(mark.x1 + 1, right), bottom)
+    # Assign each choice-specific figure exclusively to its single best-matching choice.
+    fig_owner = {}
+    band_bounds = {}
+    for index, band in enumerate(bands):
+        b_top = min(areas[lbl].y0 for lbl, _ in band)
+        b_bot = max(areas[lbl].y1 for lbl, _ in band)
+        for lbl, mark in band:
+            band_bounds[lbl] = (b_top, b_bot, mark)
+    for fig in figures:
+        if fig in shared_figures or not inside(fig, region):
+            continue
+        fig_cx = (fig.x0 + fig.x1) / 2
+        best = None
+        for lbl, (b_top, b_bot, mark) in band_bounds.items():
+            # Figure must either lie to the right of the marker or wrap beneath/around its center.
+            if fig.x1 <= mark.x0 - 15:
+                continue
+            overlaps_mark_y = fig.y0 <= mark.y1 + 4 and fig.y1 >= mark.y0 - 4
+            below_mark_in_band = fig.y0 >= mark.y0 - 6 and fig.y0 <= b_bot + 12 and fig.y1 <= b_bot + 25
+            if not (overlaps_mark_y or below_mark_in_band):
+                continue
+            v_pen = 0.0 if overlaps_mark_y else max(0.0, fig.y0 - mark.y1) * 0.5
+            h_pen = 0.0 if fig.x0 <= mark.x1 + 10 <= fig.x1 + 10 else max(0.0, fig.x0 - mark.x1)
+            mark_cx = (mark.x0 + mark.x1) / 2
+            score = (0 if overlaps_mark_y else 1, v_pen + h_pen, abs(fig_cx - mark_cx))
+            if best is None or score < best[0]:
+                best = (score, lbl)
+        if best is not None:
+            fig_owner.setdefault(best[1], []).append(fig)
+    for lbl, figs in fig_owner.items():
+        areas[lbl] = union([areas[lbl], *(expand(f, 5, 5) for f in figs)]) & region
     return areas, shared_figures
 
 
@@ -411,15 +511,18 @@ def build_question(exam_id, problem, page, lines, figures, scanned, source_math)
     region = problem["region"]
     number = problem["problemNumber"]
     choices = {c["label"]: c["text"] for c in problem.get("choices", [])}
-    has_f = any(c.get("label") == "F" for c in problem.get("choices", [])) or any(
-        (m := CHOICE.match(t)) and next(g for g in m.groups() if g).upper() == "F"
-        for r, t, _ in lines if inside(r, region) and r.x0 >= 36
-    )
+    labels = []
+    markers = {}
     if scanned or problem.get("questionType") == "multiple-choice":
-        labels = list("ABCDEF" if has_f else "ABCDE")
-    else:
-        labels = []
-    markers = choice_markers(lines, region, labels, scanned)
+        detected = choice_markers(lines, region, ANSWER_LABELS, scanned)
+        labels = list("ABCDE")
+        # Require a consecutive run so a Roman numeral I in the prompt
+        # cannot create extra answer choices on its own.
+        for label in ANSWER_LABELS[5:]:
+            if label not in detected and label not in choices:
+                break
+            labels.append(label)
+        markers = {label: marker for label, marker in detected.items() if label in labels}
     manual_markers = SOURCE_MARKERS.get(problem.get("id"), {})
     markers.update({label: pdf.Rect(bounds) for label, bounds in manual_markers.items()})
     if scanned:
@@ -429,10 +532,14 @@ def build_question(exam_id, problem, page, lines, figures, scanned, source_math)
         for label, rect in markers.items():
             center = (rect.y0 + rect.y1) / 2
             markers[label] = pdf.Rect(rect.x0, center - 6, min(rect.x1, rect.x0 + 16), center + 6)
-    areas, shared_figures = choice_regions(markers, region, figures)
+    areas, shared_figures = choice_regions(markers, region, figures, lines)
     start = min((r.y0 for r in areas.values()), default=region.y1)
-    # A graphic can start above its letter. The option's crop ends the prompt.
-    prompt_region = pdf.Rect(region.x0, region.y0, region.x1, start)
+    min_choice_x0 = min((r.x0 for r in areas.values()), default=region.x1)
+    # Two-column layouts place choices in a right column beside the left-column prompt.
+    if areas and start < problem["top"] + 18 and min_choice_x0 > region.x0 + 180:
+        prompt_region = pdf.Rect(region.x0, region.y0, min_choice_x0 - 5, region.y1)
+    else:
+        prompt_region = pdf.Rect(region.x0, region.y0, region.x1, start)
     fallback = bool(labels and len(markers) < (5 if scanned else 4))
     if fallback:
         prompt_region = region
@@ -476,7 +583,11 @@ def build_question(exam_id, problem, page, lines, figures, scanned, source_math)
                         body = [entry for entry in body if inside(entry[0], area)]
                         break
                 has_figure = any(inside(figure, area) for figure in figures if figure not in shared_figures)
-                label_pattern = re.compile(rf"^{label}[.)]?\s+") if label in manual_markers else CHOICE
+                label_pattern = (
+                    re.compile(rf"^{label}[.)]?\s+")
+                    if label in manual_markers
+                    else re.compile(rf"^(?:⃝\s*{label}|\({label}\)|{label}[.)])(?=\s|$|[^a-zA-Z])\s*", re.I)
+                )
                 sentence = label_pattern.sub("", body[0][1], count=1) if len(body) == 1 else ""
                 plain_prose = bool(NUMBER_LIST_PROSE.fullmatch(sentence))
                 latex = typeset(source_math, area, marker) if source_math and not has_figure and not plain_prose else None
@@ -500,7 +611,8 @@ def build_question(exam_id, problem, page, lines, figures, scanned, source_math)
                     if crop[1] <= marker.y0 and crop[3] >= marker.y1 and abs(crop[0] - marker.x0) <= 4:
                         crop[0] = round(marker.x1 + 1, 2)
         if not blocks and not fallback and choices.get(label) and choices[label] != "(graph)":
-            blocks = [choices[label]]
+            stripped_choice = CHOICE.sub("", choices[label], count=1).strip()
+            blocks = [stripped_choice] if stripped_choice else []
         if blocks or marker or fallback:
             output.append({"label": label, "blocks": blocks, **({"marker": box(marker)} if marker else {})})
 
@@ -718,6 +830,24 @@ def complete_answer_excerpts(page, questions):
                 prompt.pop()
 
 
+def tighten_choice_targets(choices, ink):
+    """Trim each existing answer region to its own printed content."""
+    for choice in choices:
+        if "target" not in choice:
+            continue
+        target = pdf.Rect(choice["target"])
+        marker = pdf.Rect(choice["marker"])
+        left, top = max(0, floor(target.x0)), max(0, floor(target.y0))
+        right, bottom = min(ink.width, ceil(target.x1)), min(ink.height, ceil(target.y1))
+        printed = ink.crop((left, top, right, bottom)).getbbox() if left < right and top < bottom else None
+        bounds = marker
+        if printed:
+            x0, y0, x1, y1 = printed
+            bounds |= pdf.Rect(left + x0, top + y0, left + x1, top + y1)
+        bounds = expand(bounds, 2, 2) & target
+        choice["target"] = box(bounds)
+
+
 def add_page_layout(document, questions, *, include_review):
     """Measure the printed answers and, where available, space for explanations."""
     for number, items in groupby(questions, key=lambda q: q["page"]):
@@ -736,6 +866,8 @@ def add_page_layout(document, questions, *, include_review):
                         raise ValueError(f"Check answer targets on page {number}, question {q['n']}")
                     targets.append(area)
         complete_answer_excerpts(document[number - 1], group)
+        for q in group:
+            tighten_choice_targets(q["choices"], ink)
         if not include_review and not any("openResponse" in q for q in group):
             continue
         # Ignore the gutter on scans. Diagrams can extend well past the final
@@ -768,7 +900,8 @@ def grading_key(exam, questions):
     source = exam.get("answerKey") or {}
     if not questions:
         return {number: answer for number, answer in source.items()
-                if number.isdecimal() and answer in {"A", "B", "C", "D", "E", "F"}}
+                if number.isdecimal() and answer and all(
+                    label in set(ANSWER_LABELS) for label in (answer if isinstance(answer, list) else [answer]))}
     key = {}
     for question in questions:
         number = str(question["n"])
@@ -836,10 +969,21 @@ def main():
         problems_by_exam.setdefault(problem["examId"], []).append(problem)
     catalog = []
     for exam in exams:
+        saved_scan = existing.get(exam["id"])
+        if saved_scan and saved_scan.get("scanIndexed"):
+            catalog.append(saved_scan)
+            continue
         with pdf.open(exam["examPdf"]) as document:
             scanned = not exam["hasTextLayer"]
             questions = []
-            if not scanned or exam["id"] in SCAN_MARKERS:
+            if exam["id"] == CALCULUS_II_SCAN:
+                questions = scan_questions()
+                exam = {
+                    **exam,
+                    "answerKey": CALCULUS_II_KEY,
+                    "answerKeyProvenance": {"kind": "transcribed", "pdf": exam["answersPdf"]},
+                }
+            elif not scanned or exam["id"] in SCAN_MARKERS:
                 if scanned and not args.tessdata:
                     cached = existing.get(exam["id"], {}).get("questions")
                     if not cached:
@@ -868,15 +1012,17 @@ def main():
                                                 page_lines[p["page"] - 1], figures[p["page"] - 1], scanned,
                                                 math_pages[p["page"] - 1])
                                  for p in entries]
-            if args.course == "ma26600":
-                for question in questions:
-                    format_question_math(question)
+            for question in questions:
+                format_question_math(question)
+                if args.course == "ma26600":
                     describe_graphs(exam["id"], question)
             use_sheet = not questions
             if use_sheet:
                 questions = sheet_anchors(exam["id"])
             add_responses(exam["id"], questions)
-            add_page_layout(document, questions, include_review=args.course == "ma26600")
+            if exam["id"] != CALCULUS_II_SCAN:
+                add_page_layout(document, questions, include_review=args.course == "ma26600")
+            repair_printed_choices(exam["id"], questions)
             record = {
                 "id": exam["id"], "label": f'{exam["term"]} {exam["year"]} · {exam["examType"]}',
                 "type": exam["examType"], "pdf": exam["examPdf"],
@@ -886,7 +1032,7 @@ def main():
             }
             if exam.get("answerKeyProvenance"):
                 record["answerKeyProvenance"] = exam["answerKeyProvenance"]
-            if use_sheet and record["answerKey"]:
+            if use_sheet and record["answerKey"] and exam["id"] not in CHOICE_ROWS:
                 record["answerSheet"] = sorted(int(number) for number in exam["answerKey"] if number.isdecimal())
             catalog.append(record)
             print(exam["id"], len(questions), sum(bool(q.get("source")) for q in questions))

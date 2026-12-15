@@ -47,6 +47,25 @@ html[data-exam-theme="dark"] #view-exams {
 }
 html[data-exam-theme="dark"] .exam-pdf-page { background: #2b2b2b; }
 
+html[data-exam-theme="blueprint"] {
+  color-scheme: dark;
+  --bg: #102e55;
+  --text: #f5f9ff;
+  --text-muted: #c4d9f4;
+  --border: #54789e;
+}
+html[data-exam-theme="blueprint"] #view-exams {
+  --exam-panel: #183d67;
+  --exam-accent: #f1f7ff;
+  --exam-accent-text: #102e55;
+  --exam-incorrect: #ffaaa6;
+  --exam-answered: #284f79;
+  --exam-marked: #726344;
+  --exam-pdf-filter: invert(1) hue-rotate(180deg);
+}
+html[data-exam-theme="blueprint"] .exam-pdf-page { background: var(--bg); }
+html[data-exam-theme="blueprint"] .exam-pdf-surface { mix-blend-mode: screen; }
+
 .site-main:has(#view-exams:not([hidden])) {
   max-width: 1200px;
   margin-top: 28px;
@@ -81,6 +100,34 @@ html[data-exam-theme="dark"] .exam-pdf-page { background: #2b2b2b; }
 .exam-key-note { color: var(--text-muted); font-size: .9rem; margin: .35rem 0 .5rem; }
 .exam-back, .exam-original { color: var(--exam-accent); text-decoration: underline; text-underline-offset: .2em; }
 .exam-theme { display: inline-flex; align-items: center; gap: .55rem; font-size: .95rem; }
+.exam-color-options { display: inline-flex; align-items: center; }
+.exam-color-label { margin-inline-end: .2rem; white-space: nowrap; font-size: .9rem; }
+.exam-color-option {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.exam-color-option::before {
+  content: "";
+  box-sizing: border-box;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #858680;
+  border-radius: 50%;
+  background: var(--exam-color-swatch);
+}
+.exam-color-option[data-color="white"] { --exam-color-swatch: #fff; }
+.exam-color-option[data-color="paper"] { --exam-color-swatch: #faf3d9; }
+.exam-color-option[data-color="blueprint"] { --exam-color-swatch: #102e55; }
+.exam-color-option[data-color="dark"] { --exam-color-swatch: #222321; }
+.exam-color-option[aria-pressed="true"]::before { outline: 2px solid var(--text); outline-offset: 2px; }
 .exam-theme select, .exam-button, .exam-jump, .exam-cross, .exam-written {
   color: var(--text);
   background: var(--exam-panel);
@@ -133,7 +180,7 @@ html[data-exam-theme="dark"] .exam-pdf-page { background: #2b2b2b; }
   font-weight: 650;
   padding-inline: .4rem;
 }
-.exam-timer:not([hidden]) + .exam-settings { margin-left: 0; }
+.exam-timer:not([hidden]) ~ .exam-settings { margin-left: 0; }
 .exam-zoom { margin-left: .5rem; }
 .exam-zoom .exam-button {
   min-width: 36px;
@@ -401,6 +448,18 @@ html:has(.exam-tour[open]) {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
 }
 .exam-jump[aria-current] { border: 2px solid var(--exam-accent); font-weight: 650; }
+html[data-exam-theme="blueprint"] .exam-jump.is-answered {
+  --exam-incorrect: #9d2634;
+  background: #acd5ff;
+  color: #102e55;
+  font-weight: 700;
+}
+html[data-exam-theme="blueprint"] .exam-jump.is-answered[data-grade="correct"] {
+  box-shadow: inset 0 -3px #194975;
+}
+html[data-exam-theme="blueprint"] .exam-jump.is-answered[data-grade="correct"]::before { border-color: #194975; }
+html[data-exam-theme="blueprint"] .exam-jump.is-answered.is-bookmarked::after { background: #194975; }
+html[data-exam-theme="blueprint"] #view-exams .exam-jump.is-answered:focus-visible { outline-color: currentColor; }
 .exam-actions, .exam-paging { margin-top: .65rem; font-size: .91rem; }
 .exam-paging { justify-content: space-between; }
 .exam-sidebar .exam-paging { margin-top: .55rem; }
@@ -445,6 +504,8 @@ html:has(.exam-tour[open]) {
 }
 .exam-difficulty p { margin: .4rem 0 0; color: var(--text-muted); line-height: 1.4; }
 .exam-submission { border-top: 1px solid var(--border); margin-top: .8rem; padding-top: .65rem; }
+.exam-manual-answer-sheet { margin-block: .55rem; }
+.exam-manual-answer-sheet p { margin: .35rem 0 0; color: var(--text-muted); font-size: .86rem; line-height: 1.4; }
 .exam-submission-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .exam-submit { background: var(--exam-accent); color: var(--exam-accent-text); }
 .exam-export-actions { margin: 0 0 .65rem; }
@@ -460,7 +521,7 @@ html:has(.exam-tour[open]) {
   padding: .3rem .55rem;
   border-left: 2px solid var(--exam-accent);
 }
-.exam-review-tools:has(.exam-text-button:not([hidden])) {
+.exam-review-tools:has(.exam-text-button:not([hidden]), .exam-original) {
   margin: 0 0 .45rem;
   font-size: .92rem;
 }
@@ -588,8 +649,7 @@ html:has(.exam-tour[open]) {
   border-top: 1px solid currentColor;
   pointer-events: none;
 }
-.exam-bubbles { display: flex; gap: 4px; width: 246px; max-width: 100%; }
-.exam-bubbles .exam-choice { flex: 1; }
+.exam-bubbles { display: grid; grid-template-columns: repeat(var(--answer-columns, 5), minmax(0, 1fr)); gap: 4px; width: 246px; max-width: 100%; }
 .exam-bubbles .exam-answer { padding: 0; justify-content: center; }
 .exam-bubbles .exam-letter { border: 0; flex: 0 0 29px; width: 29px; min-height: 29px; border-radius: 0; }
 .is-correct-answer .exam-letter {
@@ -640,6 +700,16 @@ html:has(.exam-tour[open]) {
   align-self: start;
   position: relative;
   width: 100%;
+}
+.exam-inline-answers {
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .8rem;
+  padding: .55rem .75rem;
+  border-block: 1px solid var(--border);
+  background: var(--exam-panel);
 }
 .exam-question-anchor {
   position: absolute;
@@ -753,6 +823,15 @@ html:has(.exam-tour[open]) {
   font-size: 1.3rem;
   line-height: 1;
 }
+.exam-lasso-controls { position: relative; display: flex; }
+.exam-lasso-delete {
+  position: absolute;
+  top: calc(100% + .3rem);
+  left: 0;
+  z-index: 2;
+  box-shadow: 0 3px 12px #0002;
+  white-space: nowrap;
+}
 .exam-draw-controls { display: flex; position: relative; }
 .exam-draw-controls > .exam-button:first-child { border-radius: 3px 0 0 3px; }
 .exam-draw-controls > .exam-button:nth-child(2) {
@@ -775,10 +854,11 @@ html:has(.exam-tour[open]) {
 #view-exams [data-pen-color="red"] { --exam-pen-color: #b3323b; }
 #view-exams [data-pen-color="purple"] { --exam-pen-color: #7037a6; }
 #view-exams [data-pen-color="orange"] { --exam-pen-color: #af520a; }
-html[data-exam-theme="dark"] #view-exams [data-pen-color="blue"] { --exam-pen-color: #8cbbff; }
-html[data-exam-theme="dark"] #view-exams [data-pen-color="red"] { --exam-pen-color: #ff939a; }
-html[data-exam-theme="dark"] #view-exams [data-pen-color="purple"] { --exam-pen-color: #cfabff; }
-html[data-exam-theme="dark"] #view-exams [data-pen-color="orange"] { --exam-pen-color: #ffb373; }
+#view-exams [data-pen-color="white"] { --exam-pen-color: #fff; }
+html:is([data-exam-theme="dark"], [data-exam-theme="blueprint"]) #view-exams [data-pen-color="blue"] { --exam-pen-color: #8cbbff; }
+html:is([data-exam-theme="dark"], [data-exam-theme="blueprint"]) #view-exams [data-pen-color="red"] { --exam-pen-color: #ff939a; }
+html:is([data-exam-theme="dark"], [data-exam-theme="blueprint"]) #view-exams [data-pen-color="purple"] { --exam-pen-color: #cfabff; }
+html:is([data-exam-theme="dark"], [data-exam-theme="blueprint"]) #view-exams [data-pen-color="orange"] { --exam-pen-color: #ffb373; }
 .exam-pen-settings {
   position: absolute;
   z-index: 1;
@@ -831,12 +911,19 @@ html[data-exam-theme="dark"] #view-exams [data-pen-color="orange"] { --exam-pen-
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.exam-reading:not([data-pen-only]):is([data-tool="draw"], [data-tool="erase"]) .exam-drawing-surface {
+.exam-drawing-surface :is(.exam-lasso-trace, .exam-lasso-boundary) {
+  fill: none;
+  stroke: var(--exam-accent);
+  stroke-width: 1.6px;
+  stroke-dasharray: 5 3;
+  vector-effect: non-scaling-stroke;
+}
+.exam-reading:not([data-pen-only]):is([data-tool="draw"], [data-tool="erase"], [data-tool="lasso"]) .exam-drawing-surface {
   pointer-events: auto;
   touch-action: none;
   user-select: none;
 }
-.exam-reading[data-tool="draw"] .exam-drawing-surface { cursor: crosshair; }
+.exam-reading:is([data-tool="draw"], [data-tool="lasso"]) .exam-drawing-surface { cursor: crosshair; }
 .exam-reading[data-tool="erase"] .exam-drawing-surface { cursor: cell; }
 .exam-question-anchor :is(.exam-response, .exam-pdf-explanation) { position: relative; z-index: 2; }
 .exam-reading[data-tool="strike"] .exam-hotspot { cursor: cell; }
