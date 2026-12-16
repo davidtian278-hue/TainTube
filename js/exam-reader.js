@@ -92,10 +92,38 @@
     element.style.height = (y1 - y0) / (bottom - top) * 100 + "%";
   }
 
-  function smoothInkPoints(points) {
-    if (points.length < 3) return points;
+  function smoothInkPoints(points, strength) {
+    if (!strength || points.length < 3) return points;
     let result = points;
+    const extra = Math.max(0, (strength - 35) / 65);
+    if (extra) {
+      const distances = [0];
+      const xTotals = [0];
+      const yTotals = [0];
+      for (const [i, [x, y]] of points.entries()) {
+        const [previousX, previousY] = points[i - 1] ?? points[i];
+        distances.push(distances[i] + Math.hypot(x - previousX, y - previousY));
+        xTotals.push(xTotals[i] + x);
+        yTotals.push(yTotals[i] + y);
+      }
+      const total = distances.at(-1);
+      let left = 0;
+      let right = 0;
+      result = points.map(([x, y], i) => {
+        if (!i || i === points.length - 1) return points[i];
+        const distance = distances[i + 1];
+        const radius = Math.min(18 * extra, distance, total - distance);
+        while (left < i && distances[left + 1] < distance - radius) left++;
+        while (right + 1 < points.length && distances[right + 2] <= distance + radius) right++;
+        const samples = right - left + 1;
+        return [
+          x + ((xTotals[right + 1] - xTotals[left]) / samples - x) * extra,
+          y + ((yTotals[right + 1] - yTotals[left]) / samples - y) * extra
+        ];
+      });
+    }
     // Round corners without moving the first or last point of the stroke.
+    const rounding = Math.min(1, strength / 35);
     for (let pass = 0; pass < 2; pass++) {
       const rounded = [result[0]];
       for (let i = 1; i < result.length; i++) {
@@ -103,7 +131,7 @@
         const [nextX, nextY] = result[i];
         const dx = nextX - x;
         const dy = nextY - y;
-        const fraction = Math.min(.25, 3 / Math.hypot(dx, dy));
+        const fraction = Math.min(.25 * rounding, (3 + 4 * extra) * rounding / Math.hypot(dx, dy));
         rounded.push([x + dx * fraction, y + dy * fraction], [nextX - dx * fraction, nextY - dy * fraction]);
       }
       rounded.push(result.at(-1));
@@ -1030,7 +1058,55 @@
     return { ...details, questions, answerKey };
   }
 
-  function randomBank(subject, exams, invalidSet = false) {
+  function shuffleQuestions(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  function weightedQuestions(groups, count) {
+    const queues = groups.map(({ items, weight }) => ({
+      items: shuffleQuestions([...items]), weight, drawn: 0
+    }));
+    const selected = new Set();
+    while (selected.size < count) {
+      let next;
+      for (const queue of queues) {
+        while (queue.items.length && selected.has(queue.items.at(-1))) queue.items.pop();
+        if (!queue.items.length) continue;
+        // Reduce a topic's priority as it fills its share of the set.
+        if (!next || queue.weight / (queue.drawn + .5) > next.weight / (next.drawn + .5)) next = queue;
+      }
+      if (!next) break;
+      selected.add(next.items.pop());
+      next.drawn++;
+    }
+    return shuffleQuestions([...selected]);
+  }
+
+  function splitPercent(total, weights) {
+    if (!weights.length) return [];
+    const sum = weights.reduce((a, b) => a + b, 0);
+    const shares = weights.map(weight => sum ? total * weight / sum : total / weights.length);
+    const rounded = shares.map(Math.floor);
+    const remaining = total - rounded.reduce((a, b) => a + b, 0);
+    const order = shares.map((share, i) => ({ i, fraction: share - rounded[i] }))
+      .sort((a, b) => b.fraction - a.fraction);
+    for (const { i } of order.slice(0, remaining)) rounded[i]++;
+    return rounded;
+  }
+
+  function fitFixedShares(fixed, budget) {
+    const entries = Object.entries(fixed);
+    const weights = entries.map(([, weight]) => weight);
+    if (weights.reduce((sum, weight) => sum + weight, 0) <= budget) return { ...fixed };
+    const shares = splitPercent(budget, weights);
+    return Object.fromEntries(entries.map(([id], i) => [id, shares[i]]));
+  }
+
+  function randomBank(subject, exams, units, invalidSet = false) {
     const header = archiveHeader("Random Question Bank", subjectName(subject),
       { label: "← " + subjectName(subject), href: subjectUrl(subject) });
     const pool = new Map();
@@ -1056,29 +1132,179 @@
     keyLabel.append(keyed, "Only questions with an answer key");
     const available = make("p", "exam-bank-count");
     available.setAttribute("role", "status");
-    const candidates = () => [...pool].filter(([, graded]) => !keyed.checked || graded).map(([id]) => id);
-    const start = button("Start random set", () => {
-      const items = candidates();
-      const count = Math.min(items.length, Number(size.value));
-      for (let i = 0; i < count; i++) {
-        const j = i + Math.floor(Math.random() * (items.length - i));
-        [items[i], items[j]] = [items[j], items[i]];
+    const chooseLabel = make("label", "exam-bank-filter");
+    const customize = make("input");
+    customize.type = "checkbox";
+    customize.checked = Boolean(settings.customize);
+    customize.setAttribute("aria-controls", "exam-bank-topics");
+    chooseLabel.append(customize, "Choose topics and weights");
+    if (!units.length) customize.checked = false;
+    const panel = make("div", "exam-bank-topics");
+    panel.id = "exam-bank-topics";
+    const topics = [];
+    const unitOptions = [];
+    const mode = make("div", "exam-catalog-controls");
+    mode.setAttribute("role", "group");
+    mode.setAttribute("aria-label", "Weighting mode");
+    let weightMode = settings.weightMode ??
+      (settings.customize && Object.keys(settings.weights ?? {}).length ? "detailed" : "simple");
+    const modeButton = (label, value) => button(label, () => {
+      weightMode = value;
+      update();
+    }, "exam-button");
+    const simple = modeButton("Simple · Units", "simple");
+    const detailed = modeButton("Detailed · Topics", "detailed");
+    mode.append(simple, detailed);
+    const simplePanel = make("div", "exam-bank-simple");
+    simplePanel.append(make("p", "", "Auto units give up their share first. Dragging farther reduces the other fixed shares proportionally. Tap Fixed to return a unit to Auto."));
+    const sliders = make("div", "exam-bank-sliders");
+    simplePanel.append(sliders);
+    const detailedPanel = make("div", "exam-bank-detailed");
+    const groups = make("div", "exam-bank-units");
+    detailedPanel.append(make("p", "", "A weight of 2 gives a topic about twice the share of a topic weighted 1."), groups);
+    panel.append(mode, simplePanel, detailedPanel);
+    for (const unit of units) {
+      const field = make("fieldset", "exam-bank-unit");
+      const heading = "Unit " + unit.n + " · " + unit.title;
+      field.append(make("legend", "", heading));
+      const unitItems = new Set();
+      for (const topic of unit.topics) {
+        const items = [...new Set(topic.questions.map(([id, number]) => id + ":" + number))].filter(id => pool.has(id));
+        if (!items.length) continue;
+        for (const item of items) unitItems.add(item);
+        const id = unit.n + ":" + topic.id;
+        const row = make("div", "exam-bank-topic");
+        const label = make("label", "exam-bank-filter");
+        const include = make("input");
+        include.type = "checkbox";
+        const savedWeight = settings.weights?.[id];
+        include.checked = Boolean(savedWeight);
+        label.append(include, topic.title);
+        const weight = make("input");
+        weight.type = "number";
+        weight.min = "1";
+        weight.max = "100";
+        weight.value = String(savedWeight || 1);
+        weight.setAttribute("aria-label", "Weight for " + topic.title);
+        const count = make("small", "exam-bank-topic-count");
+        row.append(label, weight, count);
+        field.append(row);
+        topics.push({ id, items, include, weight, count });
       }
-      save(settingsKey, { count: Number(size.value), keyed: keyed.checked });
-      location.hash = randomUrl(subject) + "/" + items.slice(0, count).join(",");
+      if (!unitItems.size) continue;
+      groups.append(field);
+      const row = make("div", "exam-bank-slider");
+      const label = make("label", "", heading);
+      const slider = make("input");
+      slider.id = "exam-bank-unit-" + unit.n;
+      slider.type = "range";
+      slider.min = "0";
+      slider.max = "100";
+      label.htmlFor = slider.id;
+      const percentage = make("span", "exam-bank-percentage");
+      const lock = button("Auto", () => {
+        if (Object.hasOwn(fixedShares, unit.n)) delete fixedShares[unit.n];
+        else setFixedShare(unit.n, slider.valueAsNumber);
+        update();
+      }, "exam-button exam-bank-lock");
+      lock.setAttribute("aria-label", "Lock share for " + heading);
+      row.append(label, percentage, slider, lock);
+      sliders.append(row);
+      unitOptions.push({ id: unit.n, items: [...unitItems], slider, percentage, lock });
+    }
+    const isEligible = id => !keyed.checked || pool.get(id);
+    const weightValue = input => Math.max(1, Math.min(100, Math.round(input.valueAsNumber || 1)));
+    const unitWeights = { ...settings.unitWeights };
+    let fixedShares = fitFixedShares(settings.fixedShares ?? {}, 100);
+    const setFixedShare = (id, share, baseline = fixedShares) => {
+      const others = { ...baseline };
+      delete others[id];
+      fixedShares = { ...fitFixedShares(others, 100 - share), [id]: share };
+    };
+    const isFixed = unit => Object.hasOwn(fixedShares, unit.id);
+    const eligibleUnits = () => unitOptions.filter(unit => unit.items.some(isEligible));
+    const sharesFor = availableUnits => {
+      const automatic = availableUnits.filter(unit => !isFixed(unit));
+      const fixedTotal = availableUnits.reduce((total, unit) => total + (fixedShares[unit.id] ?? 0), 0);
+      const shares = splitPercent(Math.max(0, 100 - fixedTotal), automatic.map(unit => unitWeights[unit.id] ?? 0));
+      return availableUnits.map(unit => fixedShares[unit.id] ?? shares.shift());
+    };
+    for (const unit of unitOptions) {
+      let baseline;
+      unit.slider.addEventListener("pointerdown", () => { baseline = { ...fixedShares }; });
+      unit.slider.addEventListener("input", () => {
+        setFixedShare(unit.id, unit.slider.valueAsNumber, baseline);
+        update();
+      });
+      for (const type of ["change", "pointerup", "pointercancel", "blur"]) {
+        unit.slider.addEventListener(type, () => { baseline = undefined; });
+      }
+    }
+    const candidates = () => {
+      if (!customize.checked) return [{ items: [...pool.keys()].filter(isEligible), weight: 1 }];
+      if (weightMode === "detailed") return topics.filter(topic => topic.include.checked)
+        .map(topic => ({ items: topic.items.filter(isEligible), weight: weightValue(topic.weight) }));
+      const eligible = eligibleUnits();
+      const shares = sharesFor(eligible);
+      return eligible.flatMap((unit, i) => shares[i]
+        ? [{ items: unit.items.filter(isEligible), weight: shares[i] }] : []);
+    };
+    const start = button("Start random set", () => {
+      update();
+      if (start.disabled) return;
+      const items = weightedQuestions(candidates(), Number(size.value));
+      if (items.length) location.hash = randomUrl(subject) + "/" + items.join(",");
     }, "exam-button exam-study-link");
     const update = () => {
-      const count = candidates().length;
-      start.disabled = !count;
-      available.textContent = count + (count === 1 ? " question available" : " questions available");
+      panel.hidden = !customize.checked;
+      simplePanel.hidden = weightMode !== "simple";
+      detailedPanel.hidden = weightMode !== "detailed";
+      pressed(simple, weightMode === "simple");
+      pressed(detailed, weightMode === "detailed");
+      const eligible = eligibleUnits();
+      const shares = sharesFor(eligible);
+      for (const unit of unitOptions) {
+        const i = eligible.indexOf(unit);
+        const share = shares[i] ?? 0;
+        unit.slider.disabled = i < 0;
+        unit.slider.value = String(share);
+        unit.percentage.textContent = share + "%";
+        unit.slider.setAttribute("aria-valuetext", unit.percentage.textContent);
+        pressed(unit.lock, isFixed(unit));
+        unit.lock.textContent = isFixed(unit) ? "Fixed" : "Auto";
+        unit.lock.title = isFixed(unit) ? "Return to Auto" : "Keep this share fixed";
+        unit.lock.disabled = i < 0 && !isFixed(unit);
+      }
+      for (const topic of topics) {
+        const count = topic.items.filter(isEligible).length;
+        topic.count.textContent = count + " available";
+        topic.include.disabled = !count;
+        topic.weight.disabled = !count || !topic.include.checked;
+      }
+      const count = new Set(candidates().flatMap(group => group.items)).size;
+      const unassigned = customize.checked && weightMode === "simple" && eligible.length
+        ? 100 - shares.reduce((sum, share) => sum + share, 0) : 0;
+      start.disabled = !count || unassigned !== 0;
+      const selectedSize = Number(size.value);
+      available.textContent = unassigned > 0
+        ? unassigned + "% unassigned. Increase a share or return a unit to Auto."
+        : !count && customize.checked
+        ? (weightMode === "detailed" ? "Choose at least one topic with available questions." : "No questions are available for these units.")
+        : count + (count === 1 ? " question available" : " questions available") +
+          (count && count < selectedSize ? " · This set will use all " + count + "." : "");
+      save(settingsKey, {
+        count: selectedSize, keyed: keyed.checked, customize: customize.checked, weightMode, unitWeights, fixedShares,
+        weights: Object.fromEntries(topics.filter(topic => topic.include.checked).map(topic => [topic.id, weightValue(topic.weight)]))
+      });
     };
-    keyed.addEventListener("change", update);
+    for (const control of [size, keyed, customize, panel]) control.addEventListener("change", update);
     update();
     const controls = make("div", "exam-catalog-controls");
-    controls.append(sizeLabel, keyLabel, start);
+    controls.append(sizeLabel, keyLabel);
+    if (units.length) controls.append(chooseLabel);
     root.replaceChildren(header,
       ...(invalidSet ? [make("p", "", "Some questions in that set are no longer available. Start a new set below.")] : []),
-      controls, available);
+      controls, panel, available, start);
   }
 
   function randomPractice(subject, exams, selection) {
@@ -1149,7 +1375,12 @@
       this.penColor = Object.hasOwn(penColors, penColor) || penColor === "graphite" || hexPenColor.test(penColor)
         ? penColor : "default";
       this.scribbleErase = read("scribbleErase", true);
-      this.motionSmoothing = read("motionSmoothing", false);
+      const smoothing = read("motionSmoothing", 0);
+      this.motionSmoothing = smoothing === true ? 35 : Number.isFinite(smoothing)
+        ? Math.max(0, Math.min(100, Math.round(smoothing))) : 0;
+      const legacySmoothing = read("legacyMotionSmoothing", null);
+      this.legacyMotionSmoothing = legacySmoothing ?? this.motionSmoothing;
+      if (legacySmoothing === null) save("legacyMotionSmoothing", this.legacyMotionSmoothing);
       this.zoom = read(exam.id + ".zoom", 100);
       if (!zoomLevels.includes(this.zoom)) this.zoom = 100;
       this.pages = new Map();
@@ -1358,12 +1589,12 @@
         const ink = this.progressFor(n).ink;
         if (page && ink?.length) drawings[page] = [...(drawings[page] ?? []), ...ink];
       }
-      if (this.motionSmoothing) {
-        for (const [page, strokes] of Object.entries(drawings)) {
-          drawings[page] = strokes.map(stroke => Array.isArray(stroke)
-            ? { points: smoothInkPoints(stroke) }
-            : { ...stroke, points: smoothInkPoints(stroke.points) });
-        }
+      for (const [page, strokes] of Object.entries(drawings)) {
+        drawings[page] = strokes.map(stroke => {
+          const points = this.displayedInkPoints(stroke);
+          if (points === (stroke.points ?? stroke)) return stroke;
+          return Array.isArray(stroke) ? { points } : { ...stroke, points };
+        });
       }
       try {
         const { exportExamPdf } = await import(exportModule.href);
@@ -2176,6 +2407,12 @@
       this.toolsToggle.setAttribute("aria-controls", this.tools.id);
       mobileBar.append(this.makePaging(true), this.toolsToggle);
       this.setToolsOpen(false);
+      document.addEventListener("click", event => {
+        if (this.mobile.matches && this.toolsOpen && !sidebar.contains(event.target) &&
+            !event.target.closest("[popover], dialog")) {
+          this.setToolsOpen(false);
+        }
+      }, { signal: this.life.signal });
       if (this.mode === "pdf") {
         this.dock = make("div", "exam-answer-dock");
         this.strikeButton = button("Cross out", () => this.toggleTool("strike"), "exam-button");
@@ -2931,11 +3168,14 @@
         return toggle;
       };
       this.drawButton = control("Draw", () => {
-        if (this.enableDetectedPen()) {
+        const active = this.drawButton.getAttribute("aria-pressed") === "true";
+        if (this.enableDetectedPen()) this.refresh();
+        if (active) showSettings(settings.hidden, this.drawButton);
+        else {
           this.tool = "draw";
           this.refresh();
-        } else this.toggleTool("draw");
-      }, "Draw on the exam PDF. Hold the end of a line to straighten it.");
+        }
+      }, "Draw on the exam PDF. Press again for Pen settings.");
       this.eraseButton = control("Erase", () => this.toggleTool("erase"), "Erase a drawn stroke");
       this.lassoButton = control("Lasso", () => this.toggleTool("lasso"), "Loop around ink to select it, then drag to move it");
       this.deleteLassoButton = control("Delete ink", () => this.deleteLassoSelection(), "Delete selected ink");
@@ -2978,13 +3218,18 @@
       const settings = make("div", "exam-pen-settings");
       settings.id = "exam-pen-settings";
       settings.hidden = true;
-      const showSettings = open => {
+      let settingsTrigger;
+      const showSettings = (open, trigger) => {
+        if (open) settingsTrigger = trigger;
         settings.hidden = !open;
         sizeButton.setAttribute("aria-expanded", String(open));
+        this.drawButton.setAttribute("aria-expanded", String(open));
       };
-      const sizeButton = control("", () => showSettings(settings.hidden), "Pen settings");
-      sizeButton.setAttribute("aria-controls", settings.id);
-      sizeButton.setAttribute("aria-expanded", "false");
+      const sizeButton = control("", () => showSettings(settings.hidden, sizeButton), "Pen settings");
+      for (const trigger of [this.drawButton, sizeButton]) {
+        trigger.setAttribute("aria-controls", settings.id);
+        trigger.setAttribute("aria-expanded", "false");
+      }
       const dot = make("span", "exam-pen-dot");
       dot.setAttribute("aria-hidden", "true");
       sizeButton.append(dot);
@@ -3036,30 +3281,41 @@
         save("scribbleErase", check.checked);
       });
       scribble.prepend(check);
-      const smoothing = make("label", "exam-scribble-toggle", "Motion smoothing");
-      smoothing.title = "Round jagged pen strokes on screen and in exports.";
-      const smoothToggle = make("input");
-      smoothToggle.type = "checkbox";
-      smoothToggle.checked = this.motionSmoothing;
-      smoothToggle.addEventListener("change", () => {
-        this.motionSmoothing = smoothToggle.checked;
-        save("motionSmoothing", this.motionSmoothing);
-        for (const [number, page] of this.pages) {
-          this.paintDrawing(page, this.drawings[number] ?? []);
-          this.refreshInk(number);
-        }
+      const smoothing = make("div", "exam-motion-smoothing");
+      smoothing.title = "Set how much to smooth new strokes on screen and in PDF exports.";
+      const smoothLabel = make("label", "", "Motion smoothing");
+      const strength = make("input");
+      strength.type = "range";
+      strength.id = "exam-motion-strength";
+      strength.min = "0";
+      strength.max = "100";
+      strength.value = String(this.motionSmoothing);
+      smoothLabel.htmlFor = strength.id;
+      const value = make("span");
+      const updateSmoothingLabel = () => {
+        value.textContent = this.motionSmoothing ? this.motionSmoothing + "%" : "Off";
+        strength.setAttribute("aria-valuetext", value.textContent);
+      };
+      updateSmoothingLabel();
+      strength.addEventListener("input", () => {
+        this.motionSmoothing = strength.valueAsNumber;
+        updateSmoothingLabel();
       });
-      smoothing.prepend(smoothToggle);
+      strength.addEventListener("change", () => save("motionSmoothing", this.motionSmoothing));
+      smoothing.append(smoothLabel, value, strength);
       settings.append(sizes, colors, palmRejection, scribble, smoothing);
       drawControls.append(this.drawButton, sizeButton, settings);
-      document.addEventListener("pointerdown", event => {
-        if (!settings.hidden && !settings.contains(event.target) && !sizeButton.contains(event.target)) showSettings(false);
-      }, { signal: this.life.signal });
+      const dismissOutside = event => {
+        if (!settings.hidden && !drawControls.contains(event.target)) showSettings(false);
+      };
+      for (const type of ["pointerdown", "click"]) {
+        document.addEventListener(type, dismissOutside, { capture: true, signal: this.life.signal });
+      }
       document.addEventListener("keydown", event => {
         if (event.key !== "Escape" || settings.hidden) return;
         event.preventDefault();
         showSettings(false);
-        sizeButton.focus();
+        settingsTrigger?.focus({ preventScroll: true });
       }, { signal: this.life.signal });
       group.append(drawControls, this.eraseButton, lassoControls, this.undoDrawingButton, this.redoDrawingButton);
       return group;
@@ -3168,7 +3424,8 @@
           return;
         }
         const moved = strokes.map((stroke, index) => indices.has(index)
-          ? { width: stroke.width, color: stroke.color, points: (stroke.points ?? stroke).map(([x, y]) => [x + dx, y + dy]) }
+          ? { width: stroke.width, color: stroke.color, smoothing: stroke.smoothing,
+            points: (stroke.points ?? stroke).map(([x, y]) => [x + dx, y + dy]) }
           : stroke);
         this.commitDrawing(number, moved);
         this.setLassoSelection({ number, page, indices,
@@ -3193,9 +3450,12 @@
       this.live.textContent = "Ink selected. Drag to move it or use Delete ink.";
     }
 
+    displayedInkPoints(stroke) {
+      return smoothInkPoints(stroke.points ?? stroke, stroke.smoothing ?? this.legacyMotionSmoothing);
+    }
+
     drawingPath(stroke) {
-      const points = stroke.points ?? stroke;
-      const displayed = this.motionSmoothing ? smoothInkPoints(points) : points;
+      const displayed = this.displayedInkPoints(stroke);
       const path = this.path(displayed.length === 1 ? [displayed[0], displayed[0]] : displayed);
       path.setAttribute("stroke-width", stroke.width ?? legacyPenWidth);
       paintPenColor(path, stroke.color ?? "default");
@@ -3350,6 +3610,7 @@
           strokes: this.drawings[number] ?? [], points: [], paths: [],
           width: penSizes[this.penSize] ?? penSizes.Medium,
           color: this.penColor,
+          smoothing: this.motionSmoothing,
           pixelsPerPoint: surface.getBoundingClientRect().width / page.width };
         if (tool === "lasso") {
           this.beginLasso(gesture, pointOnPage(event, page).point);
@@ -3374,7 +3635,7 @@
       this.content.addEventListener("touchmove", ignorePalm, { passive: false });
       const updatePreview = () => {
         if (gesture.paths.length && gesture.points.length > 1) {
-          const points = this.motionSmoothing ? smoothInkPoints(gesture.points) : gesture.points;
+          const points = this.displayedInkPoints(gesture);
           const coordinates = points.map(pair => pair.join(",")).join(" ");
           for (const path of gesture.paths) path.setAttribute("points", coordinates);
         }
@@ -3383,7 +3644,7 @@
         if (gesture?.id !== event.pointerId || gesture.scribbleErased) return;
         const samples = event.getCoalescedEvents?.();
         for (const sample of samples?.length ? samples : [event]) apply(sample);
-        if (!this.motionSmoothing) updatePreview();
+        if (!gesture.smoothing) updatePreview();
         else if (!previewFrame) {
           previewFrame = requestAnimationFrame(() => {
             previewFrame = 0;
@@ -3410,7 +3671,7 @@
           updatePreview();
         }
         const finished = gesture;
-        const { number, page, tool, points, strokes, width, color, pixelsPerPoint } = finished;
+        const { number, page, tool, points, strokes, width, color, smoothing, pixelsPerPoint } = finished;
         gesture = null;
         this.updateDrawingHistoryControls();
         if (event.type !== "pointerup" || (tool === "lasso" && this.tool !== "lasso")) {
@@ -3449,7 +3710,7 @@
         }
         if (tool === "erase") this.commitDrawing(number, strokes);
         else {
-          const ink = { points, width, color };
+          const ink = { points, width, color, smoothing };
           this.commitDrawing(number, [...strokes, ink], true);
           if (slash) previousSlash = { ...slash, page, ink, finished: performance.now() };
         }
@@ -3484,7 +3745,7 @@
         ink.setAttribute("class", "exam-ink");
         ink.setAttribute("viewBox", [0, band?.start ?? 0, width, band ? band.end - band.start : height].join(" "));
         ink.setAttribute("aria-hidden", "true");
-        ink.append(...strokes.map(points => this.path(this.motionSmoothing ? smoothInkPoints(points) : points)));
+        ink.append(...strokes.map(stroke => this.path(this.displayedInkPoints(stroke))));
         (band?.print ?? wrapper).append(ink);
       }
     }
@@ -3547,7 +3808,11 @@
         if (set) {
           active = new ExamSession(subject, set, "question");
           active.mount();
-        } else randomBank(subject, exams, Boolean(mode));
+        } else {
+          const units = hasTopics(subject) ? await studyUnits(subject, exams) : [];
+          if (version !== routeVersion) return;
+          randomBank(subject, exams, units, Boolean(mode));
+        }
         return;
       }
       if (id === "study" && hasTopics(subject)) {
