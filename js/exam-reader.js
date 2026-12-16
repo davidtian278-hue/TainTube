@@ -10,7 +10,7 @@
     ["arithmetic", "Arithmetic"]
   ];
   const vendor = new URL("../assets/vendor/pdfjs/", document.currentScript.src);
-  const exportModule = new URL("./exam-export.js?v=20261215-selected-answers", document.currentScript.src);
+  const exportModule = new URL("./exam-export.js?v=20261215-insert-scrap", document.currentScript.src);
   const options = { white: "White", paper: "Engineering paper", blueprint: "Blueprint paper", dark: "Black" };
   const storagePrefix = "taintube.exam.";
   const zoomLevels = [75, 90, 100, 115, 125, 150, 175, 200, 250, 300];
@@ -619,7 +619,8 @@
   }
 
   function hasExamAttempt(exam) {
-    return Boolean(read(exam.id + ".timer", null) || read(exam.id + ".submission", null) || read(exam.id + ".scrapPages", 0) ||
+    const scraps = read(exam.id + ".scrapPages", 0);
+    return Boolean(read(exam.id + ".timer", null) || read(exam.id + ".submission", null) || (Array.isArray(scraps) ? scraps.length : scraps) ||
       Object.values(read(exam.id, {})).some(record =>
         record.answer?.trim() || record.bookmark || record.strikes?.length || record.ink?.length) ||
       Object.values(read(exam.id + ".drawings", null) ?? {}).some(strokes => strokes.length));
@@ -1350,7 +1351,11 @@
       this.drawingsKey = exam.id + ".drawings";
       this.drawings = mode === "pdf" ? read(this.drawingsKey, {}) : {};
       this.scrapPagesKey = exam.id + ".scrapPages";
-      this.scrapPages = read(this.scrapPagesKey, 0);
+      const scraps = read(this.scrapPagesKey, 0);
+      const lastPage = exam.pages?.length ?? 0;
+      this.scrapPages = Array.isArray(scraps)
+        ? scraps.map(page => Number.isInteger(page) && page >= 1 && page <= lastPage ? page : lastPage)
+        : Number.isSafeInteger(scraps) && scraps > 0 ? Array(scraps).fill(lastPage) : [];
       this.drawingHistory = [];
       this.drawingRedo = [];
       this.questionKeys = Object.fromEntries(this.exam.questions.map(q => [q.n, q.sourceKey ?? q.n]));
@@ -1484,7 +1489,7 @@
         this.drawingRedo.length = 0;
         this.updateDrawingHistoryControls();
         save(this.drawingsKey, null);
-        this.scrapPages = 0;
+        this.scrapPages = [];
         save(this.scrapPagesKey, 0);
         for (const [number, page] of this.pages) {
           if (page.scrap) {
@@ -1603,7 +1608,7 @@
           signal: this.life.signal,
           title: this.exam.label,
           drawings,
-          scrapPages: this.scrapPages,
+          scrapPages: [...this.scrapPages],
           scrapSize: this.exam.pages.at(-1) ?? [612, 792],
           answers,
           loadPage: number => this.page(number)
@@ -2364,6 +2369,9 @@
         if (this.mode === "pdf") {
           toolbar.append(this.makeZoom());
           toolbar.append(this.makeDrawingTools());
+          const insert = button("Insert scrap page", () => this.addScrapPage(this.viewedPdfPage()), "exam-button");
+          insert.title = "Insert a blank page after the exam page you are viewing";
+          toolbar.append(insert);
         }
         toolbar.append(this.makeTimer(), themeField(), this.settings);
       }
@@ -3042,24 +3050,44 @@
         this.observer.observe(wrapper);
       });
       this.scrapActions = make("div", "exam-scrap-actions");
-      this.scrapActions.append(button("Add scrap page", () => {
-        this.scrapPages++;
-        const wrapper = this.appendScrapPage(this.scrapPages);
-        save(this.scrapPagesKey, this.scrapPages);
-        this.tool = "draw";
-        this.refresh();
-        wrapper.focus({ preventScroll: true });
-        wrapper.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
-      }, "exam-button"));
+      this.scrapActions.append(button("Add scrap page", () => this.addScrapPage(this.exam.pages.length), "exam-button"));
       this.content.append(this.scrapActions);
-      for (let i = 1; i <= this.scrapPages; i++) this.appendScrapPage(i);
+      this.scrapPages.forEach((afterPage, i) => this.insertScrapPage(i + 1, afterPage));
       if (this.openResponses.size) this.watchWideBlocks();
       this.bindDrawing();
       // The paper changes width on zoom even when the reading column stays fixed.
       if (this.content.firstElementChild) this.pdfResizeObserver.observe(this.content.firstElementChild);
     }
 
-    appendScrapPage(index) {
+    viewedPdfPage() {
+      const top = Math.max(0, this.toolbar.getBoundingClientRect().bottom,
+        this.mobile.matches ? this.sidebar.getBoundingClientRect().bottom : 0);
+      const center = (top + window.innerHeight) / 2;
+      let closest = this.question?.page ?? 1;
+      let distance = Infinity;
+      for (const [number, page] of this.pages) {
+        const { top, bottom } = page.wrapper.getBoundingClientRect();
+        const gap = Math.max(top - center, center - bottom, 0);
+        if (gap < distance) {
+          closest = page.afterPage ?? number;
+          distance = gap;
+        }
+      }
+      return closest;
+    }
+
+    addScrapPage(afterPage) {
+      this.scrapPages.push(afterPage);
+      save(this.scrapPagesKey, this.scrapPages);
+      const wrapper = this.insertScrapPage(this.scrapPages.length, afterPage);
+      if (this.mobile.matches && this.toolsOpen) this.setToolsOpen(false);
+      this.tool = "draw";
+      this.refresh();
+      wrapper.focus({ preventScroll: true });
+      wrapper.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
+    }
+
+    insertScrapPage(index, afterPage) {
       const number = this.exam.pages.length + index;
       const [width, height] = this.exam.pages.at(-1) ?? [612, 792];
       const wrapper = make("div", "exam-pdf-page exam-scrap-page");
@@ -3070,11 +3098,13 @@
       wrapper.setAttribute("aria-label", label);
       wrapper.style.aspectRatio = width + " / " + height;
       wrapper.append(make("div", "exam-scrap-label", label));
-      const page = { anchors: new Map(), hotspots: [], wrapper, bands: [], width, height, questions: [], scrap: true };
+      const page = { anchors: new Map(), hotspots: [], wrapper, bands: [], width, height, questions: [], scrap: true, afterPage };
       page.drawingSurfaces = this.makeDrawingSurfaces(page);
       this.pages.set(number, page);
       this.paintDrawing(page, this.drawings[number] ?? []);
-      this.scrapActions.before(wrapper);
+      const previous = this.scrapPages.slice(0, index - 1).lastIndexOf(afterPage);
+      const anchor = previous === -1 ? afterPage : this.exam.pages.length + previous + 1;
+      this.pages.get(anchor).wrapper.after(wrapper);
       return wrapper;
     }
 

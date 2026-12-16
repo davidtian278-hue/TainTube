@@ -142,10 +142,12 @@ export async function exportExamPdf({ source, signal, title, drawings, scrapPage
     for (const answer of marks) markAnswer(page, answer, viewport, markFont);
   }
   const [width, height] = scrapSize;
-  for (let i = 1; i <= scrapPages; i++) {
-    const page = document.addPage([width, height]);
-    drawInk(page, drawings[pages.length + i] ?? [], ([x, y]) => [x, height - y]);
-  }
+  const orderedScraps = scrapPages.map((afterPage, i) => ({ afterPage, number: pages.length + i + 1 }))
+    .sort((a, b) => a.afterPage - b.afterPage || a.number - b.number);
+  orderedScraps.forEach(({ afterPage, number }, offset) => {
+    const page = document.insertPage(afterPage + offset, [width, height]);
+    drawInk(page, drawings[number] ?? [], ([x, y]) => [x, height - y]);
+  });
   if (answers.length) await addAnswers(document, title, answers);
   return document.save();
 }
