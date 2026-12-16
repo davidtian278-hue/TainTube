@@ -70,5 +70,61 @@
     "problemsManifest": "assets/exams/ma26600/problems.json",
     "conceptsManifest": "assets/exams/ma26600/concepts.json",
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA26600"
+  },
+  {
+    "course": "STAT350",
+    "title": "Introduction To Statistics",
+    "readerTitle": "STAT 350 · Introduction to Statistics",
+    "slug": "stat-350",
+    "readerManifest": "assets/exams/stat350/reader.json",
+    "studyManifest": "assets/exams/stat350/study-topics.json",
+    "explanationsManifest": "assets/exams/stat350/exam-explanations.json",
+    "referenceSheet": {
+      "title": "Standard normal (z) table",
+      "pdf": "assets/exams/stat350/z-table.pdf",
+      "preview": "assets/exams/stat350/z-table.webp"
+    },
+    "resources": [
+      {
+        "title": "Interactive Probability and Statistical Inference Guide",
+        "url": "https://treese41528.github.io/STAT350/StatisticsProcedures.html",
+        "note": "Method selection flowchart guide"
+      },
+      {
+        "title": "Exam 1 Help Session Slides (PDF)",
+        "url": "assets/exams/stat350/resources/stat350-midterm-1-help-session.pdf",
+        "note": "Ch. 1–6 review"
+      },
+      {
+        "title": "Exam 2 Help Session Slides (PDF)",
+        "url": "assets/exams/stat350/resources/stat350-midterm-2-help-session.pdf",
+        "note": "Ch. 7–11 review"
+      },
+      {
+        "title": "Final Exam Help Session Slides (PDF)",
+        "url": "assets/exams/stat350/resources/stat350-final-help-session.pdf",
+        "note": "Comprehensive review"
+      },
+      {
+        "title": "Exam 1 Objectives",
+        "url": "https://treese41528.github.io/STAT350/Exam_Resources/Exam1/Objectives_Exam1.html",
+        "note": "Topics checklist"
+      },
+      {
+        "title": "Exam 2 Objectives",
+        "url": "https://treese41528.github.io/STAT350/Exam_Resources/Exam%202/Objectives_Exam2",
+        "note": "Topics checklist"
+      },
+      {
+        "title": "Final Exam Objectives",
+        "url": "https://treese41528.github.io/STAT350/Exam_Resources/Final/Objectives-Final-Exam.html",
+        "note": "Topics checklist"
+      }
+    ],
+    "examCount": 16,
+    "problemCount": 241,
+    "examsManifest": "assets/exams/stat350/exams.json",
+    "problemsManifest": "assets/exams/stat350/problems.json",
+    "sourceUrl": "https://treese41528.github.io/STAT350/Website/exams/exams_index.html"
   }
 ]
