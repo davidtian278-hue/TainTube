@@ -120,7 +120,24 @@ async function addAnswers(document, title, answers) {
   }
 }
 
-export async function exportExamPdf({ source, signal, title, drawings, scrapPages, scrapSize, loadPage, answers }) {
+async function addQuestionWork(document, title, questionWork) {
+  const font = await document.embedFont(StandardFonts.Helvetica);
+  const headingFont = await document.embedFont(StandardFonts.HelveticaBold);
+  for (const work of questionWork) {
+    const page = document.addPage([612, 792]);
+    page.drawText("Question " + work.label + " - handwritten work", { x: 48, y: 742, size: 16, font: headingFont });
+    const source = work.page ? title + " / Original PDF page " + work.page : title;
+    page.drawText(source, { x: 48, y: 721, size: 11, font });
+    const aspect = work.aspect > 0 ? work.aspect : 516 / 650;
+    const width = Math.min(516, 650 * aspect);
+    const height = width / aspect;
+    const left = (612 - width) / 2;
+    page.drawRectangle({ x: left, y: 699 - height, width, height, borderWidth: .5, borderColor: rgb(.85, .85, .85) });
+    drawInk(page, work.strokes, ([x, y]) => [left + x / 1000 * width, 699 - y / 1000 * height]);
+  }
+}
+
+export async function exportExamPdf({ source, signal, title, drawings, questionWork = [], scrapPages, scrapSize, loadPage, answers }) {
   const response = await fetch(source, { signal });
   if (!response.ok) throw new Error("Could not load the original exam PDF.");
   const document = await PDFDocument.load(await response.arrayBuffer());
@@ -149,5 +166,6 @@ export async function exportExamPdf({ source, signal, title, drawings, scrapPage
     drawInk(page, drawings[number] ?? [], ([x, y]) => [x, height - y]);
   });
   if (answers.length) await addAnswers(document, title, answers);
+  if (questionWork.length) await addQuestionWork(document, title, questionWork);
   return document.save();
 }

@@ -92,6 +92,7 @@
     subjectHeading: document.getElementById("subject-heading"),
     staticsBridge: document.getElementById("statics-bridge"),
     topicTabs: document.getElementById("topic-tabs"),
+    topicPanel: document.getElementById("topic-panel"),
     conceptsList: document.getElementById("concepts-list"),
     conceptDetail: document.getElementById("concept-detail"),
     conceptBack: document.getElementById("concept-back"),
@@ -431,23 +432,47 @@
       activeTopic = topicChoices[0]?.id || "all";
     }
 
-    elements.topicTabs.innerHTML = "";
-    topicChoices.forEach(({ id, label }) => {
+    const select = (index, focus = false) => {
+      activeTopic = topicChoices[index].id;
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.classList.toggle("is-active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      elements.topicPanel.setAttribute("aria-labelledby", tabs[index].id);
+      if (focus) tabs[index].focus({ preventScroll: true });
+      renderConceptsList();
+    };
+    const tabs = topicChoices.map(({ id, label }, index) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "filter-btn";
+      btn.id = "topic-tab-" + id;
       const isActive = id === activeTopic;
       btn.classList.toggle("is-active", isActive);
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", String(isActive));
+      btn.setAttribute("aria-controls", elements.topicPanel.id);
+      btn.tabIndex = isActive ? 0 : -1;
       btn.textContent = label;
-      btn.addEventListener("click", () => {
-        activeTopic = id;
-        renderTopicTabs();
-        renderConceptsList();
+      btn.addEventListener("click", () => select(index));
+      btn.addEventListener("keydown", event => {
+        const last = tabs.length - 1;
+        const positions = {
+          ArrowLeft: index ? index - 1 : last,
+          ArrowRight: index === last ? 0 : index + 1,
+          Home: 0,
+          End: last
+        };
+        if (!Object.hasOwn(positions, event.key)) return;
+        event.preventDefault();
+        select(positions[event.key], true);
       });
-      elements.topicTabs.appendChild(btn);
+      return btn;
     });
+    elements.topicTabs.replaceChildren(...tabs);
+    elements.topicPanel.setAttribute("aria-labelledby", "topic-tab-" + activeTopic);
   }
 
   function conceptTitle(concept) {

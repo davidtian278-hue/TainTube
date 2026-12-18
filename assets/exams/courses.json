@@ -26,6 +26,32 @@
     "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA16200"
   },
   {
+    "course": "MA16500",
+    "title": "Analytic Geometry And Calculus I",
+    "readerTitle": "Analytic Geometry & Calculus I",
+    "slug": "ma-165",
+    "readerManifest": "assets/exams/ma16500/reader.json",
+    "studyManifest": "assets/exams/ma16500/study-topics.json",
+    "examCount": 90,
+    "problemCount": 755,
+    "examsManifest": "assets/exams/ma16500/exams.json",
+    "problemsManifest": "assets/exams/ma16500/problems.json",
+    "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA16500"
+  },
+  {
+    "course": "MA16600",
+    "title": "Analytic Geometry And Calculus II",
+    "readerTitle": "Analytic Geometry & Calculus II",
+    "slug": "ma-166",
+    "readerManifest": "assets/exams/ma16600/reader.json",
+    "studyManifest": "assets/exams/ma16600/study-topics.json",
+    "examCount": 117,
+    "problemCount": 1190,
+    "examsManifest": "assets/exams/ma16600/exams.json",
+    "problemsManifest": "assets/exams/ma16600/problems.json",
+    "sourceUrl": "https://www.math.purdue.edu/academic/courses/oldexams.php?course=MA16600"
+  },
+  {
     "course": "MA26100",
     "title": "Multivariate Calculus",
     "readerTitle": "Multivariable Calculus",
@@ -126,5 +152,26 @@
     "examsManifest": "assets/exams/stat350/exams.json",
     "problemsManifest": "assets/exams/stat350/problems.json",
     "sourceUrl": "https://treese41528.github.io/STAT350/Website/exams/exams_index.html"
+  },
+  {
+    "course": "CS15900",
+    "title": "C Programming",
+    "readerTitle": "C Programming",
+    "slug": "cs-159",
+    "readerManifest": "assets/exams/cs15900/reader.json",
+    "studyManifest": "assets/exams/cs15900/study-topics.json",
+    "explanationsManifest": "assets/exams/cs15900/exam-explanations.json",
+    "referenceSheet": {
+      "title": "ASCII Chart & C operator precedence",
+      "pdf": "assets/exams/cs15900/reference-sheet.pdf",
+      "preview": "assets/exams/cs15900/reference-sheet.webp",
+      "alt": "ASCII character table (0 to 127) and C operator precedence and associativity reference sheet. The PDF contains selectable text."
+    },
+    "examCount": 17,
+    "problemCount": 633,
+    "examsManifest": "assets/exams/cs15900/exams.json",
+    "problemsManifest": "assets/exams/cs15900/problems.json",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams",
+    "sourceName": "Boilerexams"
   }
 ]

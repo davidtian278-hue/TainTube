@@ -1,0 +1,189 @@
+[
+  {
+    "id": "cs15900f-s2019",
+    "course": "CS15900",
+    "label": "Spring 2019, Final",
+    "term": "Spring",
+    "year": 2019,
+    "examType": "Final",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Spring-2019-Final",
+    "hasPdf": false,
+    "problemCount": 49
+  },
+  {
+    "id": "cs15900e1-s2019",
+    "course": "CS15900",
+    "label": "Spring 2019, Exam 1",
+    "term": "Spring",
+    "year": 2019,
+    "examType": "Exam 1",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Spring-2019-1",
+    "hasPdf": false,
+    "problemCount": 34
+  },
+  {
+    "id": "cs15900f-f2019",
+    "course": "CS15900",
+    "label": "Fall 2019, Final",
+    "term": "Fall",
+    "year": 2019,
+    "examType": "Final",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2019-Final",
+    "hasPdf": false,
+    "problemCount": 48
+  },
+  {
+    "id": "cs15900e1-f2019",
+    "course": "CS15900",
+    "label": "Fall 2019, Exam 1",
+    "term": "Fall",
+    "year": 2019,
+    "examType": "Exam 1",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2019-1",
+    "hasPdf": false,
+    "problemCount": 34
+  },
+  {
+    "id": "cs15900e1-f2020",
+    "course": "CS15900",
+    "label": "Fall 2020, Exam 1",
+    "term": "Fall",
+    "year": 2020,
+    "examType": "Exam 1",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2020-1",
+    "hasPdf": false,
+    "problemCount": 25
+  },
+  {
+    "id": "cs15900e2-f2020",
+    "course": "CS15900",
+    "label": "Fall 2020, Exam 2",
+    "term": "Fall",
+    "year": 2020,
+    "examType": "Exam 2",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2020-2",
+    "hasPdf": false,
+    "problemCount": 25
+  },
+  {
+    "id": "cs15900f-f2021",
+    "course": "CS15900",
+    "label": "Fall 2021, Final",
+    "term": "Fall",
+    "year": 2021,
+    "examType": "Final",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2021-Final",
+    "hasPdf": false,
+    "problemCount": 49
+  },
+  {
+    "id": "cs15900e1-f2021",
+    "course": "CS15900",
+    "label": "Fall 2021, Exam 1",
+    "term": "Fall",
+    "year": 2021,
+    "examType": "Exam 1",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2021-1",
+    "hasPdf": false,
+    "problemCount": 34
+  },
+  {
+    "id": "cs15900e2-f2021",
+    "course": "CS15900",
+    "label": "Fall 2021, Exam 2",
+    "term": "Fall",
+    "year": 2021,
+    "examType": "Exam 2",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2021-2",
+    "hasPdf": false,
+    "problemCount": 34
+  },
+  {
+    "id": "cs15900f-s2022",
+    "course": "CS15900",
+    "label": "Spring 2022, Final",
+    "term": "Spring",
+    "year": 2022,
+    "examType": "Final",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Spring-2022-Final",
+    "hasPdf": false,
+    "problemCount": 49
+  },
+  {
+    "id": "cs15900e2-s2022",
+    "course": "CS15900",
+    "label": "Spring 2022, Exam 2",
+    "term": "Spring",
+    "year": 2022,
+    "examType": "Exam 2",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Spring-2022-2",
+    "hasPdf": false,
+    "problemCount": 34
+  },
+  {
+    "id": "cs15900e2-f2022",
+    "course": "CS15900",
+    "label": "Fall 2022, Exam 2",
+    "term": "Fall",
+    "year": 2022,
+    "examType": "Exam 2",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2022-2",
+    "hasPdf": false,
+    "problemCount": 33
+  },
+  {
+    "id": "cs15900f-s2024",
+    "course": "CS15900",
+    "label": "Spring 2024, Final",
+    "term": "Spring",
+    "year": 2024,
+    "examType": "Final",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Spring-2024-Final",
+    "hasPdf": false,
+    "problemCount": 49
+  },
+  {
+    "id": "cs15900e1-f2024",
+    "course": "CS15900",
+    "label": "Fall 2024, Exam 1",
+    "term": "Fall",
+    "year": 2024,
+    "examType": "Exam 1",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2024-1",
+    "hasPdf": false,
+    "problemCount": 34
+  },
+  {
+    "id": "cs15900e2-f2024",
+    "course": "CS15900",
+    "label": "Fall 2024, Exam 2",
+    "term": "Fall",
+    "year": 2024,
+    "examType": "Exam 2",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Fall-2024-2",
+    "hasPdf": false,
+    "problemCount": 34
+  },
+  {
+    "id": "cs15900e1-s2025",
+    "course": "CS15900",
+    "label": "Spring 2025, Exam 1",
+    "term": "Spring",
+    "year": 2025,
+    "examType": "Exam 1",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Spring-2025-1",
+    "hasPdf": false,
+    "problemCount": 34
+  },
+  {
+    "id": "cs15900e2-s2025",
+    "course": "CS15900",
+    "label": "Spring 2025, Exam 2",
+    "term": "Spring",
+    "year": 2025,
+    "examType": "Exam 2",
+    "sourceUrl": "https://boilerexams.com/courses/CS15900/exams/Spring-2025-2",
+    "hasPdf": false,
+    "problemCount": 34
+  }
+]

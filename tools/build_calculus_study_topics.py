@@ -82,10 +82,15 @@ COURSES = {
     ],
 }
 
+COURSES["ma16500"] = COURSES["ma16100"]
+COURSES["ma16600"] = COURSES["ma16200"]
+
 # Specific cues take precedence over broader ones such as "integral".
 ORDER = {
     "ma16100": "riemann approximation optimization motion-rates extrema implicit definition integrals limits derivatives functions",
     "ma16200": "taylor power-series improper-integrals partial-fractions length-surface work-mass parametric-polar area-volume vectors series-sums series-tests sequences integration-techniques",
+    "ma16500": "riemann approximation optimization motion-rates extrema implicit definition integrals limits derivatives functions",
+    "ma16600": "taylor power-series improper-integrals partial-fractions length-surface work-mass parametric-polar area-volume vectors series-sums series-tests sequences integration-techniques",
     "ma26100": "stokes-divergence green jacobian surfaces-flux line-integrals divergence-curl optimization gradient coordinates double-triple space-curves partials limits lines-planes vectors",
 }
 
@@ -136,5 +141,9 @@ def build(course):
 
 
 if __name__ == "__main__":
-    for course in COURSES:
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--courses", nargs="+", default=list(COURSES))
+    args = parser.parse_args()
+    for course in args.courses:
         build(course)

@@ -1,0 +1,5950 @@
+{
+  "id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+  "number": 1,
+  "year": 2019,
+  "season": "FALL",
+  "title": null,
+  "disclaimer": "",
+  "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+  "flags": {
+    "published": true,
+    "practice": false
+  },
+  "stats": {
+    "count": 1,
+    "questions": 34,
+    "submissions": 152587,
+    "submissionsCorrect": 108558,
+    "timeSpent": "14812367120",
+    "timeSpentVideo": "331354248",
+    "accuracy": 0.711449861390551,
+    "difficulty": 0.5386886244408495
+  },
+  "resources": [],
+  "topics": [
+    {
+      "id": "09f27062-74f7-4595-ab58-6f796a7f95df",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "name": "Data Types",
+      "stats": {
+        "count": 1,
+        "questions": 41,
+        "submissions": 192911,
+        "submissionsCorrect": 123276,
+        "timeSpent": "21693308278",
+        "timeSpentVideo": "189622238",
+        "accuracy": 0.6390304337233232,
+        "difficulty": 0.611041598665361
+      },
+      "questions": []
+    },
+    {
+      "id": "36b2d3fd-ae6f-41b8-b72c-6c707b28daa8",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "name": "Modulus",
+      "stats": {
+        "count": 1,
+        "questions": 8,
+        "submissions": 25613,
+        "submissionsCorrect": 16612,
+        "timeSpent": "3558476100",
+        "timeSpentVideo": "49930305",
+        "accuracy": 0.6485768945457385,
+        "difficulty": 0.6020009333800024
+      },
+      "questions": []
+    },
+    {
+      "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "name": "Operator Precedence",
+      "stats": {
+        "count": 1,
+        "questions": 28,
+        "submissions": 105685,
+        "submissionsCorrect": 77041,
+        "timeSpent": "11394133810",
+        "timeSpentVideo": "206396252",
+        "accuracy": 0.7289681600984056,
+        "difficulty": 0.5212482866190858
+      },
+      "questions": []
+    },
+    {
+      "id": "2bd450d2-6b6f-4334-9cce-ec32bb051b73",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "name": "Pointers",
+      "stats": {
+        "count": 1,
+        "questions": 27,
+        "submissions": 102502,
+        "submissionsCorrect": 65971,
+        "timeSpent": "15004959077",
+        "timeSpentVideo": "123739858",
+        "accuracy": 0.6436069540106535,
+        "difficulty": 0.6065330110524161
+      },
+      "questions": []
+    },
+    {
+      "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "name": "True-False E1",
+      "stats": {
+        "count": 1,
+        "questions": 68,
+        "submissions": 451524,
+        "submissionsCorrect": 300995,
+        "timeSpent": "39428602436",
+        "timeSpentVideo": "781442088",
+        "accuracy": 0.6666201575110071,
+        "difficulty": 0.5834167360459143
+      },
+      "questions": []
+    },
+    {
+      "id": "5559976b-c520-4f0b-a5f8-868dbd5d8f7b",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "name": "printf & scanf",
+      "stats": {
+        "count": 1,
+        "questions": 26,
+        "submissions": 117613,
+        "submissionsCorrect": 75392,
+        "timeSpent": "15845257373",
+        "timeSpentVideo": "322312170",
+        "accuracy": 0.6410175745878431,
+        "difficulty": 0.6091022232038942
+      },
+      "questions": []
+    },
+    {
+      "id": "4051c67b-6073-4505-8d2d-47040d6d9beb",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "name": "rand-srand",
+      "stats": {
+        "count": 1,
+        "questions": 10,
+        "submissions": 45629,
+        "submissionsCorrect": 31328,
+        "timeSpent": "3465229517",
+        "timeSpentVideo": "95876401",
+        "accuracy": 0.6865809024962195,
+        "difficulty": 0.5638271118983578
+      },
+      "questions": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "fee73f86-730c-40f5-864f-026ad31e9769",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 1,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3865,
+        "submissionsCorrect": 2893,
+        "timeSpent": "675692576",
+        "timeSpentVideo": "19404793",
+        "accuracy": 0.7485122897800777,
+        "difficulty": 0.5077553593947036
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "004a45cf-30e6-4435-aff1-cad990e4d20f",
+            "index": 0,
+            "body": "Volume: 13.8",
+            "questionId": "fee73f86-730c-40f5-864f-026ad31e9769",
+            "stats": {
+              "count": 531
+            },
+            "resources": []
+          },
+          {
+            "id": "5f5ea230-6605-4b06-b686-072d4be95d64",
+            "index": 1,
+            "body": "Volume: 13.7",
+            "questionId": "fee73f86-730c-40f5-864f-026ad31e9769",
+            "stats": {
+              "count": 277
+            },
+            "resources": []
+          },
+          {
+            "id": "e53179c8-8f61-4cd0-a3d2-097662ef2103",
+            "index": 2,
+            "body": "Volume: 0.0",
+            "questionId": "fee73f86-730c-40f5-864f-026ad31e9769",
+            "stats": {
+              "count": 2893
+            },
+            "resources": []
+          },
+          {
+            "id": "6f17a4b5-b431-421a-bd1a-1d6454b2a49f",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "fee73f86-730c-40f5-864f-026ad31e9769",
+            "stats": {
+              "count": 74
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the first line of output generated by the program?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "4f6bce26-3df6-5fdc-994b-2ca0f29260e6",
+        "body": null,
+        "questionId": "fee73f86-730c-40f5-864f-026ad31e9769",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 5,
+          "end": 51
+        },
+        "resources": [
+          {
+            "id": "b96079cd-627a-593a-9c1c-30e9cae73356",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=5"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "4f6bce26-3df6-5fdc-994b-2ca0f29260e6",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "0576f432-7435-47b0-88ef-7151258ed212",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <math.h>\n#define PENTAGON 6.88\n\nint main()\n{\n  double area;\n  double volume;\n  double length = 2;\n  \n  volume = 1 / 4 * PENTAGON * pow(length, 3);\n  area = 5 * pow(length, 2) + 1 / 2 * pow(length, 2) * PENTAGON;\n\n  printf(\"Volume: %.1lf\\n\", volume);\n  printf(\"Area: %.1lf\\n\", area);\n  \n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "fee73f86-730c-40f5-864f-026ad31e9769",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "004a45cf-30e6-4435-aff1-cad990e4d20f",
+          "question_id": "fee73f86-730c-40f5-864f-026ad31e9769",
+          "index": 0,
+          "body": "Volume: 13.8",
+          "code": null,
+          "stats": {
+            "count": 531
+          },
+          "resources": []
+        },
+        {
+          "id": "5f5ea230-6605-4b06-b686-072d4be95d64",
+          "question_id": "fee73f86-730c-40f5-864f-026ad31e9769",
+          "index": 1,
+          "body": "Volume: 13.7",
+          "code": null,
+          "stats": {
+            "count": 277
+          },
+          "resources": []
+        },
+        {
+          "id": "e53179c8-8f61-4cd0-a3d2-097662ef2103",
+          "question_id": "fee73f86-730c-40f5-864f-026ad31e9769",
+          "index": 2,
+          "body": "Volume: 0.0",
+          "code": null,
+          "stats": {
+            "count": 2893
+          },
+          "resources": []
+        },
+        {
+          "id": "6f17a4b5-b431-421a-bd1a-1d6454b2a49f",
+          "question_id": "fee73f86-730c-40f5-864f-026ad31e9769",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 74
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 2,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3497,
+        "submissionsCorrect": 2923,
+        "timeSpent": "265186864",
+        "timeSpentVideo": "2391883",
+        "accuracy": 0.8358593079782671,
+        "difficulty": 0.42347789824854043
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "30a336b8-eea2-4b86-99c3-b95691ae1711",
+            "index": 0,
+            "body": "Area: 33.8",
+            "questionId": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+            "stats": {
+              "count": 183
+            },
+            "resources": []
+          },
+          {
+            "id": "45878d9e-6ecf-444e-91ba-77b349c6aa6d",
+            "index": 1,
+            "body": "Area: 20.0",
+            "questionId": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+            "stats": {
+              "count": 2923
+            },
+            "resources": []
+          },
+          {
+            "id": "39bf1a2a-00a2-4ef3-a22a-856b5487f019",
+            "index": 2,
+            "body": "Area: 0.0",
+            "questionId": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+            "stats": {
+              "count": 240
+            },
+            "resources": []
+          },
+          {
+            "id": "394cbe1f-b040-46ef-9124-7858fd5b6826",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+            "stats": {
+              "count": 115
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the second line of output generated by the program?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "d87da7b7-9539-55de-8ae3-df8a344f5931",
+        "body": null,
+        "questionId": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 51,
+          "end": 108
+        },
+        "resources": [
+          {
+            "id": "df5e5d3c-efc8-598c-8183-55ba99a3da08",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=51"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "d87da7b7-9539-55de-8ae3-df8a344f5931",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "376b5968-c768-401d-a5b7-a653977868a9",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <math.h>\n#define PENTAGON 6.88\n\nint main()\n{\n  double area;\n  double volume;\n  double length = 2;\n  \n  volume = 1 / 4 * PENTAGON * pow(length, 3);\n  area = 5 * pow(length, 2) + 1 / 2 * pow(length, 2) * PENTAGON;\n\n  printf(\"Volume: %.1lf\\n\", volume);\n  printf(\"Area: %.1lf\\n\", area);\n  \n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "30a336b8-eea2-4b86-99c3-b95691ae1711",
+          "question_id": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+          "index": 0,
+          "body": "Area: 33.8",
+          "code": null,
+          "stats": {
+            "count": 183
+          },
+          "resources": []
+        },
+        {
+          "id": "45878d9e-6ecf-444e-91ba-77b349c6aa6d",
+          "question_id": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+          "index": 1,
+          "body": "Area: 20.0",
+          "code": null,
+          "stats": {
+            "count": 2923
+          },
+          "resources": []
+        },
+        {
+          "id": "39bf1a2a-00a2-4ef3-a22a-856b5487f019",
+          "question_id": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+          "index": 2,
+          "body": "Area: 0.0",
+          "code": null,
+          "stats": {
+            "count": 240
+          },
+          "resources": []
+        },
+        {
+          "id": "394cbe1f-b040-46ef-9124-7858fd5b6826",
+          "question_id": "7b0ab2ab-1402-439a-9d46-0349861d723f",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 115
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 3,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 6641,
+        "submissionsCorrect": 5161,
+        "timeSpent": "586009193",
+        "timeSpentVideo": "8996151",
+        "accuracy": 0.7771419966872459,
+        "difficulty": 0.4769692923898531
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "c1ca6726-9555-4531-ba50-b2c06f8caf60",
+            "index": 0,
+            "body": "Comment all variables to the right of each declaration made inside of the local declaration section of a function.",
+            "questionId": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+            "stats": {
+              "count": 5161
+            },
+            "resources": []
+          },
+          {
+            "id": "612bc686-9fc6-4df3-9522-42263269c5d1",
+            "index": 1,
+            "body": "All code found inside of the local declaration section of function should be indented by a tab.",
+            "questionId": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+            "stats": {
+              "count": 967
+            },
+            "resources": []
+          },
+          {
+            "id": "c10ea738-2ee6-4191-abc4-ebe7b29c03d4",
+            "index": 2,
+            "body": "It is permissible to declare multiple variables of similar purpose on the same line inside of the local declaration section of a function.",
+            "questionId": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+            "stats": {
+              "count": 192
+            },
+            "resources": []
+          },
+          {
+            "id": "7ab0fc08-b7ef-4180-91a6-109e3f92e91a",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+            "stats": {
+              "count": 270
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding the programming and documentation standards of the course is TRUE?",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "50971bef-b5e2-5618-9df2-7a89bc4d47db",
+        "body": null,
+        "questionId": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 108,
+          "end": 199
+        },
+        "resources": [
+          {
+            "id": "c7985261-4cba-564b-bda9-3ab45948c79a",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=108"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "50971bef-b5e2-5618-9df2-7a89bc4d47db",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "True-False E1",
+          "stats": {
+            "count": 1,
+            "questions": 68,
+            "submissions": 451524,
+            "submissionsCorrect": 300995,
+            "timeSpent": "39428602436",
+            "timeSpentVideo": "781442088",
+            "accuracy": 0.6666201575110071,
+            "difficulty": 0.5834167360459143
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "c1ca6726-9555-4531-ba50-b2c06f8caf60",
+          "question_id": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+          "index": 0,
+          "body": "Comment all variables to the right of each declaration made inside of the local declaration section of a function.",
+          "code": null,
+          "stats": {
+            "count": 5161
+          },
+          "resources": []
+        },
+        {
+          "id": "612bc686-9fc6-4df3-9522-42263269c5d1",
+          "question_id": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+          "index": 1,
+          "body": "All code found inside of the local declaration section of function should be indented by a tab.",
+          "code": null,
+          "stats": {
+            "count": 967
+          },
+          "resources": []
+        },
+        {
+          "id": "c10ea738-2ee6-4191-abc4-ebe7b29c03d4",
+          "question_id": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+          "index": 2,
+          "body": "It is permissible to declare multiple variables of similar purpose on the same line inside of the local declaration section of a function.",
+          "code": null,
+          "stats": {
+            "count": 192
+          },
+          "resources": []
+        },
+        {
+          "id": "7ab0fc08-b7ef-4180-91a6-109e3f92e91a",
+          "question_id": "0e464a92-d37c-42f4-bfbb-2deef5b3107a",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 270
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 4,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 6801,
+        "submissionsCorrect": 5672,
+        "timeSpent": "532200278",
+        "timeSpentVideo": "4027378",
+        "accuracy": 0.833995000735186,
+        "difficulty": 0.4208448051007101
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "f6e1ffd0-f0e8-42d0-8dd7-2cbbc499322d",
+            "index": 0,
+            "body": "Except for the most simple program, one set of test data will not completely validate a program.",
+            "questionId": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+            "stats": {
+              "count": 219
+            },
+            "resources": []
+          },
+          {
+            "id": "eba0b6ff-7f6a-43ea-ba0d-74d47102c998",
+            "index": 1,
+            "body": "Software engineering is the use of sound engineering methods and principles to obtain software that is reliable.",
+            "questionId": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+            "stats": {
+              "count": 414
+            },
+            "resources": []
+          },
+          {
+            "id": "2c5bb93a-d085-432b-b5c9-a779ea95677a",
+            "index": 2,
+            "body": "The development of software should be more concerned about correct results rather than efficient design.",
+            "questionId": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+            "stats": {
+              "count": 5672
+            },
+            "resources": []
+          },
+          {
+            "id": "bb8e1136-066d-41c1-905f-73a70e00755e",
+            "index": 3,
+            "body": "None of the above.",
+            "questionId": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+            "stats": {
+              "count": 445
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding the design of a program to solve a problem is FALSE?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "7fd51222-0b6e-5b83-b1de-7eb144949c8a",
+        "body": null,
+        "questionId": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 199,
+          "end": 298
+        },
+        "resources": [
+          {
+            "id": "1f0404dc-e1fd-5477-8dea-0cea918590e8",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=199"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "7fd51222-0b6e-5b83-b1de-7eb144949c8a",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "True-False E1",
+          "stats": {
+            "count": 1,
+            "questions": 68,
+            "submissions": 451524,
+            "submissionsCorrect": 300995,
+            "timeSpent": "39428602436",
+            "timeSpentVideo": "781442088",
+            "accuracy": 0.6666201575110071,
+            "difficulty": 0.5834167360459143
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "f6e1ffd0-f0e8-42d0-8dd7-2cbbc499322d",
+          "question_id": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+          "index": 0,
+          "body": "Except for the most simple program, one set of test data will not completely validate a program.",
+          "code": null,
+          "stats": {
+            "count": 219
+          },
+          "resources": []
+        },
+        {
+          "id": "eba0b6ff-7f6a-43ea-ba0d-74d47102c998",
+          "question_id": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+          "index": 1,
+          "body": "Software engineering is the use of sound engineering methods and principles to obtain software that is reliable.",
+          "code": null,
+          "stats": {
+            "count": 414
+          },
+          "resources": []
+        },
+        {
+          "id": "2c5bb93a-d085-432b-b5c9-a779ea95677a",
+          "question_id": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+          "index": 2,
+          "body": "The development of software should be more concerned about correct results rather than efficient design.",
+          "code": null,
+          "stats": {
+            "count": 5672
+          },
+          "resources": []
+        },
+        {
+          "id": "bb8e1136-066d-41c1-905f-73a70e00755e",
+          "question_id": "98443e3a-5bbd-4130-bfff-6336dcb1a8a2",
+          "index": 3,
+          "body": "None of the above.",
+          "code": null,
+          "stats": {
+            "count": 445
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 5,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3990,
+        "submissionsCorrect": 3273,
+        "timeSpent": "432279933",
+        "timeSpentVideo": "5974422",
+        "accuracy": 0.8203007518796992,
+        "difficulty": 0.43753056234718823
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "af36c31d-eb9d-435a-8ba7-61b6f7b1e40d",
+            "index": 0,
+            "body": "-=-=-=-=-=-=-=-\nVolume: 70.200\n",
+            "questionId": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+            "stats": {
+              "count": 131
+            },
+            "resources": []
+          },
+          {
+            "id": "dd3acb67-91e3-43bd-a357-fdd090702174",
+            "index": 1,
+            "body": "-=-=-=-=-=-=-=-\nVolume: 70.20\n",
+            "questionId": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+            "stats": {
+              "count": 3273
+            },
+            "resources": []
+          },
+          {
+            "id": "d7b250e8-1bd8-469e-9adc-a99810c142d3",
+            "index": 2,
+            "body": "-=-=-=-=-=-=-=-\nVolume: 70.2\n",
+            "questionId": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+            "stats": {
+              "count": 355
+            },
+            "resources": []
+          },
+          {
+            "id": "64d0a88e-3241-439a-9af0-fa06776dd65c",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+            "stats": {
+              "count": 202
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the output generated by the first two print statements in the program?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "d94a7201-9bd9-57fb-b4f1-3388d185c512",
+        "body": null,
+        "questionId": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 298,
+          "end": 362
+        },
+        "resources": [
+          {
+            "id": "ec1975a3-da32-5bf8-9540-6da27a62da48",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=298"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "d94a7201-9bd9-57fb-b4f1-3388d185c512",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "f01bb0f5-3286-4d09-a920-6bf8afaba946",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <math.h>\n#define HEXAGON 2.6\n\nint main()\n{\n  int len = 3;\n  double volume;\n  double area;\n\n  volume = HEXAGON * pow(len, 3);\n  area = 6 * pow(len, 3) + HEXAGON / 2 * pow(len, 2);\n\n  printf (\"-=-=-=-=-=-=-=-\\n\");\n  printf(\"Volume: %.*lf\\n\", len - 1, volume);\n  printf(\"Area: %*.1lf\\n\", len * 3, area);\n  printf (\"-=-=-=-=-=-=-=-\\n\");\n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "5559976b-c520-4f0b-a5f8-868dbd5d8f7b",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "printf & scanf",
+          "stats": {
+            "count": 1,
+            "questions": 26,
+            "submissions": 117613,
+            "submissionsCorrect": 75392,
+            "timeSpent": "15845257373",
+            "timeSpentVideo": "322312170",
+            "accuracy": 0.6410175745878431,
+            "difficulty": 0.6091022232038942
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "af36c31d-eb9d-435a-8ba7-61b6f7b1e40d",
+          "question_id": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+          "index": 0,
+          "body": "-=-=-=-=-=-=-=-\nVolume: 70.200\n",
+          "code": null,
+          "stats": {
+            "count": 131
+          },
+          "resources": []
+        },
+        {
+          "id": "dd3acb67-91e3-43bd-a357-fdd090702174",
+          "question_id": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+          "index": 1,
+          "body": "-=-=-=-=-=-=-=-\nVolume: 70.20\n",
+          "code": null,
+          "stats": {
+            "count": 3273
+          },
+          "resources": []
+        },
+        {
+          "id": "d7b250e8-1bd8-469e-9adc-a99810c142d3",
+          "question_id": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+          "index": 2,
+          "body": "-=-=-=-=-=-=-=-\nVolume: 70.2\n",
+          "code": null,
+          "stats": {
+            "count": 355
+          },
+          "resources": []
+        },
+        {
+          "id": "64d0a88e-3241-439a-9af0-fa06776dd65c",
+          "question_id": "a54e994c-7bdc-4868-8ee6-63ca8dc2ea2f",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 202
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 6,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 4917,
+        "submissionsCorrect": 3067,
+        "timeSpent": "459004919",
+        "timeSpentVideo": "9335513",
+        "accuracy": 0.623754321740899,
+        "difficulty": 0.6287123779150887
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "eb190221-b19f-4e51-a5c2-cd99733cca24",
+            "index": 0,
+            "body": "$\\texttt{Area:\\ 173.7\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ }$\n$\\texttt{-=-=-=-=-=-=-=-}$",
+            "questionId": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+            "stats": {
+              "count": 274
+            },
+            "resources": []
+          },
+          {
+            "id": "a2dce8f7-86e4-44cf-8af2-e1a3c210c7e6",
+            "index": 1,
+            "body": "$\\texttt{Area:\\ \\ \\ \\ 173.7\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ }$\n$\\texttt{-=-=-=-=-=-=-=-}$",
+            "questionId": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+            "stats": {
+              "count": 1301
+            },
+            "resources": []
+          },
+          {
+            "id": "594baf19-5f86-450f-94d2-d640fd4b5aba",
+            "index": 2,
+            "body": "$\\texttt{Area:\\ \\ \\ \\ \\ 173.7\\ \\ \\ \\ \\ \\\\ \\ \\ \\ \\\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ }$\n$\\texttt{-=-=-=-=-=-=-=-}$",
+            "questionId": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+            "stats": {
+              "count": 3067
+            },
+            "resources": []
+          },
+          {
+            "id": "2f63ee43-5fda-48a2-8222-b39da8649e2b",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+            "stats": {
+              "count": 225
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the output generated by the final two print statements in the program?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "9314c1c0-548e-55fe-9b79-d60de0b16538",
+        "body": null,
+        "questionId": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 362,
+          "end": 464
+        },
+        "resources": [
+          {
+            "id": "6e792062-7580-5993-b67e-68626653830d",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=362"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "9314c1c0-548e-55fe-9b79-d60de0b16538",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "e3ee75ed-a242-489d-a201-90ed61026e1a",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <math.h>\n#define HEXAGON 2.6\n\nint main()\n{\n  int len = 3;\n  double volume;\n  double area;\n\n  volume = HEXAGON * pow(len, 3);\n  area = 6 * pow(len, 3) + HEXAGON / 2 * pow(len, 2);\n\n  printf (\"-=-=-=-=-=-=-=-\\n\");\n  printf(\"Volume: %.*lf\\n\", len - 1, volume);\n  printf(\"Area: %*.1lf\\n\", len * 3, area);\n  printf (\"-=-=-=-=-=-=-=-\\n\");\n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "5559976b-c520-4f0b-a5f8-868dbd5d8f7b",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "printf & scanf",
+          "stats": {
+            "count": 1,
+            "questions": 26,
+            "submissions": 117613,
+            "submissionsCorrect": 75392,
+            "timeSpent": "15845257373",
+            "timeSpentVideo": "322312170",
+            "accuracy": 0.6410175745878431,
+            "difficulty": 0.6091022232038942
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "eb190221-b19f-4e51-a5c2-cd99733cca24",
+          "question_id": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+          "index": 0,
+          "body": "$\\texttt{Area:\\ 173.7\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ }$\n$\\texttt{-=-=-=-=-=-=-=-}$",
+          "code": null,
+          "stats": {
+            "count": 274
+          },
+          "resources": []
+        },
+        {
+          "id": "a2dce8f7-86e4-44cf-8af2-e1a3c210c7e6",
+          "question_id": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+          "index": 1,
+          "body": "$\\texttt{Area:\\ \\ \\ \\ 173.7\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ }$\n$\\texttt{-=-=-=-=-=-=-=-}$",
+          "code": null,
+          "stats": {
+            "count": 1301
+          },
+          "resources": []
+        },
+        {
+          "id": "594baf19-5f86-450f-94d2-d640fd4b5aba",
+          "question_id": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+          "index": 2,
+          "body": "$\\texttt{Area:\\ \\ \\ \\ \\ 173.7\\ \\ \\ \\ \\ \\\\ \\ \\ \\ \\\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ }$\n$\\texttt{-=-=-=-=-=-=-=-}$",
+          "code": null,
+          "stats": {
+            "count": 3067
+          },
+          "resources": []
+        },
+        {
+          "id": "2f63ee43-5fda-48a2-8222-b39da8649e2b",
+          "question_id": "164c1e1a-1a92-4982-b8e1-535cd8b13612",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 225
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 7,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 10155,
+        "submissionsCorrect": 4168,
+        "timeSpent": "1111039453",
+        "timeSpentVideo": "57637796",
+        "accuracy": 0.41043820777941903,
+        "difficulty": 0.8386884446611409
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "9bea91cc-43c8-49c7-8ef5-0198c5630140",
+            "index": 0,
+            "body": "The size modifier is used to specify the minimum number of positions to reserve for the output of a value.",
+            "questionId": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+            "stats": {
+              "count": 2489
+            },
+            "resources": []
+          },
+          {
+            "id": "1ceeca54-6d9f-4035-a8a6-0899cbd23e26",
+            "index": 1,
+            "body": "A precision modifier may be used for the output of any numeric value.",
+            "questionId": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+            "stats": {
+              "count": 1912
+            },
+            "resources": []
+          },
+          {
+            "id": "2804c560-e2c6-492e-9e8f-499044225f7d",
+            "index": 2,
+            "body": "Conversion codes are needed only for the printing of data that is stored in the memory of a variable.",
+            "questionId": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+            "stats": {
+              "count": 1297
+            },
+            "resources": []
+          },
+          {
+            "id": "851142a1-028e-4e2a-a84e-67fe78cbc653",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+            "stats": {
+              "count": 4168
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding the formatting of output with the printf function is TRUE?",
+        "solution": [
+          3
+        ]
+      },
+      "explanation": {
+        "id": "06a01db5-e449-59ec-897d-c26788c35709",
+        "body": "Using a precision modifier with an integer (<code>%d</code>) is okay--it will add leading zeroes, a different behavior than float-family values, but it will not work with a <code>char</code> (<code>%c</code>).",
+        "questionId": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 464,
+          "end": 574
+        },
+        "resources": [
+          {
+            "id": "97005d6a-c0d4-559b-8d4e-a45085e8a200",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=464"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "06a01db5-e449-59ec-897d-c26788c35709",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "True-False E1",
+          "stats": {
+            "count": 1,
+            "questions": 68,
+            "submissions": 451524,
+            "submissionsCorrect": 300995,
+            "timeSpent": "39428602436",
+            "timeSpentVideo": "781442088",
+            "accuracy": 0.6666201575110071,
+            "difficulty": 0.5834167360459143
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "9bea91cc-43c8-49c7-8ef5-0198c5630140",
+          "question_id": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+          "index": 0,
+          "body": "The size modifier is used to specify the minimum number of positions to reserve for the output of a value.",
+          "code": null,
+          "stats": {
+            "count": 2489
+          },
+          "resources": []
+        },
+        {
+          "id": "1ceeca54-6d9f-4035-a8a6-0899cbd23e26",
+          "question_id": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+          "index": 1,
+          "body": "A precision modifier may be used for the output of any numeric value.",
+          "code": null,
+          "stats": {
+            "count": 1912
+          },
+          "resources": []
+        },
+        {
+          "id": "2804c560-e2c6-492e-9e8f-499044225f7d",
+          "question_id": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+          "index": 2,
+          "body": "Conversion codes are needed only for the printing of data that is stored in the memory of a variable.",
+          "code": null,
+          "stats": {
+            "count": 1297
+          },
+          "resources": []
+        },
+        {
+          "id": "851142a1-028e-4e2a-a84e-67fe78cbc653",
+          "question_id": "91a70e9a-4174-41b2-83ed-44ea1ae0a57b",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 4168
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 8,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 8110,
+        "submissionsCorrect": 4711,
+        "timeSpent": "695490459",
+        "timeSpentVideo": "11764161",
+        "accuracy": 0.5808877928483354,
+        "difficulty": 0.6700974421437271
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "1d941987-2b3e-4adb-b7bd-db2c4131de06",
+            "index": 0,
+            "body": "The result of an expression is undefined when multiple different variables are modified with a prefix operator a single time.",
+            "questionId": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+            "stats": {
+              "count": 4711
+            },
+            "resources": []
+          },
+          {
+            "id": "9545afec-3290-4583-9d43-017b58d3fe7f",
+            "index": 1,
+            "body": "The operand in a post-fix or prefix expression must be a variable.",
+            "questionId": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+            "stats": {
+              "count": 575
+            },
+            "resources": []
+          },
+          {
+            "id": "6341804b-5ae4-4201-a061-2dea71cfe651",
+            "index": 2,
+            "body": "The value of the post-fix increment expression is determined before the variable is increased.",
+            "questionId": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+            "stats": {
+              "count": 1232
+            },
+            "resources": []
+          },
+          {
+            "id": "1a285419-b551-48ad-8683-418256eb8a2a",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+            "stats": {
+              "count": 1484
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding prefix and post-fix expressions is FALSE?",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "0a3ab34a-d3ac-5f68-bdba-c5a8897576f3",
+        "body": null,
+        "questionId": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 574,
+          "end": 659
+        },
+        "resources": [
+          {
+            "id": "baab1645-1ce8-508c-9c72-eef0adaad944",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=574"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "0a3ab34a-d3ac-5f68-bdba-c5a8897576f3",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "True-False E1",
+          "stats": {
+            "count": 1,
+            "questions": 68,
+            "submissions": 451524,
+            "submissionsCorrect": 300995,
+            "timeSpent": "39428602436",
+            "timeSpentVideo": "781442088",
+            "accuracy": 0.6666201575110071,
+            "difficulty": 0.5834167360459143
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "1d941987-2b3e-4adb-b7bd-db2c4131de06",
+          "question_id": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+          "index": 0,
+          "body": "The result of an expression is undefined when multiple different variables are modified with a prefix operator a single time.",
+          "code": null,
+          "stats": {
+            "count": 4711
+          },
+          "resources": []
+        },
+        {
+          "id": "9545afec-3290-4583-9d43-017b58d3fe7f",
+          "question_id": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+          "index": 1,
+          "body": "The operand in a post-fix or prefix expression must be a variable.",
+          "code": null,
+          "stats": {
+            "count": 575
+          },
+          "resources": []
+        },
+        {
+          "id": "6341804b-5ae4-4201-a061-2dea71cfe651",
+          "question_id": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+          "index": 2,
+          "body": "The value of the post-fix increment expression is determined before the variable is increased.",
+          "code": null,
+          "stats": {
+            "count": 1232
+          },
+          "resources": []
+        },
+        {
+          "id": "1a285419-b551-48ad-8683-418256eb8a2a",
+          "question_id": "d3aa6a36-588f-4440-b3b9-04d3321e16e2",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 1484
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 9,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 4354,
+        "submissionsCorrect": 3430,
+        "timeSpent": "601658478",
+        "timeSpentVideo": "16150898",
+        "accuracy": 0.7877813504823151,
+        "difficulty": 0.4686798383475528
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "2216491a-0441-48e9-969d-866c7e3732ea",
+            "index": 0,
+            "body": "Volume: 0",
+            "questionId": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+            "stats": {
+              "count": 3430
+            },
+            "resources": []
+          },
+          {
+            "id": "597efc6f-9286-4f3a-a4ad-0c9e17e9dd86",
+            "index": 1,
+            "body": "Volume: 3",
+            "questionId": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+            "stats": {
+              "count": 115
+            },
+            "resources": []
+          },
+          {
+            "id": "b543a325-b082-441f-aee0-0b3543e13409",
+            "index": 2,
+            "body": "Volume: 11",
+            "questionId": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+            "stats": {
+              "count": 482
+            },
+            "resources": []
+          },
+          {
+            "id": "65552ef5-63d1-4198-a92f-24a735848f78",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+            "stats": {
+              "count": 252
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the first line of output generated by the program?",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "f6c5927d-212f-5124-a820-a9488d704ddf",
+        "body": null,
+        "questionId": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 659,
+          "end": 763
+        },
+        "resources": [
+          {
+            "id": "9ed5f8a9-ec14-5b79-b2fc-ebc2f6a1cbb4",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=659"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "f6c5927d-212f-5124-a820-a9488d704ddf",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "c15f58f8-513c-4019-9e06-15323788981e",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <math.h>\n#define TRIANGLE 0.5\n\nint main()\n{\n  int volume;\n  double area;\n  double length = 3;\n  \n  volume = TRIANGLE / 2 * length;\n  volume *= sqrt(3 * pow(length, 4));\n  \n  area = (int) (TRIANGLE * sqrt(3 * pow(length, 4)));\n  area += 3 * pow(length, 2);\n\n  printf(\"Volume: %d\\n\", volume) ;\n  printf(\"Area: %d\\n\", (int) area);\n  \n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "09f27062-74f7-4595-ab58-6f796a7f95df",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Data Types",
+          "stats": {
+            "count": 1,
+            "questions": 41,
+            "submissions": 192911,
+            "submissionsCorrect": 123276,
+            "timeSpent": "21693308278",
+            "timeSpentVideo": "189622238",
+            "accuracy": 0.6390304337233232,
+            "difficulty": 0.611041598665361
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "2216491a-0441-48e9-969d-866c7e3732ea",
+          "question_id": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+          "index": 0,
+          "body": "Volume: 0",
+          "code": null,
+          "stats": {
+            "count": 3430
+          },
+          "resources": []
+        },
+        {
+          "id": "597efc6f-9286-4f3a-a4ad-0c9e17e9dd86",
+          "question_id": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+          "index": 1,
+          "body": "Volume: 3",
+          "code": null,
+          "stats": {
+            "count": 115
+          },
+          "resources": []
+        },
+        {
+          "id": "b543a325-b082-441f-aee0-0b3543e13409",
+          "question_id": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+          "index": 2,
+          "body": "Volume: 11",
+          "code": null,
+          "stats": {
+            "count": 482
+          },
+          "resources": []
+        },
+        {
+          "id": "65552ef5-63d1-4198-a92f-24a735848f78",
+          "question_id": "de8bdd5b-6df4-49a8-a37a-325b14d3858b",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 252
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 10,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 4231,
+        "submissionsCorrect": 3086,
+        "timeSpent": "691619822",
+        "timeSpentVideo": "14766301",
+        "accuracy": 0.7293783975419522,
+        "difficulty": 0.5259178018933272
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "9bbbd503-c38f-4ba6-beeb-ba4597d518a7",
+            "index": 0,
+            "body": "Area: 27",
+            "questionId": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+            "stats": {
+              "count": 428
+            },
+            "resources": []
+          },
+          {
+            "id": "77707ff8-f08d-4624-939e-c3e13ded99f6",
+            "index": 1,
+            "body": "Area: 34",
+            "questionId": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+            "stats": {
+              "count": 3086
+            },
+            "resources": []
+          },
+          {
+            "id": "02ed909e-7d2c-4f31-a486-4883e2363346",
+            "index": 2,
+            "body": "Area: 42",
+            "questionId": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+            "stats": {
+              "count": 191
+            },
+            "resources": []
+          },
+          {
+            "id": "8f76b223-2e23-40f7-b650-b9e8b656f967",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+            "stats": {
+              "count": 440
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the second line of output generated by the program?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "fa9133d9-0fb6-521d-a247-898774c14357",
+        "body": null,
+        "questionId": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 763,
+          "end": 880
+        },
+        "resources": [
+          {
+            "id": "24b96b34-3ba6-540f-8c0b-0281b3cf2772",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=763"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "fa9133d9-0fb6-521d-a247-898774c14357",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "f381395a-488c-41db-9e72-8ffb28998df1",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <math.h>\n#define TRIANGLE 0.5\n\nint main()\n{\n  int volume;\n  double area;\n  double length = 3;\n  \n  volume = TRIANGLE / 2 * length;\n  volume *= sqrt(3 * pow(length, 4));\n  \n  area = (int) (TRIANGLE * sqrt(3 * pow(length, 4)));\n  area += 3 * pow(length, 2);\n\n  printf(\"Volume: %d\\n\", volume) ;\n  printf(\"Area: %d\\n\", (int) area);\n  \n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "09f27062-74f7-4595-ab58-6f796a7f95df",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Data Types",
+          "stats": {
+            "count": 1,
+            "questions": 41,
+            "submissions": 192911,
+            "submissionsCorrect": 123276,
+            "timeSpent": "21693308278",
+            "timeSpentVideo": "189622238",
+            "accuracy": 0.6390304337233232,
+            "difficulty": 0.611041598665361
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "9bbbd503-c38f-4ba6-beeb-ba4597d518a7",
+          "question_id": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+          "index": 0,
+          "body": "Area: 27",
+          "code": null,
+          "stats": {
+            "count": 428
+          },
+          "resources": []
+        },
+        {
+          "id": "77707ff8-f08d-4624-939e-c3e13ded99f6",
+          "question_id": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+          "index": 1,
+          "body": "Area: 34",
+          "code": null,
+          "stats": {
+            "count": 3086
+          },
+          "resources": []
+        },
+        {
+          "id": "02ed909e-7d2c-4f31-a486-4883e2363346",
+          "question_id": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+          "index": 2,
+          "body": "Area: 42",
+          "code": null,
+          "stats": {
+            "count": 191
+          },
+          "resources": []
+        },
+        {
+          "id": "8f76b223-2e23-40f7-b650-b9e8b656f967",
+          "question_id": "e427b68c-35fc-4b15-af5c-e539f26b2f42",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 440
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 11,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 4645,
+        "submissionsCorrect": 3060,
+        "timeSpent": "430422986",
+        "timeSpentVideo": "16476522",
+        "accuracy": 0.658772874058127,
+        "difficulty": 0.5945732349841939
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "b18306cd-936e-4fac-a42c-7972d5a94d4e",
+            "index": 0,
+            "body": "Implicit",
+            "questionId": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+            "stats": {
+              "count": 633
+            },
+            "resources": []
+          },
+          {
+            "id": "ca49f889-2c86-48df-b95a-288a18aee73f",
+            "index": 1,
+            "body": "Explicit",
+            "questionId": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+            "stats": {
+              "count": 248
+            },
+            "resources": []
+          },
+          {
+            "id": "849fccee-64b8-44f7-bb56-387102eb6347",
+            "index": 2,
+            "body": "Assignment",
+            "questionId": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+            "stats": {
+              "count": 599
+            },
+            "resources": []
+          },
+          {
+            "id": "9adba666-627d-4d75-b4e3-90b866892e45",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+            "stats": {
+              "count": 3060
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following data type conversions does NOT appear in the code segment?",
+        "solution": [
+          3
+        ]
+      },
+      "explanation": {
+        "id": "823d8428-5ba3-5a6b-a11c-66b6ef3b04d6",
+        "body": null,
+        "questionId": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 880,
+          "end": 942
+        },
+        "resources": [
+          {
+            "id": "5a81f942-83d3-5f6d-a6cb-08e0761ae394",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=880"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "823d8428-5ba3-5a6b-a11c-66b6ef3b04d6",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "8a9312c7-2ee5-4b68-b8db-d1337b679f75",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <math.h>\n#define TRIANGLE 0.5\n\nint main()\n{\n  int volume;\n  double area;\n  double length = 3;\n  \n  volume = TRIANGLE / 2 * length;\n  volume *= sqrt(3 * pow(length, 4));\n  \n  area = (int) (TRIANGLE * sqrt(3 * pow(length, 4)));\n  area += 3 * pow(length, 2);\n\n  printf(\"Volume: %d\\n\", volume) ;\n  printf(\"Area: %d\\n\", (int) area);\n  \n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "09f27062-74f7-4595-ab58-6f796a7f95df",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Data Types",
+          "stats": {
+            "count": 1,
+            "questions": 41,
+            "submissions": 192911,
+            "submissionsCorrect": 123276,
+            "timeSpent": "21693308278",
+            "timeSpentVideo": "189622238",
+            "accuracy": 0.6390304337233232,
+            "difficulty": 0.611041598665361
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "b18306cd-936e-4fac-a42c-7972d5a94d4e",
+          "question_id": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+          "index": 0,
+          "body": "Implicit",
+          "code": null,
+          "stats": {
+            "count": 633
+          },
+          "resources": []
+        },
+        {
+          "id": "ca49f889-2c86-48df-b95a-288a18aee73f",
+          "question_id": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+          "index": 1,
+          "body": "Explicit",
+          "code": null,
+          "stats": {
+            "count": 248
+          },
+          "resources": []
+        },
+        {
+          "id": "849fccee-64b8-44f7-bb56-387102eb6347",
+          "question_id": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+          "index": 2,
+          "body": "Assignment",
+          "code": null,
+          "stats": {
+            "count": 599
+          },
+          "resources": []
+        },
+        {
+          "id": "9adba666-627d-4d75-b4e3-90b866892e45",
+          "question_id": "d249cf31-53ff-4b0c-ac29-a6ad2e251c34",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 3060
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 12,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 6524,
+        "submissionsCorrect": 2812,
+        "timeSpent": "725435924",
+        "timeSpentVideo": "43527605",
+        "accuracy": 0.431023911710607,
+        "difficulty": 0.8179347826086957
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "8ec3f10b-eaf3-4b05-a656-f3e0040887f8",
+            "index": 0,
+            "body": "The possible result of the following for any non-negative integer x is 0 or 1: <font style=\"font-family:'Courier New'\">(x + 1) % x</font>",
+            "questionId": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+            "stats": {
+              "count": 1429
+            },
+            "resources": []
+          },
+          {
+            "id": "1ca1061b-fd80-4c29-bc96-a98566637e53",
+            "index": 1,
+            "body": "The result of the following for any non-negative integer x is 1: <font style=\"font-family:'Courier New'\">(x + 2) % (x + 1)</font>",
+            "questionId": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+            "stats": {
+              "count": 1625
+            },
+            "resources": []
+          },
+          {
+            "id": "6dd5f62a-c206-4417-b829-9551ac25a2c1",
+            "index": 2,
+            "body": "The result of the following for any non-negative integer x is 0: <font style=\"font-family:'Courier New'\">1 - (x + 2) % (x + 1)</font>",
+            "questionId": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+            "stats": {
+              "count": 386
+            },
+            "resources": []
+          },
+          {
+            "id": "92e61ecb-c90e-4fb4-9053-f6f850b84c8f",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+            "stats": {
+              "count": 2812
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding the result of the modulus operator is TRUE?",
+        "solution": [
+          3
+        ]
+      },
+      "explanation": {
+        "id": "e0c777fc-eb43-513e-ae51-aa185a656130",
+        "body": null,
+        "questionId": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 942,
+          "end": 1063
+        },
+        "resources": [
+          {
+            "id": "12915750-f63c-581f-ac8c-7dd1513fcae5",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=942"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "e0c777fc-eb43-513e-ae51-aa185a656130",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "36b2d3fd-ae6f-41b8-b72c-6c707b28daa8",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Modulus",
+          "stats": {
+            "count": 1,
+            "questions": 8,
+            "submissions": 25613,
+            "submissionsCorrect": 16612,
+            "timeSpent": "3558476100",
+            "timeSpentVideo": "49930305",
+            "accuracy": 0.6485768945457385,
+            "difficulty": 0.6020009333800024
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "8ec3f10b-eaf3-4b05-a656-f3e0040887f8",
+          "question_id": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+          "index": 0,
+          "body": "The possible result of the following for any non-negative integer x is 0 or 1: <font style=\"font-family:'Courier New'\">(x + 1) % x</font>",
+          "code": null,
+          "stats": {
+            "count": 1429
+          },
+          "resources": []
+        },
+        {
+          "id": "1ca1061b-fd80-4c29-bc96-a98566637e53",
+          "question_id": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+          "index": 1,
+          "body": "The result of the following for any non-negative integer x is 1: <font style=\"font-family:'Courier New'\">(x + 2) % (x + 1)</font>",
+          "code": null,
+          "stats": {
+            "count": 1625
+          },
+          "resources": []
+        },
+        {
+          "id": "6dd5f62a-c206-4417-b829-9551ac25a2c1",
+          "question_id": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+          "index": 2,
+          "body": "The result of the following for any non-negative integer x is 0: <font style=\"font-family:'Courier New'\">1 - (x + 2) % (x + 1)</font>",
+          "code": null,
+          "stats": {
+            "count": 386
+          },
+          "resources": []
+        },
+        {
+          "id": "92e61ecb-c90e-4fb4-9053-f6f850b84c8f",
+          "question_id": "bb37dd9f-7cdd-44ad-bc54-6ab7da168c86",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 2812
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 13,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3920,
+        "submissionsCorrect": 3609,
+        "timeSpent": "381518126",
+        "timeSpentVideo": "2323340",
+        "accuracy": 0.9206632653061224,
+        "difficulty": 0.3398009950248756
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "5496f368-36d7-4152-bb96-8ff79279fd2e",
+            "index": 0,
+            "body": "x: 5 y: 2",
+            "questionId": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+            "stats": {
+              "count": 21
+            },
+            "resources": []
+          },
+          {
+            "id": "0707bcda-4986-414d-bb81-b4a80f14b7f4",
+            "index": 1,
+            "body": "x: 3 y: 3",
+            "questionId": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+            "stats": {
+              "count": 3609
+            },
+            "resources": []
+          },
+          {
+            "id": "358a5f17-3447-41c4-84d4-c2ad4b6613bc",
+            "index": 2,
+            "body": "x: 5 y: 3",
+            "questionId": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+            "stats": {
+              "count": 48
+            },
+            "resources": []
+          },
+          {
+            "id": "e56e882a-46e6-4c12-a1ba-0c3be62301be",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+            "stats": {
+              "count": 204
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the first line of output generated by the code segment?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "14235731-1f81-5210-8cff-47f446201f3c",
+        "body": null,
+        "questionId": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1063,
+          "end": 1134
+        },
+        "resources": [
+          {
+            "id": "1b2774e7-0928-520a-9967-a4aa7b1af31c",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1063"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "14235731-1f81-5210-8cff-47f446201f3c",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "95d3f19b-58e2-41ff-b9f0-fa3c9f09817c",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nint main() {\n  int x = 19;\n  int y = 8;\n  int z = 5;\n\n  x= x % y;\n  y= y % z;\n  z = z % x;\n  \n  printf(\"x: %d y: %d\\n\", x, y);\n  printf(\"z: %d\\n\", z);\n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "36b2d3fd-ae6f-41b8-b72c-6c707b28daa8",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Modulus",
+          "stats": {
+            "count": 1,
+            "questions": 8,
+            "submissions": 25613,
+            "submissionsCorrect": 16612,
+            "timeSpent": "3558476100",
+            "timeSpentVideo": "49930305",
+            "accuracy": 0.6485768945457385,
+            "difficulty": 0.6020009333800024
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "5496f368-36d7-4152-bb96-8ff79279fd2e",
+          "question_id": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+          "index": 0,
+          "body": "x: 5 y: 2",
+          "code": null,
+          "stats": {
+            "count": 21
+          },
+          "resources": []
+        },
+        {
+          "id": "0707bcda-4986-414d-bb81-b4a80f14b7f4",
+          "question_id": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+          "index": 1,
+          "body": "x: 3 y: 3",
+          "code": null,
+          "stats": {
+            "count": 3609
+          },
+          "resources": []
+        },
+        {
+          "id": "358a5f17-3447-41c4-84d4-c2ad4b6613bc",
+          "question_id": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+          "index": 2,
+          "body": "x: 5 y: 3",
+          "code": null,
+          "stats": {
+            "count": 48
+          },
+          "resources": []
+        },
+        {
+          "id": "e56e882a-46e6-4c12-a1ba-0c3be62301be",
+          "question_id": "d83b668b-8627-4f36-b314-fcda6d8732c5",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 204
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 14,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 4228,
+        "submissionsCorrect": 3367,
+        "timeSpent": "182644063",
+        "timeSpentVideo": "3864975",
+        "accuracy": 0.7963576158940397,
+        "difficulty": 0.46048983364140483
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "a45dad84-552e-4aad-b768-bf40837551d5",
+            "index": 0,
+            "body": "z: 0",
+            "questionId": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+            "stats": {
+              "count": 317
+            },
+            "resources": []
+          },
+          {
+            "id": "6b2ecd59-7536-40bb-a81d-b72280c41fdc",
+            "index": 1,
+            "body": "z: 1",
+            "questionId": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+            "stats": {
+              "count": 72
+            },
+            "resources": []
+          },
+          {
+            "id": "0e0882d2-4cbe-4d46-914a-95188672403a",
+            "index": 2,
+            "body": "z: 2",
+            "questionId": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+            "stats": {
+              "count": 3367
+            },
+            "resources": []
+          },
+          {
+            "id": "afb0041e-1cdf-417c-af56-9b8b85237447",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+            "stats": {
+              "count": 441
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the second line of output generated by the code segment?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "e37ccab3-2cbf-5009-9699-7780486738f5",
+        "body": null,
+        "questionId": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1063,
+          "end": 1134
+        },
+        "resources": [
+          {
+            "id": "e5732653-a6e3-5159-b1a3-7d73620b42c4",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1063"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "e37ccab3-2cbf-5009-9699-7780486738f5",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "f6e72638-0dfd-44fd-a62a-ca7f31cd3fe3",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nint main() {\n  int x = 19;\n  int y = 8;\n  int z = 5;\n\n  x= x % y;\n  y= y % z;\n  z = z % x;\n  \n  printf(\"x: %d y: %d\\n\", x, y);\n  printf(\"z: %d\\n\", z);\n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "36b2d3fd-ae6f-41b8-b72c-6c707b28daa8",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Modulus",
+          "stats": {
+            "count": 1,
+            "questions": 8,
+            "submissions": 25613,
+            "submissionsCorrect": 16612,
+            "timeSpent": "3558476100",
+            "timeSpentVideo": "49930305",
+            "accuracy": 0.6485768945457385,
+            "difficulty": 0.6020009333800024
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "a45dad84-552e-4aad-b768-bf40837551d5",
+          "question_id": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+          "index": 0,
+          "body": "z: 0",
+          "code": null,
+          "stats": {
+            "count": 317
+          },
+          "resources": []
+        },
+        {
+          "id": "6b2ecd59-7536-40bb-a81d-b72280c41fdc",
+          "question_id": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+          "index": 1,
+          "body": "z: 1",
+          "code": null,
+          "stats": {
+            "count": 72
+          },
+          "resources": []
+        },
+        {
+          "id": "0e0882d2-4cbe-4d46-914a-95188672403a",
+          "question_id": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+          "index": 2,
+          "body": "z: 2",
+          "code": null,
+          "stats": {
+            "count": 3367
+          },
+          "resources": []
+        },
+        {
+          "id": "afb0041e-1cdf-417c-af56-9b8b85237447",
+          "question_id": "ce1bfa40-5a21-40b2-817c-64b10a8735bf",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 441
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 15,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3085,
+        "submissionsCorrect": 2837,
+        "timeSpent": "285499259",
+        "timeSpentVideo": "528399",
+        "accuracy": 0.9196110210696921,
+        "difficulty": 0.34356357927786496
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "6b71bf9c-f612-4c2f-a6d7-476abafa0035",
+            "index": 0,
+            "body": "Result #1: 2",
+            "questionId": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+            "stats": {
+              "count": 2837
+            },
+            "resources": []
+          },
+          {
+            "id": "77b4164d-4699-4e17-a58d-e149c99fa68d",
+            "index": 1,
+            "body": "Result #1: 1",
+            "questionId": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+            "stats": {
+              "count": 129
+            },
+            "resources": []
+          },
+          {
+            "id": "bc176267-8859-4b54-ab5b-5c7ea5437e6c",
+            "index": 2,
+            "body": "Result #1: 0",
+            "questionId": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+            "stats": {
+              "count": 52
+            },
+            "resources": []
+          },
+          {
+            "id": "4d32bf8f-2f57-4072-9ee5-229911731863",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+            "stats": {
+              "count": 40
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the first line of output generated by the code segment?",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "2fd5ef93-6b54-5090-9d7f-1944c9f8c6f0",
+        "body": null,
+        "questionId": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1134,
+          "end": 1180
+        },
+        "resources": [
+          {
+            "id": "b6af618d-4874-5b0d-804f-fdab531abe99",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1134"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "2fd5ef93-6b54-5090-9d7f-1944c9f8c6f0",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "f8b5d126-043a-42ff-8b41-550cf421577c",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nint main() {\n  int x = 3;\n  int y = 18;\n  int z = 12;\n\n  y %= x + 1;\n  printf(\"Result #1: %d\\n\", y);\n  printf(\"Result #2: %d\\n\", ++x + z-- / 3);\n\n  z += z / --x;\n\n  printf(\"Result #3: %d\\n\", z + x);\n  \n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "6b71bf9c-f612-4c2f-a6d7-476abafa0035",
+          "question_id": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+          "index": 0,
+          "body": "Result #1: 2",
+          "code": null,
+          "stats": {
+            "count": 2837
+          },
+          "resources": []
+        },
+        {
+          "id": "77b4164d-4699-4e17-a58d-e149c99fa68d",
+          "question_id": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+          "index": 1,
+          "body": "Result #1: 1",
+          "code": null,
+          "stats": {
+            "count": 129
+          },
+          "resources": []
+        },
+        {
+          "id": "bc176267-8859-4b54-ab5b-5c7ea5437e6c",
+          "question_id": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+          "index": 2,
+          "body": "Result #1: 0",
+          "code": null,
+          "stats": {
+            "count": 52
+          },
+          "resources": []
+        },
+        {
+          "id": "4d32bf8f-2f57-4072-9ee5-229911731863",
+          "question_id": "1fb2e8f0-f279-48df-96a1-6777aa12bc53",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 40
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 16,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3491,
+        "submissionsCorrect": 2573,
+        "timeSpent": "264360726",
+        "timeSpentVideo": "2958773",
+        "accuracy": 0.7370380979661988,
+        "difficulty": 0.5195627958785853
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "299882c2-6198-4aa7-a1a6-fe18a9468f28",
+            "index": 0,
+            "body": "Result #2: 7",
+            "questionId": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+            "stats": {
+              "count": 200
+            },
+            "resources": []
+          },
+          {
+            "id": "898e00db-a076-4099-9476-70bf92bde6a8",
+            "index": 1,
+            "body": "Result #2: 5",
+            "questionId": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+            "stats": {
+              "count": 610
+            },
+            "resources": []
+          },
+          {
+            "id": "1e241219-3b43-4370-a9a5-79fda5b8fd27",
+            "index": 2,
+            "body": "Result #2: 8",
+            "questionId": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+            "stats": {
+              "count": 2573
+            },
+            "resources": []
+          },
+          {
+            "id": "219eb38e-7b2a-48db-a4d2-76d3925956ed",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+            "stats": {
+              "count": 77
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the second line of output generated by the code segment?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "637e4400-ec57-5745-9ea6-87a3a6fad2ce",
+        "body": null,
+        "questionId": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1180,
+          "end": 1237
+        },
+        "resources": [
+          {
+            "id": "f8f79882-1129-56fb-8f07-977adf32b96b",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1180"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "637e4400-ec57-5745-9ea6-87a3a6fad2ce",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "08b44eb9-bda1-4d61-8664-ad46e6f1d86b",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nint main() {\n  int x = 3;\n  int y = 18;\n  int z = 12;\n\n  y %= x + 1;\n  printf(\"Result #1: %d\\n\", y);\n  printf(\"Result #2: %d\\n\", ++x + z-- / 3);\n\n  z += z / --x;\n\n  printf(\"Result #3: %d\\n\", z + x);\n  \n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "299882c2-6198-4aa7-a1a6-fe18a9468f28",
+          "question_id": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+          "index": 0,
+          "body": "Result #2: 7",
+          "code": null,
+          "stats": {
+            "count": 200
+          },
+          "resources": []
+        },
+        {
+          "id": "898e00db-a076-4099-9476-70bf92bde6a8",
+          "question_id": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+          "index": 1,
+          "body": "Result #2: 5",
+          "code": null,
+          "stats": {
+            "count": 610
+          },
+          "resources": []
+        },
+        {
+          "id": "1e241219-3b43-4370-a9a5-79fda5b8fd27",
+          "question_id": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+          "index": 2,
+          "body": "Result #2: 8",
+          "code": null,
+          "stats": {
+            "count": 2573
+          },
+          "resources": []
+        },
+        {
+          "id": "219eb38e-7b2a-48db-a4d2-76d3925956ed",
+          "question_id": "009c50d4-5cae-4d20-97cb-b8d36541eff1",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 77
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 17,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3593,
+        "submissionsCorrect": 2347,
+        "timeSpent": "356258028",
+        "timeSpentVideo": "3697966",
+        "accuracy": 0.6532145839131644,
+        "difficulty": 0.6009341998375305
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "b5f544bb-eb9c-4ab8-ab9b-6f078d9e9141",
+            "index": 0,
+            "body": "Result #3: 10",
+            "questionId": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+            "stats": {
+              "count": 37
+            },
+            "resources": []
+          },
+          {
+            "id": "82869ad9-7cdf-4f29-beea-0e1ebe3f5790",
+            "index": 1,
+            "body": "Result #3: 17",
+            "questionId": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+            "stats": {
+              "count": 2347
+            },
+            "resources": []
+          },
+          {
+            "id": "e7991325-f75f-4dcc-9d26-b2eafcddc236",
+            "index": 2,
+            "body": "Result #3: 18",
+            "questionId": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+            "stats": {
+              "count": 435
+            },
+            "resources": []
+          },
+          {
+            "id": "60bf8509-296f-436b-bcaf-64802c56e7c6",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+            "stats": {
+              "count": 720
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the third line of output generated by the code segment?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "b6767594-3694-5e56-9be6-9f12a12ca4ba",
+        "body": null,
+        "questionId": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1237,
+          "end": 1296
+        },
+        "resources": [
+          {
+            "id": "bcefae4d-93ad-5d93-b9f7-6afdf67b6f94",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1237"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "b6767594-3694-5e56-9be6-9f12a12ca4ba",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "5dd33dc7-8a21-448e-8f56-a75eee667eae",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nint main() {\n  int x = 3;\n  int y = 18;\n  int z = 12;\n\n  y %= x + 1;\n  printf(\"Result #1: %d\\n\", y);\n  printf(\"Result #2: %d\\n\", ++x + z-- / 3);\n\n  z += z / --x;\n\n  printf(\"Result #3: %d\\n\", z + x);\n  \n  return(0);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "b5f544bb-eb9c-4ab8-ab9b-6f078d9e9141",
+          "question_id": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+          "index": 0,
+          "body": "Result #3: 10",
+          "code": null,
+          "stats": {
+            "count": 37
+          },
+          "resources": []
+        },
+        {
+          "id": "82869ad9-7cdf-4f29-beea-0e1ebe3f5790",
+          "question_id": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+          "index": 1,
+          "body": "Result #3: 17",
+          "code": null,
+          "stats": {
+            "count": 2347
+          },
+          "resources": []
+        },
+        {
+          "id": "e7991325-f75f-4dcc-9d26-b2eafcddc236",
+          "question_id": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+          "index": 2,
+          "body": "Result #3: 18",
+          "code": null,
+          "stats": {
+            "count": 435
+          },
+          "resources": []
+        },
+        {
+          "id": "60bf8509-296f-436b-bcaf-64802c56e7c6",
+          "question_id": "c6c6184b-269e-4fda-ba7e-50f9b9b4f949",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 720
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 18,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 6557,
+        "submissionsCorrect": 5101,
+        "timeSpent": "685386074",
+        "timeSpentVideo": "9100952",
+        "accuracy": 0.777947231965838,
+        "difficulty": 0.4762280306444344
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "a1f5f7a8-b3fd-48a0-8de0-7f5bcc1c665f",
+            "index": 0,
+            "body": "A variable declared in the local declaration section of a function can have the same identifier as one of the parameters of the same function.",
+            "questionId": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+            "stats": {
+              "count": 5101
+            },
+            "resources": []
+          },
+          {
+            "id": "1f64b55f-9ccf-4e34-88d8-7dcae9c59989",
+            "index": 1,
+            "body": "A local variable cannot be referenced through its identifier outside of the function in which it is defined.",
+            "questionId": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+            "stats": {
+              "count": 310
+            },
+            "resources": []
+          },
+          {
+            "id": "54a9a054-f1a0-438b-b141-99221769e403",
+            "index": 2,
+            "body": "Parameters are defined as local variables in the first line of the function definition and should not be re-defined within the local declaration section of the function.",
+            "questionId": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+            "stats": {
+              "count": 606
+            },
+            "resources": []
+          },
+          {
+            "id": "522aaacb-8db5-4b28-adae-b02c0f8afa3f",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+            "stats": {
+              "count": 472
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding user-defined functions is FALSE?",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "670c57bb-ed8e-577e-9cb2-a50a65588054",
+        "body": null,
+        "questionId": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1296,
+          "end": 1419
+        },
+        "resources": [
+          {
+            "id": "7f4bf6e5-3012-5304-b754-e549bf9878a6",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1296"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "670c57bb-ed8e-577e-9cb2-a50a65588054",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "True-False E1",
+          "stats": {
+            "count": 1,
+            "questions": 68,
+            "submissions": 451524,
+            "submissionsCorrect": 300995,
+            "timeSpent": "39428602436",
+            "timeSpentVideo": "781442088",
+            "accuracy": 0.6666201575110071,
+            "difficulty": 0.5834167360459143
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "a1f5f7a8-b3fd-48a0-8de0-7f5bcc1c665f",
+          "question_id": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+          "index": 0,
+          "body": "A variable declared in the local declaration section of a function can have the same identifier as one of the parameters of the same function.",
+          "code": null,
+          "stats": {
+            "count": 5101
+          },
+          "resources": []
+        },
+        {
+          "id": "1f64b55f-9ccf-4e34-88d8-7dcae9c59989",
+          "question_id": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+          "index": 1,
+          "body": "A local variable cannot be referenced through its identifier outside of the function in which it is defined.",
+          "code": null,
+          "stats": {
+            "count": 310
+          },
+          "resources": []
+        },
+        {
+          "id": "54a9a054-f1a0-438b-b141-99221769e403",
+          "question_id": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+          "index": 2,
+          "body": "Parameters are defined as local variables in the first line of the function definition and should not be re-defined within the local declaration section of the function.",
+          "code": null,
+          "stats": {
+            "count": 606
+          },
+          "resources": []
+        },
+        {
+          "id": "522aaacb-8db5-4b28-adae-b02c0f8afa3f",
+          "question_id": "0d7dbc5b-2df5-4db3-b2f0-bafbe7d5449f",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 472
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 19,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 2922,
+        "submissionsCorrect": 2710,
+        "timeSpent": "308075419",
+        "timeSpentVideo": "783498",
+        "accuracy": 0.9274469541409993,
+        "difficulty": 0.336697551290536
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "0dac75c6-3e3c-4201-ae96-5bbab6b654d4",
+            "index": 0,
+            "body": "Result #1: 45",
+            "questionId": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+            "stats": {
+              "count": 136
+            },
+            "resources": []
+          },
+          {
+            "id": "2ef21678-cab4-4db0-a8f9-cb08ea67517c",
+            "index": 1,
+            "body": "Result #1: 54",
+            "questionId": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+            "stats": {
+              "count": 2710
+            },
+            "resources": []
+          },
+          {
+            "id": "c25fd33a-8ecd-4fed-9d09-e4d92c1c418a",
+            "index": 2,
+            "body": "Result #1: 99",
+            "questionId": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+            "stats": {
+              "count": 6
+            },
+            "resources": []
+          },
+          {
+            "id": "7af70058-6ac9-485e-afdd-1422d7f3bf8c",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+            "stats": {
+              "count": 45
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the first line of output generated by the program?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "03a74132-df5d-5f0e-b094-c884aa226d14",
+        "body": null,
+        "questionId": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1419,
+          "end": 1484
+        },
+        "resources": [
+          {
+            "id": "a71c8e77-5ef0-5cef-8838-a46eb97e551e",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1419"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "03a74132-df5d-5f0e-b094-c884aa226d14",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "b972ab3b-5ea7-473a-b1b6-7b972b01deca",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\nint newDigits(int);\n\nint main()\n{\n  printf(\"Result #1: %d\\n\", newDigits(45));\n  printf(\"Result #2: %d\\n\", newDigits(213));\n  printf(\"Result #3: %d\\n\", newDigits(7));\n\n  return(0);\n}\n\nint newDigits(int x)\n{\n  int a;\n  int b;\n\n  a = x % 10;\n  b = x / 10;\n  x = a * 10 + b;\n  return(x);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "0dac75c6-3e3c-4201-ae96-5bbab6b654d4",
+          "question_id": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+          "index": 0,
+          "body": "Result #1: 45",
+          "code": null,
+          "stats": {
+            "count": 136
+          },
+          "resources": []
+        },
+        {
+          "id": "2ef21678-cab4-4db0-a8f9-cb08ea67517c",
+          "question_id": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+          "index": 1,
+          "body": "Result #1: 54",
+          "code": null,
+          "stats": {
+            "count": 2710
+          },
+          "resources": []
+        },
+        {
+          "id": "c25fd33a-8ecd-4fed-9d09-e4d92c1c418a",
+          "question_id": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+          "index": 2,
+          "body": "Result #1: 99",
+          "code": null,
+          "stats": {
+            "count": 6
+          },
+          "resources": []
+        },
+        {
+          "id": "7af70058-6ac9-485e-afdd-1422d7f3bf8c",
+          "question_id": "b75e9ae1-a91c-49e5-b1ae-9960571192b7",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 45
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 20,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 2796,
+        "submissionsCorrect": 2572,
+        "timeSpent": "209458103",
+        "timeSpentVideo": "254232",
+        "accuracy": 0.9198855507868383,
+        "difficulty": 0.3446132596685083
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "17170d8c-98a4-4f07-af5b-0fefac5a4c1c",
+            "index": 0,
+            "body": "Result #2: 31",
+            "questionId": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+            "stats": {
+              "count": 49
+            },
+            "resources": []
+          },
+          {
+            "id": "fd15eaa9-69d5-4d45-adb0-e0f0d077a999",
+            "index": 1,
+            "body": "Result #2: 51",
+            "questionId": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+            "stats": {
+              "count": 2572
+            },
+            "resources": []
+          },
+          {
+            "id": "0af939df-2761-4e47-909c-3b9d4b1bb2ca",
+            "index": 2,
+            "body": "Result #2: 231",
+            "questionId": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+            "stats": {
+              "count": 62
+            },
+            "resources": []
+          },
+          {
+            "id": "3b86bfc7-640d-43f3-98fa-7fe8723bf83e",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+            "stats": {
+              "count": 98
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the second line of output generated by the program?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "3c7e6dc4-1ea4-50ac-a974-46f1861419df",
+        "body": null,
+        "questionId": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1484,
+          "end": 1546
+        },
+        "resources": [
+          {
+            "id": "bc7a3cee-ad79-5a58-b17b-67db4b18b7fa",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1484"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "3c7e6dc4-1ea4-50ac-a974-46f1861419df",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "40e3165f-451d-40a9-ac90-403b522c78be",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\nint newDigits(int);\n\nint main()\n{\n  printf(\"Result #1: %d\\n\", newDigits(45));\n  printf(\"Result #2: %d\\n\", newDigits(213));\n  printf(\"Result #3: %d\\n\", newDigits(7));\n\n  return(0);\n}\n\nint newDigits(int x)\n{\n  int a;\n  int b;\n\n  a = x % 10;\n  b = x / 10;\n  x = a * 10 + b;\n  return(x);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "17170d8c-98a4-4f07-af5b-0fefac5a4c1c",
+          "question_id": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+          "index": 0,
+          "body": "Result #2: 31",
+          "code": null,
+          "stats": {
+            "count": 49
+          },
+          "resources": []
+        },
+        {
+          "id": "fd15eaa9-69d5-4d45-adb0-e0f0d077a999",
+          "question_id": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+          "index": 1,
+          "body": "Result #2: 51",
+          "code": null,
+          "stats": {
+            "count": 2572
+          },
+          "resources": []
+        },
+        {
+          "id": "0af939df-2761-4e47-909c-3b9d4b1bb2ca",
+          "question_id": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+          "index": 2,
+          "body": "Result #2: 231",
+          "code": null,
+          "stats": {
+            "count": 62
+          },
+          "resources": []
+        },
+        {
+          "id": "3b86bfc7-640d-43f3-98fa-7fe8723bf83e",
+          "question_id": "b6b095db-83ce-40bd-ad8f-f75e68ade445",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 98
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 21,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 2908,
+        "submissionsCorrect": 2443,
+        "timeSpent": "123356519",
+        "timeSpentVideo": "677453",
+        "accuracy": 0.8400962861072903,
+        "difficulty": 0.42121010638297873
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "cb3acee8-d179-42b6-886c-5b6a86fac354",
+            "index": 0,
+            "body": "Result #3: 0",
+            "questionId": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+            "stats": {
+              "count": 304
+            },
+            "resources": []
+          },
+          {
+            "id": "d1101d0b-1cb4-4851-980c-d16768b99ed4",
+            "index": 1,
+            "body": "Result #3: 7",
+            "questionId": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+            "stats": {
+              "count": 111
+            },
+            "resources": []
+          },
+          {
+            "id": "5a98cabd-57c3-4b36-b144-f2e94ac991de",
+            "index": 2,
+            "body": "Result #3: 70",
+            "questionId": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+            "stats": {
+              "count": 2443
+            },
+            "resources": []
+          },
+          {
+            "id": "42a24465-0b3a-418c-b255-a2cb8ef6fbcf",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+            "stats": {
+              "count": 24
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the third line of output generated by the program?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "5a6cdbe0-3085-5aee-82af-6e4d1d76fc27",
+        "body": null,
+        "questionId": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1546,
+          "end": 1589
+        },
+        "resources": [
+          {
+            "id": "4a1a31fa-32e8-5aa0-a7d7-37499a88e3ad",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1546"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "5a6cdbe0-3085-5aee-82af-6e4d1d76fc27",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "a576b0ec-a754-429e-9d5a-d0542ad7c7ba",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\nint newDigits(int);\n\nint main()\n{\n  printf(\"Result #1: %d\\n\", newDigits(45));\n  printf(\"Result #2: %d\\n\", newDigits(213));\n  printf(\"Result #3: %d\\n\", newDigits(7));\n\n  return(0);\n}\n\nint newDigits(int x)\n{\n  int a;\n  int b;\n\n  a = x % 10;\n  b = x / 10;\n  x = a * 10 + b;\n  return(x);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "cb3acee8-d179-42b6-886c-5b6a86fac354",
+          "question_id": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+          "index": 0,
+          "body": "Result #3: 0",
+          "code": null,
+          "stats": {
+            "count": 304
+          },
+          "resources": []
+        },
+        {
+          "id": "d1101d0b-1cb4-4851-980c-d16768b99ed4",
+          "question_id": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+          "index": 1,
+          "body": "Result #3: 7",
+          "code": null,
+          "stats": {
+            "count": 111
+          },
+          "resources": []
+        },
+        {
+          "id": "5a98cabd-57c3-4b36-b144-f2e94ac991de",
+          "question_id": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+          "index": 2,
+          "body": "Result #3: 70",
+          "code": null,
+          "stats": {
+            "count": 2443
+          },
+          "resources": []
+        },
+        {
+          "id": "42a24465-0b3a-418c-b255-a2cb8ef6fbcf",
+          "question_id": "3b44c9ae-6c86-4bce-995b-639790d72bd7",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 24
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 22,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 5785,
+        "submissionsCorrect": 4542,
+        "timeSpent": "502068101",
+        "timeSpentVideo": "11004500",
+        "accuracy": 0.785133967156439,
+        "difficulty": 0.4697111299915038
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "ae0bfb48-bc2e-4b35-92f0-858bc5c7594d",
+            "index": 0,
+            "body": "Not all functions that utilize pass by address are void functions.",
+            "questionId": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+            "stats": {
+              "count": 186
+            },
+            "resources": []
+          },
+          {
+            "id": "526d978b-b735-46c4-9bce-7d961b78302b",
+            "index": 1,
+            "body": "When working with a parameter that has been passed by address it is unnecessary to use the address operator in the scanf because a pointer variable already represents a memory location.",
+            "questionId": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+            "stats": {
+              "count": 728
+            },
+            "resources": []
+          },
+          {
+            "id": "c6fa69f2-a40f-47d7-aad3-02b48ed1912f",
+            "index": 2,
+            "body": "A function that passes at least one parameter by address must pass them all by address.",
+            "questionId": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+            "stats": {
+              "count": 4542
+            },
+            "resources": []
+          },
+          {
+            "id": "b0883f0c-35cc-42b0-9905-d2a495151c61",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+            "stats": {
+              "count": 259
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding user-defined functions is FALSE?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "febf5dd0-b0bb-5f62-8fb1-c065191847b9",
+        "body": null,
+        "questionId": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1589,
+          "end": 1767
+        },
+        "resources": [
+          {
+            "id": "a05a6b8e-101e-5c24-b8be-a572b1e22f72",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1589"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "febf5dd0-b0bb-5f62-8fb1-c065191847b9",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "True-False E1",
+          "stats": {
+            "count": 1,
+            "questions": 68,
+            "submissions": 451524,
+            "submissionsCorrect": 300995,
+            "timeSpent": "39428602436",
+            "timeSpentVideo": "781442088",
+            "accuracy": 0.6666201575110071,
+            "difficulty": 0.5834167360459143
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "ae0bfb48-bc2e-4b35-92f0-858bc5c7594d",
+          "question_id": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+          "index": 0,
+          "body": "Not all functions that utilize pass by address are void functions.",
+          "code": null,
+          "stats": {
+            "count": 186
+          },
+          "resources": []
+        },
+        {
+          "id": "526d978b-b735-46c4-9bce-7d961b78302b",
+          "question_id": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+          "index": 1,
+          "body": "When working with a parameter that has been passed by address it is unnecessary to use the address operator in the scanf because a pointer variable already represents a memory location.",
+          "code": null,
+          "stats": {
+            "count": 728
+          },
+          "resources": []
+        },
+        {
+          "id": "c6fa69f2-a40f-47d7-aad3-02b48ed1912f",
+          "question_id": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+          "index": 2,
+          "body": "A function that passes at least one parameter by address must pass them all by address.",
+          "code": null,
+          "stats": {
+            "count": 4542
+          },
+          "resources": []
+        },
+        {
+          "id": "b0883f0c-35cc-42b0-9905-d2a495151c61",
+          "question_id": "b11f9be2-0597-4e1c-a18e-21adf77967fc",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 259
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 23,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3478,
+        "submissionsCorrect": 2095,
+        "timeSpent": "414180058",
+        "timeSpentVideo": "6185039",
+        "accuracy": 0.6023576768257619,
+        "difficulty": 0.6505030743432085
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "cd553256-cda5-4176-a32f-84ae2fe7a81e",
+            "index": 0,
+            "body": "Result #1: 0",
+            "questionId": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+            "stats": {
+              "count": 267
+            },
+            "resources": []
+          },
+          {
+            "id": "37eb882e-2940-464c-84d9-4ade2eeca87b",
+            "index": 1,
+            "body": "Result #1: 3",
+            "questionId": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+            "stats": {
+              "count": 79
+            },
+            "resources": []
+          },
+          {
+            "id": "a0b18238-3d05-430b-8c4a-7d33017f4c44",
+            "index": 2,
+            "body": "Result #1: 6",
+            "questionId": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+            "stats": {
+              "count": 967
+            },
+            "resources": []
+          },
+          {
+            "id": "9c1aaa2d-9bf2-45bf-a508-518ff40433f6",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+            "stats": {
+              "count": 2095
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the first line of output generated by the program?",
+        "solution": [
+          3
+        ]
+      },
+      "explanation": {
+        "id": "f4210440-3516-54d9-b4b7-4070be662392",
+        "body": null,
+        "questionId": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1767,
+          "end": 1837
+        },
+        "resources": [
+          {
+            "id": "df22578d-93ba-591f-a919-344d0a715680",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1767"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "f4210440-3516-54d9-b4b7-4070be662392",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "a8e353e1-c85e-4155-955f-ce66a89898b1",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\nint makeChanges(int, int);\n\nint main()\n{\n  int x = 5;\n  int y = 3;\n  \n  printf(\"Result #1: %d\\n\", makeChanges(x, y));\n  printf(\"Result #2: %d\\n\", makeChanges(x++, ++y));\n\n  x = makeChanges(x, makeChanges(7, 4));\n  printf(\"Result #3: %d\\n\", x);\n  \n  return(0);\n}\n\nint makeChanges(int x, int y)\n{\n  return(x % y * y % x);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "cd553256-cda5-4176-a32f-84ae2fe7a81e",
+          "question_id": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+          "index": 0,
+          "body": "Result #1: 0",
+          "code": null,
+          "stats": {
+            "count": 267
+          },
+          "resources": []
+        },
+        {
+          "id": "37eb882e-2940-464c-84d9-4ade2eeca87b",
+          "question_id": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+          "index": 1,
+          "body": "Result #1: 3",
+          "code": null,
+          "stats": {
+            "count": 79
+          },
+          "resources": []
+        },
+        {
+          "id": "a0b18238-3d05-430b-8c4a-7d33017f4c44",
+          "question_id": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+          "index": 2,
+          "body": "Result #1: 6",
+          "code": null,
+          "stats": {
+            "count": 967
+          },
+          "resources": []
+        },
+        {
+          "id": "9c1aaa2d-9bf2-45bf-a508-518ff40433f6",
+          "question_id": "62ddf3d0-1cbd-4018-bd7a-eccb60fb3884",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 2095
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "4669613f-1851-4dba-949e-c5684cd7091b",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 24,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 2845,
+        "submissionsCorrect": 2339,
+        "timeSpent": "212059728",
+        "timeSpentVideo": "1400502",
+        "accuracy": 0.8221441124780317,
+        "difficulty": 0.4387945670628184
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "f4049693-2461-4b8a-ab3b-bbeb47817dfe",
+            "index": 0,
+            "body": "Result #2: 0",
+            "questionId": "4669613f-1851-4dba-949e-c5684cd7091b",
+            "stats": {
+              "count": 243
+            },
+            "resources": []
+          },
+          {
+            "id": "9aa01507-cb08-4bdf-b925-6472ddda14d5",
+            "index": 1,
+            "body": "Result #2: 4",
+            "questionId": "4669613f-1851-4dba-949e-c5684cd7091b",
+            "stats": {
+              "count": 2339
+            },
+            "resources": []
+          },
+          {
+            "id": "2bb2ef45-42cf-46d6-a9a8-17e9bb24c8ae",
+            "index": 2,
+            "body": "Result #2: 5",
+            "questionId": "4669613f-1851-4dba-949e-c5684cd7091b",
+            "stats": {
+              "count": 61
+            },
+            "resources": []
+          },
+          {
+            "id": "93b916e4-a339-408d-86c4-35193193af3f",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "4669613f-1851-4dba-949e-c5684cd7091b",
+            "stats": {
+              "count": 177
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the second line of output generated by the program?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "45431e87-67be-5b08-8dd8-9fecc3ec49be",
+        "body": null,
+        "questionId": "4669613f-1851-4dba-949e-c5684cd7091b",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1837,
+          "end": 1894
+        },
+        "resources": [
+          {
+            "id": "ac2b2471-e1e5-580b-a184-44aec7ae4850",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1837"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "45431e87-67be-5b08-8dd8-9fecc3ec49be",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "33955a29-49d7-4377-9164-7062616e5368",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\nint makeChanges(int, int);\n\nint main()\n{\n  int x = 5;\n  int y = 3;\n  \n  printf(\"Result #1: %d\\n\", makeChanges(x, y));\n  printf(\"Result #2: %d\\n\", makeChanges(x++, ++y));\n\n  x = makeChanges(x, makeChanges(7, 4));\n  printf(\"Result #3: %d\\n\", x);\n  \n  return(0);\n}\n\nint makeChanges(int x, int y)\n{\n  return(x % y * y % x);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "4669613f-1851-4dba-949e-c5684cd7091b",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "f4049693-2461-4b8a-ab3b-bbeb47817dfe",
+          "question_id": "4669613f-1851-4dba-949e-c5684cd7091b",
+          "index": 0,
+          "body": "Result #2: 0",
+          "code": null,
+          "stats": {
+            "count": 243
+          },
+          "resources": []
+        },
+        {
+          "id": "9aa01507-cb08-4bdf-b925-6472ddda14d5",
+          "question_id": "4669613f-1851-4dba-949e-c5684cd7091b",
+          "index": 1,
+          "body": "Result #2: 4",
+          "code": null,
+          "stats": {
+            "count": 2339
+          },
+          "resources": []
+        },
+        {
+          "id": "2bb2ef45-42cf-46d6-a9a8-17e9bb24c8ae",
+          "question_id": "4669613f-1851-4dba-949e-c5684cd7091b",
+          "index": 2,
+          "body": "Result #2: 5",
+          "code": null,
+          "stats": {
+            "count": 61
+          },
+          "resources": []
+        },
+        {
+          "id": "93b916e4-a339-408d-86c4-35193193af3f",
+          "question_id": "4669613f-1851-4dba-949e-c5684cd7091b",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 177
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 25,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 2954,
+        "submissionsCorrect": 2052,
+        "timeSpent": "269975431",
+        "timeSpentVideo": "2692747",
+        "accuracy": 0.6946513202437373,
+        "difficulty": 0.5617223313686968
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "1efd7e77-4cd5-46fa-9eae-d26e8cc7a633",
+            "index": 0,
+            "body": "Result #3: 5",
+            "questionId": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+            "stats": {
+              "count": 2052
+            },
+            "resources": []
+          },
+          {
+            "id": "cbdc5cc1-8417-4315-9c9b-718fdc69cf53",
+            "index": 1,
+            "body": "Result #3: 4",
+            "questionId": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+            "stats": {
+              "count": 63
+            },
+            "resources": []
+          },
+          {
+            "id": "4ddffd2d-e7c4-4c99-94b2-f67ae0b4dd19",
+            "index": 2,
+            "body": "Result #3: 0",
+            "questionId": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+            "stats": {
+              "count": 666
+            },
+            "resources": []
+          },
+          {
+            "id": "2a278fc4-47b1-4f14-b9b2-90407a533ab5",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+            "stats": {
+              "count": 133
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the third line of output generated by the program?",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "bd1f8287-4da8-5175-9f2d-c859901ec81a",
+        "body": null,
+        "questionId": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1894,
+          "end": 1953
+        },
+        "resources": [
+          {
+            "id": "8e746b00-dddf-57cd-9c96-843676cf0051",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1894"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "bd1f8287-4da8-5175-9f2d-c859901ec81a",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "7dff09c0-15c8-4c71-bbde-0ad6cb9781c5",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\nint makeChanges(int, int);\n\nint main()\n{\n  int x = 5;\n  int y = 3;\n  \n  printf(\"Result #1: %d\\n\", makeChanges(x, y));\n  printf(\"Result #2: %d\\n\", makeChanges(x++, ++y));\n\n  x = makeChanges(x, makeChanges(7, 4));\n  printf(\"Result #3: %d\\n\", x);\n  \n  return(0);\n}\n\nint makeChanges(int x, int y)\n{\n  return(x % y * y % x);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "1efd7e77-4cd5-46fa-9eae-d26e8cc7a633",
+          "question_id": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+          "index": 0,
+          "body": "Result #3: 5",
+          "code": null,
+          "stats": {
+            "count": 2052
+          },
+          "resources": []
+        },
+        {
+          "id": "cbdc5cc1-8417-4315-9c9b-718fdc69cf53",
+          "question_id": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+          "index": 1,
+          "body": "Result #3: 4",
+          "code": null,
+          "stats": {
+            "count": 63
+          },
+          "resources": []
+        },
+        {
+          "id": "4ddffd2d-e7c4-4c99-94b2-f67ae0b4dd19",
+          "question_id": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+          "index": 2,
+          "body": "Result #3: 0",
+          "code": null,
+          "stats": {
+            "count": 666
+          },
+          "resources": []
+        },
+        {
+          "id": "2a278fc4-47b1-4f14-b9b2-90407a533ab5",
+          "question_id": "c9f5e3fe-aa95-4b04-9013-18da0062fc1e",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 133
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 26,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 5187,
+        "submissionsCorrect": 4691,
+        "timeSpent": "421705426",
+        "timeSpentVideo": "2079974",
+        "accuracy": 0.904376325428957,
+        "difficulty": 0.35327217703801783
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "406466e4-09c5-428d-a416-bd41f628610b",
+            "index": 0,
+            "body": "With the use of pass by address it is now permissible for a function to be written to complete several sub-tasks of the program.",
+            "questionId": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+            "stats": {
+              "count": 235
+            },
+            "resources": []
+          },
+          {
+            "id": "c1bd41ab-666d-4f93-b323-4c378459fc48",
+            "index": 1,
+            "body": "It is a good design practice to create a user-defined function such that it is testable apart from the rest of the program.",
+            "questionId": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+            "stats": {
+              "count": 4691
+            },
+            "resources": []
+          },
+          {
+            "id": "b2ebae3b-d889-49bd-bf21-632d86bb01d8",
+            "index": 2,
+            "body": "A function that accomplishes multiple processes is functionally cohesive.",
+            "questionId": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+            "stats": {
+              "count": 151
+            },
+            "resources": []
+          },
+          {
+            "id": "3a9bbaad-f89a-43f8-a646-f43f8c84209e",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+            "stats": {
+              "count": 81
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding course standards and user-defined function design is TRUE?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "fc474142-2540-5ed6-ae82-1403b16f2e30",
+        "body": null,
+        "questionId": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 1953,
+          "end": 2079
+        },
+        "resources": [
+          {
+            "id": "ab199505-c644-52a5-b56f-2f788ee18df3",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=1953"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "fc474142-2540-5ed6-ae82-1403b16f2e30",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "True-False E1",
+          "stats": {
+            "count": 1,
+            "questions": 68,
+            "submissions": 451524,
+            "submissionsCorrect": 300995,
+            "timeSpent": "39428602436",
+            "timeSpentVideo": "781442088",
+            "accuracy": 0.6666201575110071,
+            "difficulty": 0.5834167360459143
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "406466e4-09c5-428d-a416-bd41f628610b",
+          "question_id": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+          "index": 0,
+          "body": "With the use of pass by address it is now permissible for a function to be written to complete several sub-tasks of the program.",
+          "code": null,
+          "stats": {
+            "count": 235
+          },
+          "resources": []
+        },
+        {
+          "id": "c1bd41ab-666d-4f93-b323-4c378459fc48",
+          "question_id": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+          "index": 1,
+          "body": "It is a good design practice to create a user-defined function such that it is testable apart from the rest of the program.",
+          "code": null,
+          "stats": {
+            "count": 4691
+          },
+          "resources": []
+        },
+        {
+          "id": "b2ebae3b-d889-49bd-bf21-632d86bb01d8",
+          "question_id": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+          "index": 2,
+          "body": "A function that accomplishes multiple processes is functionally cohesive.",
+          "code": null,
+          "stats": {
+            "count": 151
+          },
+          "resources": []
+        },
+        {
+          "id": "3a9bbaad-f89a-43f8-a646-f43f8c84209e",
+          "question_id": "e8615cd6-d4f4-4843-8d10-b754d0da24ab",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 81
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 27,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 4978,
+        "submissionsCorrect": 3533,
+        "timeSpent": "164912303",
+        "timeSpentVideo": "6179540",
+        "accuracy": 0.7097227802330253,
+        "difficulty": 0.5444072469476172
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "1f589662-e516-40f0-a76e-aac1dfb46239",
+            "index": 0,
+            "body": "<font style=\"font-family:'Courier New'\">seed = srand();</font>",
+            "questionId": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+            "stats": {
+              "count": 917
+            },
+            "resources": []
+          },
+          {
+            "id": "aa059f0c-2eaa-4531-b5da-d9431c1f34c1",
+            "index": 1,
+            "body": "<font style=\"font-family:'Courier New'\">srand(seed);</font>",
+            "questionId": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+            "stats": {
+              "count": 3533
+            },
+            "resources": []
+          },
+          {
+            "id": "0b1a49bf-a09c-46ba-9802-fcf7983f644a",
+            "index": 2,
+            "body": "<font style=\"font-family:'Courier New'\">seed = rand(seed);</font>",
+            "questionId": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+            "stats": {
+              "count": 273
+            },
+            "resources": []
+          },
+          {
+            "id": "9c94d55c-1394-470f-81f8-ac44b0cf04ef",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+            "stats": {
+              "count": 143
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the correct use for the srand function call?",
+        "solution": [
+          1
+        ]
+      },
+      "explanation": {
+        "id": "251b7d19-4c41-56e4-b5b1-9b2d68e0c0c0",
+        "body": null,
+        "questionId": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 2079,
+          "end": 2126
+        },
+        "resources": [
+          {
+            "id": "d9d1762e-0a9f-5783-9229-770a15acbeb8",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=2079"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "251b7d19-4c41-56e4-b5b1-9b2d68e0c0c0",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "4051c67b-6073-4505-8d2d-47040d6d9beb",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "rand-srand",
+          "stats": {
+            "count": 1,
+            "questions": 10,
+            "submissions": 45629,
+            "submissionsCorrect": 31328,
+            "timeSpent": "3465229517",
+            "timeSpentVideo": "95876401",
+            "accuracy": 0.6865809024962195,
+            "difficulty": 0.5638271118983578
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "1f589662-e516-40f0-a76e-aac1dfb46239",
+          "question_id": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+          "index": 0,
+          "body": "<font style=\"font-family:'Courier New'\">seed = srand();</font>",
+          "code": null,
+          "stats": {
+            "count": 917
+          },
+          "resources": []
+        },
+        {
+          "id": "aa059f0c-2eaa-4531-b5da-d9431c1f34c1",
+          "question_id": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+          "index": 1,
+          "body": "<font style=\"font-family:'Courier New'\">srand(seed);</font>",
+          "code": null,
+          "stats": {
+            "count": 3533
+          },
+          "resources": []
+        },
+        {
+          "id": "0b1a49bf-a09c-46ba-9802-fcf7983f644a",
+          "question_id": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+          "index": 2,
+          "body": "<font style=\"font-family:'Courier New'\">seed = rand(seed);</font>",
+          "code": null,
+          "stats": {
+            "count": 273
+          },
+          "resources": []
+        },
+        {
+          "id": "9c94d55c-1394-470f-81f8-ac44b0cf04ef",
+          "question_id": "a9d775c8-3985-4118-9e2d-f958f42f86c1",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 143
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 28,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 4153,
+        "submissionsCorrect": 2588,
+        "timeSpent": "449047975",
+        "timeSpentVideo": "22170853",
+        "accuracy": 0.6231639778473392,
+        "difficulty": 0.6297319539148836
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "de7703c9-aaf5-4e93-a2ef-1a21b8d4374c",
+            "index": 0,
+            "body": "0",
+            "questionId": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+            "stats": {
+              "count": 2588
+            },
+            "resources": []
+          },
+          {
+            "id": "970f7928-2e2c-48e4-9984-7623e66ef99b",
+            "index": 1,
+            "body": "2",
+            "questionId": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+            "stats": {
+              "count": 311
+            },
+            "resources": []
+          },
+          {
+            "id": "734f42af-ad6c-4d52-9bd9-a5b462862f0e",
+            "index": 2,
+            "body": "10",
+            "questionId": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+            "stats": {
+              "count": 795
+            },
+            "resources": []
+          },
+          {
+            "id": "e5567aba-9786-4dfd-ac1e-8beb46d48f25",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+            "stats": {
+              "count": 237
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the smallest possible value assigned to the <font style=\"font-family:'Courier New'\">length2</font> variable?\n",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "c032dc76-3510-5f42-a21b-75d27da86b82",
+        "body": null,
+        "questionId": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 2126,
+          "end": 2201
+        },
+        "resources": [
+          {
+            "id": "405dd38d-d0f7-5c2e-9d1c-1f6a0925d8b0",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=2126"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "c032dc76-3510-5f42-a21b-75d27da86b82",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "44631a41-4a95-4c9d-8680-a304c867f1c1",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <stdlib.h>\n\nint createRandom(int, int);\n\nint main()\n{\n  int length1;\n  int length2;\n  int length3;\n  int seed;\n  \n  scanf(\"%d\", &seed);\n  \n  length1 = createRandom(100, 10);\n  length2 = createRandom(200, 10);\n  length3 = createRandom(150, 5);\n  \n  return(0);\n}\n\nint createRandom(int a, int b)\n{\n  int len;\n  \n  len = rand() % a;\n  len += rand() % b;\n  \n  return(len);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "4051c67b-6073-4505-8d2d-47040d6d9beb",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "rand-srand",
+          "stats": {
+            "count": 1,
+            "questions": 10,
+            "submissions": 45629,
+            "submissionsCorrect": 31328,
+            "timeSpent": "3465229517",
+            "timeSpentVideo": "95876401",
+            "accuracy": 0.6865809024962195,
+            "difficulty": 0.5638271118983578
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "de7703c9-aaf5-4e93-a2ef-1a21b8d4374c",
+          "question_id": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+          "index": 0,
+          "body": "0",
+          "code": null,
+          "stats": {
+            "count": 2588
+          },
+          "resources": []
+        },
+        {
+          "id": "970f7928-2e2c-48e4-9984-7623e66ef99b",
+          "question_id": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+          "index": 1,
+          "body": "2",
+          "code": null,
+          "stats": {
+            "count": 311
+          },
+          "resources": []
+        },
+        {
+          "id": "734f42af-ad6c-4d52-9bd9-a5b462862f0e",
+          "question_id": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+          "index": 2,
+          "body": "10",
+          "code": null,
+          "stats": {
+            "count": 795
+          },
+          "resources": []
+        },
+        {
+          "id": "e5567aba-9786-4dfd-ac1e-8beb46d48f25",
+          "question_id": "abbdeaf0-0a08-477e-8046-89f7af2315a2",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 237
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 29,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3986,
+        "submissionsCorrect": 2347,
+        "timeSpent": "264994025",
+        "timeSpentVideo": "14461341",
+        "accuracy": 0.5888108379327647,
+        "difficulty": 0.6633627019089574
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "c86a7772-04b7-4576-be2c-23dd2d4d3f30",
+            "index": 0,
+            "body": "160",
+            "questionId": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+            "stats": {
+              "count": 125
+            },
+            "resources": []
+          },
+          {
+            "id": "179d89fe-fd24-4a9d-b36c-40afb54f1a96",
+            "index": 1,
+            "body": "155",
+            "questionId": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+            "stats": {
+              "count": 743
+            },
+            "resources": []
+          },
+          {
+            "id": "bfb48246-56b5-4a9b-bc36-0a21b645edb4",
+            "index": 2,
+            "body": "150",
+            "questionId": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+            "stats": {
+              "count": 582
+            },
+            "resources": []
+          },
+          {
+            "id": "d5599d04-2d4c-42fc-9884-5f7a85415553",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+            "stats": {
+              "count": 2347
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the largest possible value assigned to the <font style=\"font-family:'Courier New'\">length3</font> variable?\n",
+        "solution": [
+          3
+        ]
+      },
+      "explanation": {
+        "id": "8cbf7f94-78af-5fa8-a723-3dd9bf635245",
+        "body": null,
+        "questionId": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 2201,
+          "end": 2256
+        },
+        "resources": [
+          {
+            "id": "08adb581-6dd8-50e9-903c-eaaff590fe32",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=2201"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "8cbf7f94-78af-5fa8-a723-3dd9bf635245",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "9567e6de-e1b1-4777-8b82-9363a0396887",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n#include <stdlib.h>\n\nint createRandom(int, int);\n\nint main()\n{\n  int length1;\n  int length2;\n  int length3;\n  int seed;\n  \n  scanf(\"%d\", &seed);\n  \n  length1 = createRandom(100, 10);\n  length2 = createRandom(200, 10);\n  length3 = createRandom(150, 5);\n  \n  return(0);\n}\n\nint createRandom(int a, int b)\n{\n  int len;\n  \n  len = rand() % a;\n  len += rand() % b;\n  \n  return(len);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "4051c67b-6073-4505-8d2d-47040d6d9beb",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "rand-srand",
+          "stats": {
+            "count": 1,
+            "questions": 10,
+            "submissions": 45629,
+            "submissionsCorrect": 31328,
+            "timeSpent": "3465229517",
+            "timeSpentVideo": "95876401",
+            "accuracy": 0.6865809024962195,
+            "difficulty": 0.5638271118983578
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "c86a7772-04b7-4576-be2c-23dd2d4d3f30",
+          "question_id": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+          "index": 0,
+          "body": "160",
+          "code": null,
+          "stats": {
+            "count": 125
+          },
+          "resources": []
+        },
+        {
+          "id": "179d89fe-fd24-4a9d-b36c-40afb54f1a96",
+          "question_id": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+          "index": 1,
+          "body": "155",
+          "code": null,
+          "stats": {
+            "count": 743
+          },
+          "resources": []
+        },
+        {
+          "id": "bfb48246-56b5-4a9b-bc36-0a21b645edb4",
+          "question_id": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+          "index": 2,
+          "body": "150",
+          "code": null,
+          "stats": {
+            "count": 582
+          },
+          "resources": []
+        },
+        {
+          "id": "d5599d04-2d4c-42fc-9884-5f7a85415553",
+          "question_id": "207917d9-4b7b-4fbd-a8da-47fab75ab6f1",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 2347
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "abb8a0af-a45a-4514-aa62-5590c1806431",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 30,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3513,
+        "submissionsCorrect": 2655,
+        "timeSpent": "766361469",
+        "timeSpentVideo": "12644937",
+        "accuracy": 0.7557643040136636,
+        "difficulty": 0.5013146969277609
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "879a38d5-b383-410c-9752-79742c501c6b",
+            "index": 0,
+            "body": "a: 8 c: 11",
+            "questionId": "abb8a0af-a45a-4514-aa62-5590c1806431",
+            "stats": {
+              "count": 2655
+            },
+            "resources": []
+          },
+          {
+            "id": "27a44c7f-4f82-44d6-bdd1-3c6dd3ec118d",
+            "index": 1,
+            "body": "a: 8 c: 8",
+            "questionId": "abb8a0af-a45a-4514-aa62-5590c1806431",
+            "stats": {
+              "count": 236
+            },
+            "resources": []
+          },
+          {
+            "id": "cd40c916-3acb-4c96-9f48-66ef18ad5d22",
+            "index": 2,
+            "body": "a: 12 c: 8",
+            "questionId": "abb8a0af-a45a-4514-aa62-5590c1806431",
+            "stats": {
+              "count": 107
+            },
+            "resources": []
+          },
+          {
+            "id": "61d0f479-fb58-41b1-ae70-430781fe524b",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "abb8a0af-a45a-4514-aa62-5590c1806431",
+            "stats": {
+              "count": 396
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the first line of output generated by the program?",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "e4d180b4-07d0-51be-9ab0-5934b58c35f9",
+        "body": null,
+        "questionId": "abb8a0af-a45a-4514-aa62-5590c1806431",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 2256,
+          "end": 2423
+        },
+        "resources": [
+          {
+            "id": "c247fd5d-0188-572c-b948-842401b2a10e",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=2256"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "e4d180b4-07d0-51be-9ab0-5934b58c35f9",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "eb079d36-c502-4d3a-bf07-5791611ac0cd",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nvoid findValue(int*, int*);\n\nint main()\n{\n  int a = 11;\n  int b = 8;\n  int c = 12;\n  \n  findValue(&a, &b);\n  findValue(&b, &c);\n\n  printf(\"a: %d c: %d\\n\", a, c);\n  printf(\"b: %d\\n\", b);\n  \n  return(0);\n}\n\nvoid findValue(int *ax, int *ay)\n{\n  *ax = *ax - *ay;\n  *ay = *ax + *ay;\n  *ax = *ay - *ax;\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "abb8a0af-a45a-4514-aa62-5590c1806431",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "2bd450d2-6b6f-4334-9cce-ec32bb051b73",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Pointers",
+          "stats": {
+            "count": 1,
+            "questions": 27,
+            "submissions": 102502,
+            "submissionsCorrect": 65971,
+            "timeSpent": "15004959077",
+            "timeSpentVideo": "123739858",
+            "accuracy": 0.6436069540106535,
+            "difficulty": 0.6065330110524161
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "879a38d5-b383-410c-9752-79742c501c6b",
+          "question_id": "abb8a0af-a45a-4514-aa62-5590c1806431",
+          "index": 0,
+          "body": "a: 8 c: 11",
+          "code": null,
+          "stats": {
+            "count": 2655
+          },
+          "resources": []
+        },
+        {
+          "id": "27a44c7f-4f82-44d6-bdd1-3c6dd3ec118d",
+          "question_id": "abb8a0af-a45a-4514-aa62-5590c1806431",
+          "index": 1,
+          "body": "a: 8 c: 8",
+          "code": null,
+          "stats": {
+            "count": 236
+          },
+          "resources": []
+        },
+        {
+          "id": "cd40c916-3acb-4c96-9f48-66ef18ad5d22",
+          "question_id": "abb8a0af-a45a-4514-aa62-5590c1806431",
+          "index": 2,
+          "body": "a: 12 c: 8",
+          "code": null,
+          "stats": {
+            "count": 107
+          },
+          "resources": []
+        },
+        {
+          "id": "61d0f479-fb58-41b1-ae70-430781fe524b",
+          "question_id": "abb8a0af-a45a-4514-aa62-5590c1806431",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 396
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 31,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 3151,
+        "submissionsCorrect": 2651,
+        "timeSpent": "139826395",
+        "timeSpentVideo": "2609528",
+        "accuracy": 0.8413202158045066,
+        "difficulty": 0.4191787142417718
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "392446b5-178a-4cad-b879-a1f6ee7dd622",
+            "index": 0,
+            "body": "b: 8",
+            "questionId": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+            "stats": {
+              "count": 120
+            },
+            "resources": []
+          },
+          {
+            "id": "1199d662-f2a1-439b-8674-fb99253e52d0",
+            "index": 1,
+            "body": "b: 11",
+            "questionId": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+            "stats": {
+              "count": 251
+            },
+            "resources": []
+          },
+          {
+            "id": "09355ddc-1df6-4796-bc19-e814f4498277",
+            "index": 2,
+            "body": "b: 12",
+            "questionId": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+            "stats": {
+              "count": 2651
+            },
+            "resources": []
+          },
+          {
+            "id": "d3a4522f-3684-4df9-aea4-2b355fec6b89",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+            "stats": {
+              "count": 71
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the second line of output generated by the program?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "7fcd4db1-16b3-5b7c-b3e1-0a31206728d0",
+        "body": null,
+        "questionId": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 2256,
+          "end": 2423
+        },
+        "resources": [
+          {
+            "id": "e10256df-c171-5d0a-b833-dea370e3a658",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=2256"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "7fcd4db1-16b3-5b7c-b3e1-0a31206728d0",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "b34e57cb-00df-4075-9b03-0414ad197972",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nvoid findValue(int*, int*);\n\nint main()\n{\n  int a = 11;\n  int b = 8;\n  int c = 12;\n  \n  findValue(&a, &b);\n  findValue(&b, &c);\n\n  printf(\"a: %d c: %d\\n\", a, c);\n  printf(\"b: %d\\n\", b);\n  \n  return(0);\n}\n\nvoid findValue(int *ax, int *ay)\n{\n  *ax = *ax - *ay;\n  *ay = *ax + *ay;\n  *ax = *ay - *ax;\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "2bd450d2-6b6f-4334-9cce-ec32bb051b73",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Pointers",
+          "stats": {
+            "count": 1,
+            "questions": 27,
+            "submissions": 102502,
+            "submissionsCorrect": 65971,
+            "timeSpent": "15004959077",
+            "timeSpentVideo": "123739858",
+            "accuracy": 0.6436069540106535,
+            "difficulty": 0.6065330110524161
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "392446b5-178a-4cad-b879-a1f6ee7dd622",
+          "question_id": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+          "index": 0,
+          "body": "b: 8",
+          "code": null,
+          "stats": {
+            "count": 120
+          },
+          "resources": []
+        },
+        {
+          "id": "1199d662-f2a1-439b-8674-fb99253e52d0",
+          "question_id": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+          "index": 1,
+          "body": "b: 11",
+          "code": null,
+          "stats": {
+            "count": 251
+          },
+          "resources": []
+        },
+        {
+          "id": "09355ddc-1df6-4796-bc19-e814f4498277",
+          "question_id": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+          "index": 2,
+          "body": "b: 12",
+          "code": null,
+          "stats": {
+            "count": 2651
+          },
+          "resources": []
+        },
+        {
+          "id": "d3a4522f-3684-4df9-aea4-2b355fec6b89",
+          "question_id": "a57096e1-0721-413b-a4f1-fe60d6e16458",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 71
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 32,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 6409,
+        "submissionsCorrect": 3600,
+        "timeSpent": "445425452",
+        "timeSpentVideo": "7491362",
+        "accuracy": 0.561710095178655,
+        "difficulty": 0.6892379781840529
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "fcf86717-d34b-4120-93b4-1ffa4da2d683",
+            "index": 0,
+            "body": "Each rectangle on a structure chart represents the user-defined functions used in a program.",
+            "questionId": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+            "stats": {
+              "count": 1075
+            },
+            "resources": []
+          },
+          {
+            "id": "133bc3c7-e276-4bd9-aa8a-149e3d3b5437",
+            "index": 1,
+            "body": "A structure chart demonstrates the order in which user-defined functions are called in a program.",
+            "questionId": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+            "stats": {
+              "count": 783
+            },
+            "resources": []
+          },
+          {
+            "id": "d4486021-ea7e-4686-b65e-63d793de0b0c",
+            "index": 2,
+            "body": "The passing of data to user-defined functions in a program can be indicated on a structure chart.",
+            "questionId": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+            "stats": {
+              "count": 846
+            },
+            "resources": []
+          },
+          {
+            "id": "74f5305a-431f-49b0-9d3a-5d8f2272603f",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+            "stats": {
+              "count": 3600
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following statements regarding structure charts is FALSE?",
+        "solution": [
+          3
+        ]
+      },
+      "explanation": {
+        "id": "69559c8a-f9bd-5ee4-ba50-13f1b4c666fa",
+        "body": null,
+        "questionId": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 2423,
+          "end": 2502
+        },
+        "resources": [
+          {
+            "id": "47b0830c-7056-51eb-9930-d6e8051cd561",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=2423"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "69559c8a-f9bd-5ee4-ba50-13f1b4c666fa",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [],
+      "children": null,
+      "topics": [
+        {
+          "id": "9d34ecb4-85a1-4be8-a9b9-b63a0a9a3aae",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "True-False E1",
+          "stats": {
+            "count": 1,
+            "questions": 68,
+            "submissions": 451524,
+            "submissionsCorrect": 300995,
+            "timeSpent": "39428602436",
+            "timeSpentVideo": "781442088",
+            "accuracy": 0.6666201575110071,
+            "difficulty": 0.5834167360459143
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "fcf86717-d34b-4120-93b4-1ffa4da2d683",
+          "question_id": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+          "index": 0,
+          "body": "Each rectangle on a structure chart represents the user-defined functions used in a program.",
+          "code": null,
+          "stats": {
+            "count": 1075
+          },
+          "resources": []
+        },
+        {
+          "id": "133bc3c7-e276-4bd9-aa8a-149e3d3b5437",
+          "question_id": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+          "index": 1,
+          "body": "A structure chart demonstrates the order in which user-defined functions are called in a program.",
+          "code": null,
+          "stats": {
+            "count": 783
+          },
+          "resources": []
+        },
+        {
+          "id": "d4486021-ea7e-4686-b65e-63d793de0b0c",
+          "question_id": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+          "index": 2,
+          "body": "The passing of data to user-defined functions in a program can be indicated on a structure chart.",
+          "code": null,
+          "stats": {
+            "count": 846
+          },
+          "resources": []
+        },
+        {
+          "id": "74f5305a-431f-49b0-9d3a-5d8f2272603f",
+          "question_id": "1f29e745-b7d7-4bbf-af88-f606e7a5f518",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 3600
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 33,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 2590,
+        "submissionsCorrect": 1856,
+        "timeSpent": "502416585",
+        "timeSpentVideo": "6269734",
+        "accuracy": 0.7166023166023165,
+        "difficulty": 0.541449814126394
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "ecd9714e-becd-409d-8704-bc8e9a5db660",
+            "index": 0,
+            "body": "Result #1: 3",
+            "questionId": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+            "stats": {
+              "count": 164
+            },
+            "resources": []
+          },
+          {
+            "id": "fb91f370-6d02-425a-b2fc-e0ec499f093d",
+            "index": 1,
+            "body": "Result #1: 5",
+            "questionId": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+            "stats": {
+              "count": 126
+            },
+            "resources": []
+          },
+          {
+            "id": "f0c9360b-9892-4f43-bd0d-8b6d48d59860",
+            "index": 2,
+            "body": "Result #1: 4",
+            "questionId": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+            "stats": {
+              "count": 1856
+            },
+            "resources": []
+          },
+          {
+            "id": "6e991c3d-bcf9-452d-910f-04ed4ba5b61a",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+            "stats": {
+              "count": 386
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the first line of output generated by the program?",
+        "solution": [
+          2
+        ]
+      },
+      "explanation": {
+        "id": "e9bf1031-6213-5f63-85b4-880a40f61848",
+        "body": null,
+        "questionId": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 2502,
+          "end": 2738
+        },
+        "resources": [
+          {
+            "id": "e207d6c1-5393-58d0-a68d-cac5fadeb5da",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=2502"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "e9bf1031-6213-5f63-85b4-880a40f61848",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "c29860c5-fe58-4f3c-8e6a-380d662f01a6",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nint calcValue(int, int, int);\n\nint main()\n{\n  printf(\"Result #1: %d\\n\", calcValue(5, 4, 3));\n  printf(\"Result #2: %d\\n\", calcValue(3, 3, 4));\n  \n  return(0);\n}\n\nint calcValue(int x, int y, int z)\n{\n  int f1;\n  int f2;\n  int f3;\n\n  f1 = x / y + x / z;\n  f1 = 1 / f1 * x;\n\n  f2 = y / x + y / z;\n  f2 = f2 % 2 * y;\n  \n  f3 = 1 - (f2 + f1 + 2) % (f2 + f1 + 1);\n  f3 *= z;\n  \n  return(f1 + f2 + f3);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "ecd9714e-becd-409d-8704-bc8e9a5db660",
+          "question_id": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+          "index": 0,
+          "body": "Result #1: 3",
+          "code": null,
+          "stats": {
+            "count": 164
+          },
+          "resources": []
+        },
+        {
+          "id": "fb91f370-6d02-425a-b2fc-e0ec499f093d",
+          "question_id": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+          "index": 1,
+          "body": "Result #1: 5",
+          "code": null,
+          "stats": {
+            "count": 126
+          },
+          "resources": []
+        },
+        {
+          "id": "f0c9360b-9892-4f43-bd0d-8b6d48d59860",
+          "question_id": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+          "index": 2,
+          "body": "Result #1: 4",
+          "code": null,
+          "stats": {
+            "count": 1856
+          },
+          "resources": []
+        },
+        {
+          "id": "6e991c3d-bcf9-452d-910f-04ed4ba5b61a",
+          "question_id": "aaf9f09e-e67f-42cd-bf4f-032f7186cffe",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 386
+          },
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+      "exam_id": "ac146383-41db-4679-9a20-46ad4b1eb5a1",
+      "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+      "parent_id": null,
+      "number": 34,
+      "type": "MULTIPLE_CHOICE",
+      "disclaimer": "",
+      "flags": {
+        "published": true,
+        "disable_random_answers": false,
+        "answers_start_hidden": false
+      },
+      "stats": {
+        "count": 1,
+        "submissions": 2328,
+        "submissionsCorrect": 1794,
+        "timeSpent": "256796970",
+        "timeSpentVideo": "1521180",
+        "accuracy": 0.770618556701031,
+        "difficulty": 0.49052718286655683
+      },
+      "data": {
+        "answerChoices": [
+          {
+            "id": "fe3b9acf-ad00-4bf9-8019-df227943eb7c",
+            "index": 0,
+            "body": "Result #2: 6",
+            "questionId": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+            "stats": {
+              "count": 1794
+            },
+            "resources": []
+          },
+          {
+            "id": "354c6517-10fe-4b53-a880-5602b93bc5e5",
+            "index": 1,
+            "body": "Result #2: 0",
+            "questionId": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+            "stats": {
+              "count": 126
+            },
+            "resources": []
+          },
+          {
+            "id": "cc4d4123-3b96-4b5a-b53b-18cdc64412ca",
+            "index": 2,
+            "body": "Result #2: 3",
+            "questionId": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+            "stats": {
+              "count": 239
+            },
+            "resources": []
+          },
+          {
+            "id": "f3c99d56-1ef6-4041-a03c-ccfad83f289e",
+            "index": 3,
+            "body": "None of the above",
+            "questionId": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+            "stats": {
+              "count": 135
+            },
+            "resources": []
+          }
+        ],
+        "body": "Which of the following is the second line of output generated by the program?",
+        "solution": [
+          0
+        ]
+      },
+      "explanation": {
+        "id": "b67e2bf9-227e-585b-b5b1-6d06318e59be",
+        "body": null,
+        "questionId": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+        "video": {
+          "id": "iXIu2rj740o",
+          "start": 2738,
+          "end": null
+        },
+        "resources": [
+          {
+            "id": "f249c0df-d5b1-569d-836c-f0eef87e951f",
+            "type": "VIDEO",
+            "data": {
+              "url": "https://youtu.be/iXIu2rj740o?t=2738"
+            },
+            "course_id": null,
+            "exam_id": null,
+            "question_id": null,
+            "explanation_id": "b67e2bf9-227e-585b-b5b1-6d06318e59be",
+            "answer_choice_id": null
+          }
+        ]
+      },
+      "resources": [
+        {
+          "id": "5170c1b8-cb6f-4438-9dda-60009252a41a",
+          "type": "CODE",
+          "data": {
+            "content": "#include <stdio.h>\n\nint calcValue(int, int, int);\n\nint main()\n{\n  printf(\"Result #1: %d\\n\", calcValue(5, 4, 3));\n  printf(\"Result #2: %d\\n\", calcValue(3, 3, 4));\n  \n  return(0);\n}\n\nint calcValue(int x, int y, int z)\n{\n  int f1;\n  int f2;\n  int f3;\n\n  f1 = x / y + x / z;\n  f1 = 1 / f1 * x;\n\n  f2 = y / x + y / z;\n  f2 = f2 % 2 * y;\n  \n  f3 = 1 - (f2 + f1 + 2) % (f2 + f1 + 1);\n  f3 *= z;\n  \n  return(f1 + f2 + f3);\n}",
+            "language": "C"
+          },
+          "course_id": null,
+          "exam_id": null,
+          "question_id": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+          "explanation_id": null,
+          "answer_choice_id": null
+        }
+      ],
+      "children": null,
+      "topics": [
+        {
+          "id": "bde2bad7-be86-45cc-8d11-2074e6e29baa",
+          "course_id": "803cbab7-3f7d-4912-9bf1-9812e893d445",
+          "name": "Operator Precedence",
+          "stats": {
+            "count": 1,
+            "questions": 28,
+            "submissions": 105685,
+            "submissionsCorrect": 77041,
+            "timeSpent": "11394133810",
+            "timeSpentVideo": "206396252",
+            "accuracy": 0.7289681600984056,
+            "difficulty": 0.5212482866190858
+          },
+          "questions": []
+        }
+      ],
+      "answer_choices": [
+        {
+          "id": "fe3b9acf-ad00-4bf9-8019-df227943eb7c",
+          "question_id": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+          "index": 0,
+          "body": "Result #2: 6",
+          "code": null,
+          "stats": {
+            "count": 1794
+          },
+          "resources": []
+        },
+        {
+          "id": "354c6517-10fe-4b53-a880-5602b93bc5e5",
+          "question_id": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+          "index": 1,
+          "body": "Result #2: 0",
+          "code": null,
+          "stats": {
+            "count": 126
+          },
+          "resources": []
+        },
+        {
+          "id": "cc4d4123-3b96-4b5a-b53b-18cdc64412ca",
+          "question_id": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+          "index": 2,
+          "body": "Result #2: 3",
+          "code": null,
+          "stats": {
+            "count": 239
+          },
+          "resources": []
+        },
+        {
+          "id": "f3c99d56-1ef6-4041-a03c-ccfad83f289e",
+          "question_id": "bc96bb1d-30d2-45cf-b7dd-efac6dc8d3ab",
+          "index": 3,
+          "body": "None of the above",
+          "code": null,
+          "stats": {
+            "count": 135
+          },
+          "resources": []
+        }
+      ]
+    }
+  ]
+}

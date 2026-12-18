@@ -24,6 +24,7 @@ from exam_transcriptions import TRANSCRIPTIONS, choice_text, display, format_que
 ARCHIVES = Path("assets/exams")
 QUESTION = re.compile(r"^(?:Problem\s+)?(\d{1,2})[.:)]\s*")
 ANSWER_LABELS = "ABCDEFGHIJ"
+UPPER_CHOICE = re.compile(r"^(?:⃝\s*([A-J])|\(([A-J])\)|([A-J])[.)])(?=\s|$|[^a-zA-Z])\s*")
 CHOICE = re.compile(r"^(?:⃝\s*([A-Ja-f])|\(([A-Ja-f])\)|([A-Ja-f])[.)])(?=\s|$|[^a-zA-Z])\s*")
 SCAN_CHOICE = re.compile(r"^[({]?([A-Ea-e])[.)}](?:\s*|$)")
 NUMBER_LIST_PROSE = re.compile(
@@ -56,6 +57,8 @@ SOURCE_MARKERS = {
     "26500fe-s2007-p12": {"A": (101.68, 295.83, 113.69, 307.79)},
     "26500fe-f2012-p19": {"D": (104.7, 282.6, 115.1, 294.6)},
     "26500fe-s2015-p19": {"B": (281.3, 159.9, 292.9, 172.0)},
+    # Choice D is misprinted as "C." in the original Fall 2012 Exam 1 PDF.
+    "16500e1-f2012-p03": {"D": (96.5, 198.8, 108.5, 210.9)},
 }
 GRAPH_PROMPTS = {
     "26600fe-f2023-p04": ["Which of the following figures sketches typical solution curves of the differential equation",
@@ -359,9 +362,8 @@ def source_question(problem, document, page_lines):
     return {**problem, "top": top, "region": region}
 
 
-def choice_markers(lines, region, labels, scanned):
+def _scan_choice_markers(lines, region, labels, pattern):
     markers = {}
-    pattern = SCAN_CHOICE if scanned else CHOICE
     for rect, text, spans in lines:
         if not inside(rect, region) or rect.x0 < 36:
             continue
@@ -384,6 +386,13 @@ def choice_markers(lines, region, labels, scanned):
             mark.x1 = mark.x0 + first["size"] * (1.65 if text.startswith("(") else 1.4)
         markers[label] = mark
     return markers
+
+
+def choice_markers(lines, region, labels, scanned):
+    if scanned:
+        return _scan_choice_markers(lines, region, labels, SCAN_CHOICE)
+    markers = _scan_choice_markers(lines, region, labels, UPPER_CHOICE)
+    return markers if len(markers) >= 2 else _scan_choice_markers(lines, region, labels, CHOICE)
 
 
 def choice_regions(markers, region, figures, lines=None):
@@ -957,7 +966,7 @@ def add_responses(exam_id, questions):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--course", choices=("ma26500", "ma26600", "ma26100", "ma16100", "ma16200"), default="ma26600")
+    parser.add_argument("--course", choices=("ma26500", "ma26600", "ma26100", "ma16100", "ma16200", "ma16500", "ma16600"), default="ma26600")
     parser.add_argument("--tessdata")
     args = parser.parse_args()
     archive = ARCHIVES / args.course
@@ -1032,6 +1041,11 @@ def main():
             }
             if exam.get("answerKeyProvenance"):
                 record["answerKeyProvenance"] = exam["answerKeyProvenance"]
+            if not record["answerKey"]:
+                if exam.get("answersPdf"):
+                    record["archivedKey"] = exam["answersPdf"]
+                elif exam.get("solutionsPdf"):
+                    record["archivedSolutions"] = exam["solutionsPdf"]
             if use_sheet and record["answerKey"] and exam["id"] not in CHOICE_ROWS:
                 record["answerSheet"] = sorted(int(number) for number in exam["answerKey"] if number.isdecimal())
             catalog.append(record)

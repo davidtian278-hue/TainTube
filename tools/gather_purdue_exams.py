@@ -34,12 +34,56 @@ COURSE_INFO = {
         "readerTitle": "Calculus II",
         "slug": "calculus-2",
     },
+    "MA16500": {
+        "title": "Analytic Geometry And Calculus I",
+        "readerTitle": "Analytic Geometry & Calculus I",
+        "slug": "ma-165",
+    },
+    "MA16600": {
+        "title": "Analytic Geometry And Calculus II",
+        "readerTitle": "Analytic Geometry & Calculus II",
+        "slug": "ma-166",
+    },
 }
 
-Q_START = re.compile(r"^(?:Problem\s+)?(\d{1,2})[.:)](?:\s+|$)")
-CHOICE_LINE = re.compile(r"^(?:⃝\s*([A-Fa-e])|\(([A-Fa-e])\)|([A-Fa-e])[.)])(?=\s|$|[^a-zA-Z])")
-INLINE_CHOICE = re.compile(r"(?:^|\s{2,})(?:⃝\s*([A-Fa-e])|\(([A-Fa-e])\)|([A-Fa-e])[.)])(?=\s|$|[^a-zA-Z])")
+Q_START = re.compile(r"^(?:Problem\s+)?(\d{1,2})[.:)](?=\s|$|\([a-zA-Z])")
+CHOICE_LINE = re.compile(r"^(?:⃝\s*([A-J])|\(([A-J])\)|([A-J])[.)])(?=\s|$|[^a-zA-Z])")
+INLINE_CHOICE = re.compile(r"(?:^|\s{2,})(?:⃝\s*([A-J])|\(([A-J])\)|([A-J])[.)])(?=\s|$|[^a-zA-Z])")
 COLOR_VER = re.compile(r"\b(?:GREEN|ORANGE|YELLOW|BLUE|GOLD|PINK|WHITE)\b", re.I)
+DIR_LINE = re.compile(
+    r"Write your name|test has .{1,20} pages|Write your answers in the boxes|"
+    r"You must show|Credit for each problem|No books,?\s*notes|electronic devices|"
+    r"Do not open|Fill in|scantron",
+    re.I,
+)
+VERIFIED_IMAGE_KEYS = {
+    "16500fe-f2011": {
+        str(n): ans for n, ans in enumerate(
+            "A D E B C D B D B A C D E D D B A D B D E A B E D".split(), 1
+        )
+    },
+    "16500fe-f2014": {
+        str(n): ans for n, ans in enumerate(
+            "E B D B D D A C C C B E C B A C B B D D D E E C A".split(), 1
+        )
+    },
+    "16600e2-f2015": {
+        str(n): ans for n, ans in enumerate("A C E D B D D A D B A C".split(), 1)
+    },
+    "16600fe-s2011": {
+        str(n): ans for n, ans in enumerate(
+            "B B B A A C C B E D A B E B B A A A A C A D D E B".split(), 1
+        )
+    },
+    "16600fe-s2012": {
+        str(n): ans for n, ans in enumerate(
+            "C D _ C C A C C D A B A A E A A A A C D B C B B C".split(), 1
+        ) if ans != "_"
+    },
+    "16600e1-s2015": {
+        str(n): ans for n, ans in enumerate("A B C B C A A B C D E A".split(), 1)
+    },
+}
 
 
 def fetch_bytes(url: str, retries: int = 3) -> bytes:
@@ -254,7 +298,96 @@ def _parse_key_text(text: str, exam_version: str | None = None) -> dict[str, str
     return dict(sorted(key.items(), key=lambda kv: int(kv[0])))
 
 
-def extract_answer_key(exam_doc, ans_path: Path | None, sol_path: Path | None) -> tuple[dict[str, str], str | None]:
+def _parse_annotated_booklet_key(adoc) -> dict[str, str]:
+    cover_re = re.compile(
+        r"scantron|recitation|PUID|EXAM\s+\d*\s+INSTRUCTIONS|FINAL\s+EXAM\s+INSTRUCTIONS|Exam Policies",
+        re.I,
+    )
+    q_re = re.compile(r"^(\d{1,2})\.\s*(.*)$")
+    choice_re = re.compile(r"^(?:⃝\s*([A-J])|\(([A-J])\)|([A-J])[.)])(?=\s|$|[^a-zA-Z])")
+    corr_re = re.compile(r"\(\s*correct\s*\)", re.I)
+    explicit_re = re.compile(r"Correct\s+answer\s*:\s*([A-J])\b", re.I)
+
+    items = []
+    for p_idx, page in enumerate(adoc):
+        page_txt = page.get_text()
+        if cover_re.search(page_txt[:350]) and not corr_re.search(page_txt) and not explicit_re.search(page_txt):
+            continue
+        for rect, raw_line in _page_lines_simple(page):
+            line = re.sub(r"\s+", " ", raw_line).strip()
+            if line:
+                items.append((p_idx, rect, line))
+
+    questions = []
+    expected = 1
+    for idx, (p_idx, rect, line) in enumerate(items):
+        qm = q_re.match(line)
+        if not qm or rect.x0 >= 135 or DIR_LINE.search(line):
+            continue
+        n = int(qm.group(1))
+        rest = qm.group(2).strip()
+        if n == expected and not corr_re.match(rest):
+            questions.append((n, idx))
+            expected += 1
+
+    key = {}
+    for qi, (n, start_idx) in enumerate(questions):
+        end_idx = questions[qi + 1][1] if qi + 1 < len(questions) else len(items)
+        segment = items[start_idx:end_idx]
+        explicit = next((m.group(1).upper() for _, _, ln in segment if (m := explicit_re.search(ln))), None)
+        if explicit:
+            key[str(n)] = explicit
+            continue
+        choices = []
+        hits = []
+        for p_idx, rect, ln in segment[1:]:
+            cm = choice_re.match(ln)
+            if cm and rect.x0 >= 36:
+                choices.append((p_idx, (rect.y0 + rect.y1) / 2, next(g for g in cm.groups() if g).upper()))
+            if corr_re.search(ln):
+                hits.append((p_idx, (rect.y0 + rect.y1) / 2))
+        if hits and choices:
+            hp, hcy = hits[0]
+            same_page = [c for c in choices if c[0] == hp] or choices
+            best = min(same_page, key=lambda c: abs(c[1] - hcy))
+            key[str(n)] = best[2]
+    return dict(sorted(key.items(), key=lambda kv: int(kv[0])))
+
+
+def _count_correct_markers(doc) -> int:
+    return sum(
+        len(re.findall(r"\(\s*correct\s*\)|Correct\s+answer\s*:\s*[A-J]\b", p.get_text(), re.I))
+        for p in doc
+    )
+
+
+def _make_clean_exam_pdf(src: Path, dest: Path) -> Path:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with pdf.open(src) as doc:
+        for page in doc:
+            hits = list(page.search_for("(correct)"))
+            for m in re.finditer(r"Correct\s+answer\s*:\s*[A-J]\b", page.get_text(), re.I):
+                hits.extend(page.search_for(m.group(0)))
+            for block in page.get_text("dict")["blocks"]:
+                if block["type"] != 0:
+                    continue
+                for line in block["lines"]:
+                    for span in line["spans"]:
+                        if re.search(r"\(\s*correct\s*\)|Correct\s+answer\s*:\s*[A-J]\b", span["text"], re.I):
+                            hits.append(pdf.Rect(span["bbox"]))
+            for rect in hits:
+                clip = pdf.Rect(rect.x0 - 0.5, rect.y0 + 0.5, rect.x1 + 0.5, rect.y1 - 0.5)
+                if clip.height > 1 and clip.width > 1:
+                    page.add_redact_annot(clip, fill=(1, 1, 1))
+            if hits:
+                page.apply_redactions(images=pdf.PDF_REDACT_IMAGE_NONE, graphics=pdf.PDF_REDACT_LINE_ART_NONE)
+        doc.save(dest, deflate=True, garbage=4)
+    return dest
+
+
+def extract_answer_key(exam_id: str, exam_doc, ans_path: Path | None, sol_path: Path | None) -> tuple[dict[str, str], str | None]:
+    if exam_id in VERIFIED_IMAGE_KEYS:
+        return dict(VERIFIED_IMAGE_KEYS[exam_id]), "answers-pdf-scan"
     exam_ver = _extract_exam_version(exam_doc)
     if ans_path and ans_path.exists():
         with pdf.open(ans_path) as adoc:
@@ -265,6 +398,10 @@ def extract_answer_key(exam_doc, ans_path: Path | None, sol_path: Path | None) -
                     k = _parse_checkmark_exam_key(pages)
                     if k:
                         return k, "answers-pdf"
+                if re.search(r"\(\s*correct\s*\)|Correct\s+answer\s*:\s*[A-J]\b", full, re.I):
+                    k = _parse_annotated_booklet_key(adoc)
+                    if len(k) >= 3:
+                        return k, "answers-pdf"
                 k = _parse_key_text(full, exam_ver)
                 if len(k) >= 3:
                     return k, "answers-pdf"
@@ -273,6 +410,10 @@ def extract_answer_key(exam_doc, ans_path: Path | None, sol_path: Path | None) -
     if m_inline:
         k = _parse_key_text(m_inline.group(1), exam_ver)
         if len(k) >= 3:
+            return k, "exam-pdf"
+    if _count_correct_markers(exam_doc) >= 5:
+        k = _parse_annotated_booklet_key(exam_doc)
+        if len(k) >= 5:
             return k, "exam-pdf"
     if sol_path and sol_path.exists():
         with pdf.open(sol_path) as sdoc:
@@ -286,7 +427,7 @@ def extract_answer_key(exam_doc, ans_path: Path | None, sol_path: Path | None) -
 
 def _is_cover_page(page_text: str) -> bool:
     has_cover = bool(re.search(
-        r"scantron|recitation|PUID|TA['’]s Name|General Exam Policies|EXAM INSTRUCTIONS|#2 pencil",
+        r"scantron|recitation|PUID|TA['’]s Name|Exam Policies|EXAM INSTRUCTIONS|#2 pencil",
         page_text, re.I,
     ))
     has_choices = bool(re.search(r"(?:^|\n)\s*(?:⃝\s*A|\(A\)|A[.)])(?=\s|$|[^a-zA-Z])", page_text))
@@ -315,6 +456,16 @@ def extract_problems(doc, exam: dict, answer_key: dict[str, str], slug: str) -> 
 
     start_pi = 0
     while start_pi < min(3, len(doc) - 1) and _is_cover_page(doc[start_pi].get_text()):
+        # Free-response exams put DIRECTIONS and Question 1 on Page 1 with no "1." on later pages.
+        if start_pi == 0 and any(
+            r.x0 < 145 and not DIR_LINE.search(t) and (m := Q_START.match(t)) and int(m.group(1)) == 1
+            for r, t in _page_lines_simple(doc[0])
+        ) and not any(
+            r.x0 < 145 and not DIR_LINE.search(t) and (m := Q_START.match(t)) and int(m.group(1)) == 1
+            for pi in range(1, min(4, len(doc)))
+            for r, t in _page_lines_simple(doc[pi])
+        ):
+            break
         start_pi += 1
 
     # Gather candidate numbered headings in order across question pages
@@ -326,7 +477,11 @@ def extract_problems(doc, exam: dict, answer_key: dict[str, str], slug: str) -> 
         page_lines_cache[pi] = lines
         for rect, text in lines:
             if rect.x0 < 145:
+                if pi == start_pi and DIR_LINE.search(text):
+                    continue
                 m = Q_START.match(text)
+                if not m and exam["id"] == "16600fe-s2004" and text.startswith("8 By "):
+                    m = re.match(r"^(8)\s+", text)
                 if m:
                     num = int(m.group(1))
                     if 1 <= num <= 45:
@@ -369,7 +524,7 @@ def extract_problems(doc, exam: dict, answer_key: dict[str, str], slug: str) -> 
     for k, (pi, num, top) in enumerate(selected):
         pg = doc[pi]
         w, h = pg.rect.width, pg.rect.height
-        bottom = h * 0.91
+        bottom = h * 0.97
         if k + 1 < len(selected) and selected[k + 1][0] == pi:
             bottom = max(top + 12, selected[k + 1][2] - 5)
         region = pdf.Rect(0, max(0, top - 6), w, min(h, bottom))
@@ -466,14 +621,42 @@ def process_course(course: str, root: Path, skip_download: bool = False, workers
     keys_found = 0
     digital_count = 0
     for entry in entries:
-        exam_path = root / entry["examPdf"]
-        ans_path = (root / entry["answersPdf"]) if entry["answersPdf"] else None
-        sol_path = (root / entry["solutionsPdf"]) if entry["solutionsPdf"] else None
+        exam_pdf_rel = entry["examPdf"]
+        answers_pdf_rel = entry["answersPdf"]
+        solutions_pdf_rel = entry["solutionsPdf"]
+        exam_path = root / exam_pdf_rel
+        ans_path = (root / answers_pdf_rel) if answers_pdf_rel else None
+        sol_path = (root / solutions_pdf_rel) if solutions_pdf_rel else None
+
         with pdf.open(exam_path) as doc:
-            answer_key, provenance = extract_answer_key(doc, ans_path, sol_path)
+            raw_correct = _count_correct_markers(doc)
+        if raw_correct >= 5:
+            sol_correct = 0
+            if sol_path and sol_path.exists():
+                with pdf.open(sol_path) as sdoc:
+                    sol_correct = _count_correct_markers(sdoc)
+            if sol_path and sol_path.exists() and sol_correct == 0:
+                answers_pdf_rel = answers_pdf_rel or exam_pdf_rel
+                exam_pdf_rel = solutions_pdf_rel
+                solutions_pdf_rel = None
+                ans_path = root / answers_pdf_rel
+                exam_path = root / exam_pdf_rel
+                sol_path = None
+            else:
+                clean_rel = f"assets/exams/{slug}/clean/{exam_path.name}"
+                _make_clean_exam_pdf(exam_path, root / clean_rel)
+                with pdf.open(exam_path) as orig_doc:
+                    answer_key, provenance = extract_answer_key(entry["id"], orig_doc, ans_path, sol_path)
+                exam_pdf_rel = clean_rel
+                exam_path = root / clean_rel
+
+        with pdf.open(exam_path) as doc:
+            if raw_correct < 5 or (answers_pdf_rel and ans_path and ans_path.exists()):
+                answer_key, provenance = extract_answer_key(entry["id"], doc, ans_path, sol_path)
             if answer_key:
                 keys_found += 1
-            has_text, problems = extract_problems(doc, entry, answer_key, slug)
+            entry_for_extract = {**entry, "examPdf": exam_pdf_rel}
+            has_text, problems = extract_problems(doc, entry_for_extract, answer_key, slug)
             if has_text:
                 digital_count += 1
             exam_rec = {
@@ -486,9 +669,9 @@ def process_course(course: str, root: Path, skip_download: bool = False, workers
                 "hasTextLayer": has_text,
                 "pageCount": len(doc),
                 "problemCount": len(problems),
-                "examPdf": entry["examPdf"],
-                "answersPdf": entry["answersPdf"],
-                "solutionsPdf": entry["solutionsPdf"],
+                "examPdf": exam_pdf_rel,
+                "answersPdf": answers_pdf_rel,
+                "solutionsPdf": solutions_pdf_rel,
                 "answerKey": answer_key,
                 **({"answerKeyProvenance": provenance} if provenance else {}),
                 "sourceUrl": entry["examSourceUrl"],

@@ -356,6 +356,17 @@ WRITTEN = {
 
 
 def apply_source_repair(exam_id, question):
+    if (exam_id, question["n"]) == ("16600e1-s2024", 1):
+        answers = (
+            r"\((-1, 2, -6)\) and Radius \(7\)",
+            r"Center \((-1, 2, -6)\) and Radius \(\sqrt{8}\)",
+            r"Center \((1, -2, 6)\) and Radius \(\sqrt{8}\)",
+            r"Center \((-1, 2, -6)\) and Radius \(\sqrt{7}\)",
+            r"Center \((1, -2, 6)\) and Radius \(7\)",
+        )
+        assert [choice["label"] for choice in question["choices"]] == list("ABCDE")
+        for choice, answer in zip(question["choices"], answers, strict=True):
+            choice["blocks"] = [answer]
     if not exam_id.startswith("26600"):
         return question
     key = (exam_id.removeprefix("26600"), question["n"])

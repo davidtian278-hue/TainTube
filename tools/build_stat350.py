@@ -389,7 +389,7 @@ def parse_rst_blocks(lines: list[str], base_indent: int, fig_map: dict[str, str]
 
         # Multiple Choice item: `- **(A)** ...`, `- (A) ...`, `| (A) ...`, or `(A) ...`
         if extract_choices:
-            cm = re.match(r"^(?:(?:[-*]|\|)\s+)?(?:\*\*\(([A-E])\)\*\*|\(([A-E])\))\s*(.*)$", s)
+            cm = re.match(r"^(?:(?:[-*]|\|)\s+)?(?:\*\*\(([A-J])\)\*\*|\(([A-J])\))\s*(.*)$", s)
             if cm:
                 flush_para()
                 lbl = cm.group(1) or cm.group(2)
@@ -400,13 +400,15 @@ def parse_rst_blocks(lines: list[str], base_indent: int, fig_map: dict[str, str]
                     ns = nxt.strip()
                     if not ns:
                         break
-                    if re.match(r"^(?:(?:[-*]|\|)\s+)?(?:\*\*\([A-E]\)\*\*|\([A-E]\))(?=\s|$)", ns):
+                    if re.match(r"^(?:(?:[-*]|\|)\s+)?(?:\*\*\([A-J]\)\*\*|\([A-J]\))(?=\s|$)", ns):
                         break
                     if ns.startswith("..") or re.match(r"^-{4,}$", ns):
                         break
                     c_lines.append(ns)
                     j += 1
-                choices.append({"label": lbl, "blocks": [clean_inline_rst(" ".join(c_lines))]})
+                parts = re.split(r"\s*\|quad\|\s*(?:\*\*)?\(([A-J])\)(?:\*\*)?\s*", " ".join(c_lines))
+                for label, content in zip([lbl, *parts[1::2]], parts[::2], strict=True):
+                    choices.append({"label": label, "blocks": [clean_inline_rst(content)]})
                 i = j
                 continue
 
@@ -1034,8 +1036,11 @@ def main():
 
         answer_key = {}
         for q, item in zip(questions, items):
-            if item.get("answer"):
-                answer_key[str(q["n"])] = item["answer"]
+            answer = item.get("answer")
+            if answer:
+                if item["kind"] != "FR" and answer not in {choice["label"] for choice in q["choices"]}:
+                    raise ValueError(f"{eid} question {q['n']}: answer {answer!r} is missing from the choices")
+                answer_key[str(q["n"])] = answer
             if item["kind"] != "FR" and item.get("explanation"):
                 explanations_out[f"{eid}-{q['n']}"] = item["explanation"]
             u_num, tid, tname = classify_study_topic(item)
